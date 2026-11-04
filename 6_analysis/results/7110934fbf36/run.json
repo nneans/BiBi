@@ -116,5 +116,6 @@
   "completed_reviews": 642172,
   "completed_units": 1373045,
   "validation": "6_analysis/results/7110934fbf36/validation.json",
-  "complaint_export": "7_report/complaints/results/2026-11-04-expanded"
+  "complaint_export": "7_report/complaints/results/2026-11-04-expanded",
+  "hash_note": "sources_sha256 records runtime working-file bytes; code_commit identifies the executed source. Python source byte hashes can differ under checkout line-ending settings. Frozen models, label/evaluation data and result artifacts disable Git text normalization so their audit identities remain exact."
 }
