@@ -15,6 +15,7 @@ def test_staged_run_moves_classifier_before_embedding_and_exposes_failures(monke
 
     class DeviceModel:
         checkpoint_id = 'model'
+        max_seq_length = 8192
         def __init__(self, *args, **kwargs):
             self.device = SimpleNamespace(type='cpu')
         def to(self, device):
@@ -24,9 +25,12 @@ def test_staged_run_moves_classifier_before_embedding_and_exposes_failures(monke
             return self.to('cpu')
         def half(self):
             return self
+        def tokenizer(self, sentences, **kwargs):
+            return {'input_ids': [[0] * min(len(s), kwargs['max_length']) for s in sentences]}
         def encode(self, sentences, **kwargs):
             assert self.device.type == 'cuda'
-            return np.ones((len(sentences), 1024), dtype=np.float16)
+            assert max(map(len, sentences)) * len(sentences) <= 8192
+            return np.repeat(np.array([ord(s[0]) for s in sentences], dtype=np.float16)[:, None], 1024, axis=1)
 
     classifier = DeviceModel()
     monkeypatch.setattr(module.analysis.JointModel, 'load', lambda *a, **k: classifier)
@@ -40,8 +44,9 @@ def test_staged_run_moves_classifier_before_embedding_and_exposes_failures(monke
 
     def analyse(product, model, embedder):
         assert product == 'p' and model.device.type == 'cuda'
-        vectors = embedder.encode(['text'])
+        vectors = embedder.encode(['x' * 100, 'y' * 6000, 'z' * 100])
         assert model.device.type == 'cpu' and vectors.dtype == np.float32
+        assert vectors[:, 0].tolist() == [120, 121, 122]
     monkeypatch.setattr(module.analysis, 'main', analyse)
     module.main()
     def fail(*args):

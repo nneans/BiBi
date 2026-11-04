@@ -30,7 +30,7 @@ python 6_analysis/predict.py --input reviews.jsonl --output preview   # ③ 분�
 - 분류 입력이 정확히 같은 문장은 추론 점수를 재사용합니다. 각 리뷰·구매·단위 ID와 근거 위치는 합치지 않습니다. 고정 시험 400개에서 두 모델의 기존 속성·감성 판정이 모두 유지됨을 확인했습니다.
 - `--resume`은 모델 ID·보고서 버전·리뷰 수·단위 행 수가 맞는 완료 상품만 건너뜁니다. 실패 상품이 하나라도 있으면 명령이 실패로 종료되며, 최종 내보내기에서 전체 원문·근거·구매 연결을 다시 검증합니다. `--device cpu`로 GPU 없이 실행할 수 있습니다.
 - GPU 메모리가 제한된 환경에서는 `--device cuda --embedding-device cpu`로 분류와 임베딩 장치를 나눕니다. 둘 다 GPU를 쓰려면 `--embedding-device`를 생략합니다.
-- 공유 12GB GPU의 이번 전체 실행은 `python 6_analysis/run_shared_gpu.py`를 사용합니다. 분류가 끝나면 분류기를 CPU로 옮기고 KURE를 GPU로 올려 한 번에 하나의 모델만 계산합니다. CUDA 할당 한도 14%, KURE FP16·배치 4 프로필이며, 출력 임베딩은 float32로 넘깁니다. [수치·메모리 교정](results/7110934fbf36/kure-calibration.json)에서 32문장의 CPU FP32 대비 최소 코사인 유사도 0.999997, 최장 원문 3,334토큰×4의 메모리 시험을 확인했습니다. 군집 정의·seed는 유지하며 부동소수점 계산은 완전히 같지 않습니다.
+- 공유 12GB GPU의 이번 전체 실행은 `python 6_analysis/run_shared_gpu.py`를 사용합니다. 분류가 끝나면 분류기를 CPU로 옮기고 KURE를 GPU로 올려 한 번에 하나의 모델만 계산합니다. CUDA 할당 한도 14%, KURE FP16, 배치당 패딩 토큰 8,192개·최대 64문장 프로필이며 출력 벡터는 원래 순서의 float32로 넘깁니다. [수치·메모리 교정](results/7110934fbf36/kure-calibration.json)에서 최장 원문 3,334토큰×4의 메모리 시험을 확인했고, 더 작은 토큰 예산의 [가변 배치 교정](results/7110934fbf36/adaptive-batch-calibration.json)도 CPU FP32 대비 최소 코사인 유사도 0.999997로 통과했습니다. 초기 두 상품의 고정 배치 4와 후속 가변 배치는 실행 장부에 구분합니다. 군집 정의·seed는 유지하며 부동소수점 계산은 완전히 같지 않습니다.
 
 ## 기존 530단위 모델의 보존 예시: 맘스터치 치즈스틱 (296889036)
 

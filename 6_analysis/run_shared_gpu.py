@@ -1,6 +1,6 @@
 """Full run on a shared 12 GB GPU: stage classifier/KURE separately, with calibrated FP16 embeddings.
 
-Deployment profile: CUDA allocator cap 14%, KURE batch 4; see results/7110934fbf36/kure-calibration.json.
+Deployment profile: CUDA cap 14%, padded-token budget 8192; see results/7110934fbf36/kure-calibration.json.
 For an unconstrained device, analyze_product.py remains the regular entry point.
 """
 import traceback
@@ -23,8 +23,20 @@ def main():
                 classifier.cpu()
                 torch.cuda.empty_cache()
             self.to('cuda')
-            kwargs['batch_size'] = 4
-            result = super().encode(sentences, **kwargs).astype(np.float32)
+            result = np.empty((len(sentences), 1024), dtype=np.float32)
+            if not sentences:
+                return result
+            tokenized = self.tokenizer(sentences, padding=False, truncation=True,
+                                       max_length=self.max_seq_length)['input_ids']
+            lengths = [len(ids) for ids in tokenized]
+            order = sorted(range(len(sentences)), key=lengths.__getitem__, reverse=True)
+            start = 0
+            while start < len(order):
+                size = min(64, max(1, 8192 // lengths[order[start]]))
+                indices = order[start:start + size]
+                kwargs['batch_size'] = len(indices)
+                result[indices] = super().encode([sentences[i] for i in indices], **kwargs)
+                start += len(indices)
             assert classifier.device.type == 'cpu' and self.device.type == 'cuda'
             assert result.shape == (len(sentences), 1024) and np.isfinite(result).all()
             return result
