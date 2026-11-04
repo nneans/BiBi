@@ -13,3 +13,5 @@
 [평가 보고서](../../evaluation/2026-11-04-expanded/comparison/comparison.md), [사례와 한계](../../evaluation/2026-11-04-expanded/comparison/assessment.md), [학습·평가 고정 설정](../../evaluation/2026-11-04-expanded/protocol.json).
 
 판정 기준은 보정하지 않았고 `joint.json`의 unvalidated/uncalibrated 상태를 유지합니다. 비교 이후 사용자의 명시적인 요청에 따라 `paths.JOINT_MODEL`의 기본 모델로 전환했습니다. 재학습과 비교 명령은 [분류 README](../../README.md)에 있습니다.
+
+[전체 리뷰 재분석 결과](../../../6_analysis/results/7110934fbf36/README.md): 539개 상품·정상 리뷰 642,172건·1,373,045개 분석 단위. 원문·구매 묶음·문장 위치·모델 연결 검증을 통과했습니다.

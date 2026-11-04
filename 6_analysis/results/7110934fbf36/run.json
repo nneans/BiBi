@@ -1,0 +1,120 @@
+{
+  "run_id": "2026-11-04-expanded-full",
+  "state": "complete",
+  "audit_recorded_at": "2026-11-04T19:36:58.089485+09:00",
+  "checkpoint_id": "7110934fbf36d081335781b26025ab0d1d8498ec51c677aa8568700aac3fbd85",
+  "model": "5_classifier/models/expanded-3498-e60-20261104",
+  "source_products": 539,
+  "source_reviews": 642172,
+  "command": "python -u 6_analysis/run_shared_gpu.py",
+  "device": {
+    "classifier": "cuda",
+    "embedding": "cuda",
+    "stage_one_model_at_a_time": true
+  },
+  "threads": {
+    "OMP_NUM_THREADS": 4,
+    "MKL_NUM_THREADS": 4,
+    "NUMBA_NUM_THREADS": 4
+  },
+  "python": "3.11.16",
+  "torch": "2.5.1+cu121",
+  "report_version": 4,
+  "kure_revision": "8b418a58414668e75532ed045c22d9ca018ae2b2",
+  "kure_weights_sha256": "c18156e80caf8ff45eb84a24a853130c3bca03087ccb41b051f86e7556bae02c",
+  "sources_sha256": {
+    "2_preprocessing/output/canonical_products/reviews_normal_canonical.parquet": "0509f0429f8f7813f1c6ca41b9540a6e85d8dec7afe0441c8b2b628fe010aa99",
+    "2_preprocessing/output/analysis_text.parquet": "0eb7c68381cf192fa93dfe1651c99312aac016317a139880c73489c7ec19307e",
+    "2_preprocessing/output/canonical_products/product_name_mapping.csv": "770f619251ce4f5aafbe722babdd7df6a289f02b650acd3e7d74d9ea56dc8580",
+    "2_preprocessing/output/canonical_products/product_name_aliases.csv": "2693c28899ef20d66e14b2db4750e995b68d6d30dd82dd5ac36b0dff2732eb01",
+    "5_classifier/data/gold-units-expanded-20261104.jsonl": "678d4a99a3bb0a883d8bd7155619117bfeb47d89e8cc8f18133446a142488483",
+    "6_analysis/analyze_product.py": "1f6619444d7c308d918be1804826d69d498f42e879c8ea240adc3a256dbbc1f7",
+    "src/bibi_reviews/joint_inference.py": "cd28c57fd4f480277dc93500f208d886105154cbb9ee80256462a4f41f33f081",
+    "src/bibi_reviews/units.py": "aac7c307ae56beaf5d998726ec2b49b4e1b2954a32adc302145a761ae90c81fc",
+    "src/bibi_reviews/complaint_stats.py": "0cbcc85a08a85a0a50e18fcc061f0302a2209e1dc2343c7ce30c8edbe15bed71",
+    "src/bibi_reviews/paths.py": "d9b63adda3adbbe8406b489bc849e7bdf105dd154e6eb1e678910f7f773a8702",
+    "6_analysis/run_shared_gpu.py": "c4e5a2ed4139e8faeb292185a4a1e97cdbc019b3970ecbd9bf5bc73ba9888b85"
+  },
+  "comparison": "5_classifier/evaluation/2026-11-04-expanded/comparison/assessment.md",
+  "threshold_status": "uncalibrated",
+  "human_verified": false,
+  "other_jobs_stopped": false,
+  "attempts": [
+    {
+      "classifier_device": "cpu",
+      "embedding_device": "cpu",
+      "stopped_before_any_product_completed": true,
+      "reason": "GPU classifier probe fit within capped spare memory; switched to faster GPU classifier with CPU embeddings",
+      "analysis_code_sha256": "f4af7ff8e8d6ff4ebe918725360884c81aaa3f31b023fca18d0245b4e8f5662e"
+    },
+    {
+      "classifier_device": "cuda",
+      "embedding_device": "cpu",
+      "stopped_before_any_product_completed": true,
+      "reason": "CPU KURE embedding bottleneck; replaced with calibrated staged GPU execution",
+      "analysis_code_sha256": "259ea005d4f86d19fbb3325cf12da255762f2a759434c215976fc5dcfdb1d20d"
+    },
+    {
+      "device": "staged_cuda",
+      "stopped_before_any_product_completed": true,
+      "reason": "Explicit SentenceTransformerBackend required for the staged subclass; caught and fixed with regression and actual product integration test"
+    }
+  ],
+  "cuda_memory_fraction_cap": 0.14,
+  "gpu_probe": {
+    "batch_size": 64,
+    "max_length": 128,
+    "peak_allocated_MiB": 676.2060546875,
+    "peak_reserved_MiB": 788.0,
+    "passed": true
+  },
+  "restarted_at": "2026-11-04T20:35:34+09:00",
+  "embedding_precision": "float16 weights and computation; float32 output vectors",
+  "kure_calibration": "6_analysis/results/7110934fbf36/kure-calibration.json",
+  "actual_smoke_product": {
+    "product_id": "7445648831",
+    "reviews": 497,
+    "units": 1096,
+    "passed": true,
+    "real_bertopic_clusters_created": true
+  },
+  "execution_segments": [
+    {
+      "profile": "fixed_fp16_batch4",
+      "products": [
+        "7445648831",
+        "4320235869"
+      ],
+      "source_commit": "28ce91e",
+      "runner_sha256": "2447e39283d6d1c5a40eb705c4206e65f70749cc4ff052a3eab17757df9ec14d",
+      "completed_reviews": 83682,
+      "completed_units": 190493,
+      "handover_at": "2026-11-04T20:32:05+09:00"
+    },
+    {
+      "profile": "adaptive_fp16_padded_token_budget",
+      "includes_smoke_product": "4483859229",
+      "padded_token_budget": 8192,
+      "max_batch_size": 64,
+      "full_resume_started_at": "2026-11-04T20:35:34+09:00"
+    }
+  ],
+  "embedding_padded_token_budget": 8192,
+  "embedding_max_batch_size": 64,
+  "adaptive_calibration": "6_analysis/results/7110934fbf36/adaptive-batch-calibration.json",
+  "code_commit": "07562d223ff18c5c0ed4adf682cb9c226eb9947a",
+  "tests": {
+    "passed": 92,
+    "failed": 0,
+    "command": "python -m pytest tests 3_kcelectra/test_rtd_core.py -q",
+    "after_adaptive_batch_change": true
+  },
+  "analysis_exit_code": 0,
+  "analysis_completed_at": "2026-11-04T22:09:08.0766367+09:00",
+  "validated_at": "2026-11-04T22:13:21.385605+09:00",
+  "completed_products": 539,
+  "completed_reviews": 642172,
+  "completed_units": 1373045,
+  "validation": "6_analysis/results/7110934fbf36/validation.json",
+  "complaint_export": "7_report/complaints/results/2026-11-04-expanded"
+}

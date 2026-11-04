@@ -1,0 +1,2275 @@
+{
+ "product_id": "8340419245",
+ "product_name": "통통 야채튀김1.5kg 분식집 튀김 에어프라이어가능",
+ "category": "-",
+ "reviews": 750,
+ "voices": 522,
+ "voices_by_month": {
+  "2025-01": 23,
+  "2025-02": 17,
+  "2025-03": 17,
+  "2025-04": 27,
+  "2025-05": 20,
+  "2025-06": 23,
+  "2025-07": 29,
+  "2025-08": 26,
+  "2025-09": 39,
+  "2025-10": 32,
+  "2025-11": 20,
+  "2025-12": 15,
+  "2026-01": 40,
+  "2026-02": 47,
+  "2026-03": 56,
+  "2026-04": 47,
+  "2026-05": 35,
+  "2026-06": 50,
+  "2026-07": 51,
+  "2026-08": 41,
+  "2026-09": 63,
+  "2026-10": 25
+ },
+ "period_count_basis": "purchases_with_review_in_each_period",
+ "period_anchor": "product_last_observed_review_month_may_be_partial",
+ "units": 1599,
+ "sentiment_labels": {
+  "REVIEW": 435,
+  "POS": 1134,
+  "NEG": 81,
+  "NONE": 40,
+  "NEUTRAL": 4,
+  "MIXED": 1
+ },
+ "sentiment_count_basis": "aspect_opinions",
+ "schema": {
+  "id": "bibi-review-aspects",
+  "config_sha256": "90c38dd5165685f79948965cbe045cfdb36d90959707cb2b7ffa4e84f982c1c2",
+  "aspects": [
+   {
+    "code": "taste",
+    "name": "맛·냄새",
+    "definition": "먹거나 냄새 맡을 때의 풍미·간·이취 평가",
+    "include": "맛있음, 밀가루 맛, 치즈 풍미, 짠맛·싱거움",
+    "exclude": "늘어남·질김·바삭함 같은 물성은 texture 후보; 냄새로 변질을 추정하지 않음",
+    "confused_with": [
+     "texture",
+     "freshness"
+    ],
+    "examples": [
+     {
+      "review_id": "4731268928",
+      "text": "고소한치즈맛이아니라실망이네요"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "freshness",
+    "name": "신선도",
+    "definition": "명시적인 신선함·변질·부패 평가",
+    "include": "신선하다, 상했다 등 직접 표현",
+    "exclude": "녹았다는 사실만으로 부패로 판정하지 않음",
+    "confused_with": [
+     "taste",
+     "quality",
+     "packaging"
+    ],
+    "examples": [],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "quality",
+    "name": "제품 상태·하자",
+    "definition": "제품 자체의 손상·해동 상태·하자 평가",
+    "include": "내용물 파손, 녹은 상태에 대한 평가",
+    "exclude": "포장재 손상은 packaging; 식감과 조리 결과는 별도 후보로 검토",
+    "confused_with": [
+     "packaging",
+     "texture",
+     "cooking_result"
+    ],
+    "examples": [
+     {
+      "review_id": "4748326331",
+      "text": "상품은 어느정도 녹아있었네요"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "delivery",
+    "name": "배송",
+    "definition": "도착 속도·지연·배송 경험의 평가",
+    "include": "빠르다, 늦다, 배송에 만족",
+    "exclude": "단순 수령 사실을 자동 긍정으로 만들지 않음; 보냉 원인을 추정해 중복 부여하지 않음",
+    "confused_with": [
+     "packaging",
+     "quality"
+    ],
+    "examples": [
+     {
+      "review_id": "4885033119",
+      "text": "빠른 배송에 만족도 최상입니다"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "packaging",
+    "name": "포장",
+    "definition": "봉지·상자·밀봉·누수·보냉 구성 평가",
+    "include": "꼼꼼한 포장, 아이스팩·드라이아이스 구성 불만",
+    "exclude": "음식 자체 상태는 quality; 배송 지연은 delivery",
+    "confused_with": [
+     "quality",
+     "delivery"
+    ],
+    "examples": [
+     {
+      "review_id": "4748326331",
+      "text": "포장에좀더 신경쓰셨으면.."
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "price",
+    "name": "가격·가성비",
+    "definition": "가격 수준과 가격 대비 가치 평가",
+    "include": "저렴함, 돈 아까움, 가격 대비 만족",
+    "exclude": "할인 구매 사실·가격 숫자만으로 평가를 추정하지 않음",
+    "confused_with": [
+     "quantity"
+    ],
+    "examples": [
+     {
+      "review_id": "4890912569",
+      "text": "싸게 산 거에 만족하고"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "quantity",
+    "name": "총량·크기",
+    "definition": "상품 전체의 양·무게·개수·크기·두께 평가",
+    "include": "전체 양이 많다, 크기가 작다",
+    "exclude": "1kg 구매는 사실일 수 있음; 치즈/튀김옷 비율은 ingredient_composition 후보와 경계 검토",
+    "confused_with": [
+     "ingredient_composition",
+     "price"
+    ],
+    "examples": [
+     {
+      "review_id": "4890912569",
+      "text": "치즈스틱 사이즈는 여자 어른 손가락 굵기 정도네요"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "texture",
+    "name": "식감·물성",
+    "definition": "입안의 촉감과 늘어남·질김·바삭함 등 물성 평가",
+    "include": "치즈가 안 늘어남, 쫀득함, 흐물거림, 딱딱함",
+    "exclude": "풍미는 taste, 재료 비율은 ingredient_composition; 조리 실패 자체는 cooking_result",
+    "confused_with": [
+     "taste",
+     "quality",
+     "cooking_result"
+    ],
+    "examples": [
+     {
+      "review_id": "4914483688",
+      "text": "치즈가 아예 안늘어나요"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "ingredient_composition",
+    "name": "재료 구성·비율",
+    "definition": "특정 재료 함량이나 내용물과 외피의 구성 비율 평가",
+    "include": "치즈가 적다, 튀김옷 비중이 크다",
+    "exclude": "상품 전체 크기·무게는 quantity; 성분 숫자만 언급하면 fact 가능",
+    "confused_with": [
+     "quantity",
+     "taste",
+     "quality"
+    ],
+    "examples": [
+     {
+      "review_id": "4853719449",
+      "text": "안에 치즈는 적고 튀김옷은 두꺼운 느낌이에요"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "cooking_convenience",
+    "name": "조리 편의",
+    "definition": "조리에 필요한 수고·시간·도구의 편리함 평가",
+    "include": "번거로움, 기름 사용 부담, 간편함",
+    "exclude": "온도·시간 설명만 있으면 fact; 맛 평가만 있으면 taste",
+    "confused_with": [
+     "cooking_result",
+     "description_match"
+    ],
+    "examples": [
+     {
+      "review_id": "4792191458",
+      "text": "기름도 아깝고 번거롭기도 해서"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "cooking_result",
+    "name": "조리 결과·적합성",
+    "definition": "조리 방법에 따른 완성·실패·적합성에 대한 평가",
+    "include": "특정 방법으로 조리가 되지 않음, 익힘 실패",
+    "exclude": "바삭함·풍미만 직접 평가하면 texture/taste; 방법·온도 정보만이면 fact",
+    "confused_with": [
+     "texture",
+     "taste",
+     "cooking_convenience",
+     "description_match"
+    ],
+    "examples": [
+     {
+      "review_id": "4905384952",
+      "text": "제대로 된 조리가 불가능 합니다."
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "description_match",
+    "name": "설명과 실제의 일치",
+    "definition": "표기·안내·기대된 제공 내용과 실제의 차이에 대한 고객 평가",
+    "include": "상품명에는 에어프라이어인데 제품 안내에는 없음",
+    "exclude": "단순 타사 비교나 맛 취향 차이만으로 설명 불일치를 추정하지 않음. 고객 주장과 검증된 사실을 구분",
+    "confused_with": [
+     "cooking_result",
+     "quality"
+    ],
+    "examples": [
+     {
+      "review_id": "4763579632",
+      "text": "제목(?)엔 에어프라이어 요리라고 써있는데 제품엔 어디에도 에어프라이어 사용법이 없어요;;;"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "overall_satisfaction",
+    "name": "종합 만족",
+    "definition": "특정 속성을 지목하지 않은 전반적 만족·불만. 용도·상황 만족과 원료 불신·애매한 불만도 여기에 둔다(2026-10-19 정책)",
+    "include": "좋아요, 별로예요, 만족, 실망 / 맥주 안주로 좋네요, 아이들 간식으로 딱이에요(용도 만족) / 가짜 치즈 같아요, 치즈가 싸구려인가?(원료 불신·애매한 불만)",
+    "exclude": "맛있어요처럼 속성이 드러나면 해당 속성. 구매 동기만 말한 문장(\"간식으로 샀어요\")은 사실",
+    "confused_with": [
+     "taste"
+    ],
+    "aggregation": "non_attribute"
+   }
+  ],
+  "sentiment_labels": [
+   "POS",
+   "NEG",
+   "NEUTRAL",
+   "NONE",
+   "MIXED"
+  ]
+ },
+ "period": [
+  "2025-01",
+  "2026-10"
+ ],
+ "recent_months": [
+  "2026-08",
+  "2026-09",
+  "2026-10"
+ ],
+ "recent_voices": 108,
+ "earlier_voices": 437,
+ "overlapping_period_voices": 23,
+ "thresholds": {
+  "aspect": 0.5,
+  "sentiment": 0.5,
+  "status": "uncalibrated",
+  "rising_fdr": 0.05
+ },
+ "joint_model": {
+  "checkpoint_id": "7110934fbf36d081335781b26025ab0d1d8498ec51c677aa8568700aac3fbd85",
+  "status": "unvalidated",
+  "training": {
+   "data_sha256": "678d4a99a3bb0a883d8bd7155619117bfeb47d89e8cc8f18133446a142488483",
+   "epochs": 60,
+   "units": 3498,
+   "aspect_positive_counts": [
+    622,
+    171,
+    244,
+    212,
+    266,
+    279,
+    243,
+    285,
+    110,
+    299,
+    60,
+    48,
+    406
+   ],
+   "aspect_negative_counts": [
+    2855,
+    3273,
+    3200,
+    3264,
+    3207,
+    3198,
+    3233,
+    3193,
+    3366,
+    3173,
+    3416,
+    3426,
+    3071
+   ]
+  }
+ },
+ "aspects": [
+  {
+   "aspect": "taste",
+   "voices": 318,
+   "voices_share": 0.6092,
+   "units": 440,
+   "labels": {
+    "POS": 307,
+    "NONE": 4,
+    "NEUTRAL": 2,
+    "NEG": 11,
+    "MIXED": 1
+   },
+   "pos_share": 0.965,
+   "neg_share": 0.035,
+   "months": {
+    "POS": {
+     "2025-01": 11,
+     "2025-02": 8,
+     "2025-03": 11,
+     "2025-04": 16,
+     "2025-05": 12,
+     "2025-06": 9,
+     "2025-07": 10,
+     "2025-08": 12,
+     "2025-09": 20,
+     "2025-10": 19,
+     "2025-11": 9,
+     "2025-12": 11,
+     "2026-01": 15,
+     "2026-02": 26,
+     "2026-03": 19,
+     "2026-04": 19,
+     "2026-05": 19,
+     "2026-06": 29,
+     "2026-07": 23,
+     "2026-08": 21,
+     "2026-09": 40,
+     "2026-10": 16
+    },
+    "NEG": {
+     "2025-02": 1,
+     "2025-04": 1,
+     "2025-05": 2,
+     "2025-07": 1,
+     "2025-09": 1,
+     "2025-10": 1,
+     "2026-01": 1,
+     "2026-03": 2,
+     "2026-04": 1,
+     "2026-07": 1,
+     "2026-08": 1
+    },
+    "NONE": {
+     "2025-05": 1,
+     "2026-01": 1,
+     "2026-02": 1,
+     "2026-09": 1
+    },
+    "NEUTRAL": {
+     "2026-05": 1,
+     "2026-09": 1
+    },
+    "MIXED": {
+     "2025-09": 1
+    }
+   }
+  },
+  {
+   "aspect": "overall_satisfaction",
+   "voices": 195,
+   "voices_share": 0.3736,
+   "units": 265,
+   "labels": {
+    "NEG": 7,
+    "POS": 189,
+    "NEUTRAL": 1
+   },
+   "pos_share": 0.964,
+   "neg_share": 0.036,
+   "months": {
+    "POS": {
+     "2025-01": 4,
+     "2025-02": 1,
+     "2025-03": 6,
+     "2025-04": 9,
+     "2025-05": 4,
+     "2025-06": 9,
+     "2025-07": 11,
+     "2025-08": 6,
+     "2025-09": 13,
+     "2025-10": 11,
+     "2025-11": 6,
+     "2025-12": 6,
+     "2026-01": 11,
+     "2026-02": 12,
+     "2026-03": 19,
+     "2026-04": 17,
+     "2026-05": 11,
+     "2026-06": 18,
+     "2026-07": 16,
+     "2026-08": 11,
+     "2026-09": 19,
+     "2026-10": 11
+    },
+    "NEG": {
+     "2025-04": 1,
+     "2025-11": 1,
+     "2026-03": 2,
+     "2026-04": 1,
+     "2026-05": 2,
+     "2026-09": 1
+    },
+    "NEUTRAL": {
+     "2025-07": 1
+    }
+   }
+  },
+  {
+   "aspect": "delivery",
+   "voices": 98,
+   "voices_share": 0.1877,
+   "units": 123,
+   "labels": {
+    "POS": 92,
+    "NONE": 5,
+    "NEG": 1
+   },
+   "pos_share": 0.989,
+   "neg_share": 0.011,
+   "months": {
+    "POS": {
+     "2025-01": 2,
+     "2025-02": 3,
+     "2025-03": 1,
+     "2025-04": 6,
+     "2025-05": 2,
+     "2025-06": 4,
+     "2025-07": 5,
+     "2025-08": 5,
+     "2025-09": 1,
+     "2025-10": 3,
+     "2025-11": 1,
+     "2025-12": 3,
+     "2026-01": 6,
+     "2026-02": 5,
+     "2026-03": 7,
+     "2026-04": 9,
+     "2026-05": 7,
+     "2026-06": 10,
+     "2026-07": 11,
+     "2026-08": 6,
+     "2026-09": 9,
+     "2026-10": 4
+    },
+    "NONE": {
+     "2026-01": 1,
+     "2026-03": 1,
+     "2026-04": 1,
+     "2026-08": 3
+    },
+    "NEG": {
+     "2026-07": 1
+    }
+   }
+  },
+  {
+   "aspect": "quantity",
+   "voices": 92,
+   "voices_share": 0.1762,
+   "units": 111,
+   "labels": {
+    "POS": 82,
+    "NONE": 14,
+    "NEG": 3
+   },
+   "pos_share": 0.965,
+   "neg_share": 0.035,
+   "months": {
+    "NONE": {
+     "2025-02": 1,
+     "2025-04": 1,
+     "2025-09": 1,
+     "2025-11": 1,
+     "2026-01": 1,
+     "2026-02": 3,
+     "2026-03": 2,
+     "2026-04": 1,
+     "2026-05": 1,
+     "2026-09": 2
+    },
+    "POS": {
+     "2025-01": 3,
+     "2025-02": 2,
+     "2025-03": 2,
+     "2025-04": 1,
+     "2025-05": 3,
+     "2025-06": 2,
+     "2025-07": 1,
+     "2025-08": 3,
+     "2025-09": 7,
+     "2025-10": 7,
+     "2025-12": 4,
+     "2026-01": 8,
+     "2026-02": 6,
+     "2026-03": 8,
+     "2026-04": 4,
+     "2026-05": 5,
+     "2026-06": 5,
+     "2026-07": 7,
+     "2026-08": 2,
+     "2026-09": 4,
+     "2026-10": 2
+    },
+    "NEG": {
+     "2025-09": 1,
+     "2026-03": 1,
+     "2026-06": 1
+    }
+   }
+  },
+  {
+   "aspect": "cooking_convenience",
+   "voices": 59,
+   "voices_share": 0.113,
+   "units": 78,
+   "labels": {
+    "NEG": 6,
+    "POS": 57
+   },
+   "pos_share": 0.905,
+   "neg_share": 0.095,
+   "months": {
+    "POS": {
+     "2025-01": 3,
+     "2025-02": 2,
+     "2025-03": 2,
+     "2025-05": 3,
+     "2025-06": 1,
+     "2025-07": 1,
+     "2025-08": 3,
+     "2025-09": 3,
+     "2025-10": 3,
+     "2025-11": 5,
+     "2025-12": 1,
+     "2026-01": 5,
+     "2026-02": 5,
+     "2026-03": 3,
+     "2026-04": 2,
+     "2026-05": 3,
+     "2026-06": 3,
+     "2026-07": 1,
+     "2026-08": 6,
+     "2026-09": 3,
+     "2026-10": 2
+    },
+    "NEG": {
+     "2025-06": 1,
+     "2025-10": 1,
+     "2025-11": 1,
+     "2026-03": 1,
+     "2026-05": 1,
+     "2026-06": 1
+    }
+   }
+  },
+  {
+   "aspect": "price",
+   "voices": 58,
+   "voices_share": 0.1111,
+   "units": 73,
+   "labels": {
+    "POS": 55,
+    "NEG": 2,
+    "NONE": 1
+   },
+   "pos_share": 0.965,
+   "neg_share": 0.035,
+   "months": {
+    "POS": {
+     "2025-01": 2,
+     "2025-02": 1,
+     "2025-03": 2,
+     "2025-04": 5,
+     "2025-05": 1,
+     "2025-06": 2,
+     "2025-07": 1,
+     "2025-08": 1,
+     "2025-09": 1,
+     "2025-11": 2,
+     "2026-01": 5,
+     "2026-02": 4,
+     "2026-03": 5,
+     "2026-04": 4,
+     "2026-05": 4,
+     "2026-06": 5,
+     "2026-07": 9,
+     "2026-08": 5,
+     "2026-09": 4,
+     "2026-10": 1
+    },
+    "NONE": {
+     "2025-04": 1
+    },
+    "NEG": {
+     "2026-03": 1,
+     "2026-09": 1
+    }
+   }
+  },
+  {
+   "aspect": "texture",
+   "voices": 43,
+   "voices_share": 0.0824,
+   "units": 50,
+   "labels": {
+    "NEG": 16,
+    "POS": 29
+   },
+   "pos_share": 0.644,
+   "neg_share": 0.356,
+   "months": {
+    "POS": {
+     "2025-01": 2,
+     "2025-02": 1,
+     "2025-07": 1,
+     "2025-09": 2,
+     "2025-10": 1,
+     "2025-11": 1,
+     "2025-12": 1,
+     "2026-01": 2,
+     "2026-02": 1,
+     "2026-03": 2,
+     "2026-04": 2,
+     "2026-05": 1,
+     "2026-06": 2,
+     "2026-07": 3,
+     "2026-08": 2,
+     "2026-09": 5
+    },
+    "NEG": {
+     "2025-02": 1,
+     "2025-04": 3,
+     "2025-07": 1,
+     "2026-01": 1,
+     "2026-02": 1,
+     "2026-03": 2,
+     "2026-04": 3,
+     "2026-05": 1,
+     "2026-06": 1,
+     "2026-09": 2
+    }
+   }
+  },
+  {
+   "aspect": "quality",
+   "voices": 30,
+   "voices_share": 0.0575,
+   "units": 37,
+   "labels": {
+    "NEG": 11,
+    "NONE": 1,
+    "POS": 20
+   },
+   "pos_share": 0.645,
+   "neg_share": 0.355,
+   "months": {
+    "NONE": {
+     "2025-03": 1
+    },
+    "POS": {
+     "2025-01": 1,
+     "2025-02": 2,
+     "2025-06": 3,
+     "2025-10": 1,
+     "2026-01": 1,
+     "2026-02": 1,
+     "2026-06": 2,
+     "2026-07": 5,
+     "2026-08": 2,
+     "2026-09": 2,
+     "2026-10": 1
+    },
+    "NEG": {
+     "2025-03": 1,
+     "2025-06": 1,
+     "2025-09": 1,
+     "2025-10": 1,
+     "2026-01": 2,
+     "2026-03": 1,
+     "2026-04": 2,
+     "2026-05": 1,
+     "2026-07": 1,
+     "2026-09": 1
+    }
+   }
+  },
+  {
+   "aspect": "ingredient_composition",
+   "voices": 26,
+   "voices_share": 0.0498,
+   "units": 31,
+   "labels": {
+    "NONE": 9,
+    "NEG": 5,
+    "POS": 14
+   },
+   "pos_share": 0.737,
+   "neg_share": 0.263,
+   "months": {
+    "POS": {
+     "2025-01": 1,
+     "2025-02": 1,
+     "2025-06": 1,
+     "2026-02": 1,
+     "2026-04": 1,
+     "2026-05": 1,
+     "2026-06": 1,
+     "2026-07": 4,
+     "2026-08": 2,
+     "2026-09": 1,
+     "2026-10": 1
+    },
+    "NONE": {
+     "2025-07": 1,
+     "2025-11": 1,
+     "2026-01": 2,
+     "2026-02": 2,
+     "2026-03": 1,
+     "2026-06": 1,
+     "2026-09": 1
+    },
+    "NEG": {
+     "2025-01": 1,
+     "2025-06": 1,
+     "2025-08": 1,
+     "2025-11": 1,
+     "2026-03": 1,
+     "2026-06": 1
+    }
+   }
+  },
+  {
+   "aspect": "packaging",
+   "voices": 24,
+   "voices_share": 0.046,
+   "units": 29,
+   "labels": {
+    "NEG": 6,
+    "POS": 19,
+    "NONE": 3
+   },
+   "pos_share": 0.76,
+   "neg_share": 0.24,
+   "months": {
+    "POS": {
+     "2025-01": 1,
+     "2025-03": 2,
+     "2025-04": 2,
+     "2025-07": 1,
+     "2026-01": 1,
+     "2026-02": 1,
+     "2026-05": 1,
+     "2026-06": 2,
+     "2026-07": 3,
+     "2026-08": 1,
+     "2026-09": 3,
+     "2026-10": 2
+    },
+    "NEG": {
+     "2025-04": 1,
+     "2025-09": 1,
+     "2026-06": 1,
+     "2026-07": 1,
+     "2026-08": 2
+    },
+    "NONE": {
+     "2025-07": 1,
+     "2026-08": 2
+    }
+   }
+  },
+  {
+   "aspect": "cooking_result",
+   "voices": 18,
+   "voices_share": 0.0345,
+   "units": 18,
+   "labels": {
+    "NONE": 1,
+    "POS": 12,
+    "NEG": 5
+   },
+   "pos_share": 0.706,
+   "neg_share": 0.294,
+   "months": {
+    "NEG": {
+     "2025-08": 1,
+     "2026-04": 3,
+     "2026-09": 1
+    },
+    "POS": {
+     "2025-07": 1,
+     "2025-08": 1,
+     "2025-10": 1,
+     "2026-01": 1,
+     "2026-02": 1,
+     "2026-05": 3,
+     "2026-06": 1,
+     "2026-08": 2,
+     "2026-09": 1
+    },
+    "NONE": {
+     "2025-10": 1
+    }
+   }
+  },
+  {
+   "aspect": "freshness",
+   "voices": 3,
+   "voices_share": 0.0057,
+   "units": 3,
+   "labels": {
+    "POS": 3
+   },
+   "pos_share": 1.0,
+   "neg_share": 0.0,
+   "months": {
+    "POS": {
+     "2026-07": 1,
+     "2026-08": 2
+    }
+   }
+  },
+  {
+   "aspect": "description_match",
+   "voices": 2,
+   "voices_share": 0.0038,
+   "units": 2,
+   "labels": {
+    "POS": 2
+   },
+   "pos_share": 1.0,
+   "neg_share": 0.0,
+   "months": {
+    "POS": {
+     "2026-02": 1,
+     "2026-10": 1
+    }
+   }
+  },
+  {
+   "aspect": "(속성 없음)",
+   "voices": 263,
+   "voices_share": 0.5038,
+   "units": 435,
+   "labels": {
+    "REVIEW": 263
+   },
+   "pos_share": null,
+   "neg_share": null,
+   "months": {
+    "REVIEW": {
+     "2025-01": 15,
+     "2025-02": 9,
+     "2025-03": 11,
+     "2025-04": 10,
+     "2025-05": 9,
+     "2025-06": 9,
+     "2025-07": 12,
+     "2025-08": 9,
+     "2025-09": 19,
+     "2025-10": 12,
+     "2025-11": 8,
+     "2025-12": 6,
+     "2026-01": 13,
+     "2026-02": 24,
+     "2026-03": 24,
+     "2026-04": 21,
+     "2026-05": 13,
+     "2026-06": 21,
+     "2026-07": 19,
+     "2026-08": 19,
+     "2026-09": 24,
+     "2026-10": 6
+    }
+   }
+  }
+ ],
+ "buckets": {
+  "overall_satisfaction|NEG": {
+   "aspect": "overall_satisfaction",
+   "label": "NEG",
+   "units": 9,
+   "voices": 7,
+   "min_cluster_size": 0,
+   "unique_texts": 9,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 9,
+     "share": 1.0,
+     "unique_texts": 9,
+     "keywords": [],
+     "top_texts": [
+      "먹어도될지? (1)",
+      "불안해요 (1)",
+      "분식집 튀김보단 살짝 아쉽지만 (1)",
+      "분식집 야채튀김 생각으로 주문하면 실망하실꺼예요. (1)",
+      "잘안먹게 되네요 (1)"
+     ],
+     "representative": [],
+     "voices": 7,
+     "recent_voices": 1,
+     "earlier_voices": 6,
+     "per_100_voices_recent": 0.9259259259259259,
+     "per_100_voices_earlier": 1.3729977116704806,
+     "change_pp": -0.44707178574455464,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "overall_satisfaction|POS": {
+   "aspect": "overall_satisfaction",
+   "label": "POS",
+   "units": 254,
+   "voices": 189,
+   "min_cluster_size": 15,
+   "unique_texts": 183,
+   "clustering_status": "clustered",
+   "groups": [
+    {
+     "topic": 0,
+     "units": 170,
+     "share": 0.693,
+     "unique_texts": 102,
+     "keywords": [
+      "좋다",
+      "만족",
+      "제품",
+      "상품",
+      "구매",
+      "좋아하다",
+      "잘",
+      "아이"
+     ],
+     "top_texts": [
+      "좋아요 (31)",
+      "만족합니다 (15)",
+      "좋아요. (9)",
+      "만족합니다. (4)",
+      "상품만족해요 (4)"
+     ],
+     "representative": [
+      "좋은제품 잘 구매했습니다",
+      "좋은 상품입니다.",
+      "잘이용하고있습니당"
+     ],
+     "voices": 131,
+     "recent_voices": 27,
+     "earlier_voices": 106,
+     "per_100_voices_recent": 25.0,
+     "per_100_voices_earlier": 24.25629290617849,
+     "change_pp": 0.7437070938215093,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    },
+    {
+     "topic": 1,
+     "units": 30,
+     "share": 0.143,
+     "unique_texts": 27,
+     "keywords": [
+      "먹다",
+      "잘",
+      "같다",
+      "괜찮다",
+      "방금",
+      "대체로",
+      "삭",
+      "순"
+     ],
+     "top_texts": [
+      "잘먹었습니다 (3)",
+      "잘 먹었습니다. (2)",
+      "잘먹고있습니다 (1)",
+      "잘 먹었어요~~ (1)",
+      "잘먹고있습니다. (1)"
+     ],
+     "representative": [
+      "잘먹고있습니다.",
+      "아주 잘먹구 있어요",
+      "잘먹고 있습니다 ~!"
+     ],
+     "voices": 27,
+     "recent_voices": 4,
+     "earlier_voices": 23,
+     "per_100_voices_recent": 3.7037037037037037,
+     "per_100_voices_earlier": 5.2631578947368425,
+     "change_pp": -1.5594541910331388,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    },
+    {
+     "topic": 2,
+     "units": 26,
+     "share": 0.127,
+     "unique_texts": 26,
+     "keywords": [
+      "떡볶이",
+      "간식",
+      "같이",
+      "먹다",
+      "때",
+      "집",
+      "좋다",
+      "곁들이다"
+     ],
+     "top_texts": [
+      "떡볶이랑 궁합이 좋아요 (1)",
+      "떡볶이랑같이 필수! (1)",
+      "입이심심할때 간식으로딱이네요 (1)",
+      "떡볶이랑 같이 에어프라이에 돌려 먹으니 좋아요~ (1)",
+      "떡볶이 해서 먹으면 간식용으로도 너무 괜찮아요 (1)"
+     ],
+     "representative": [
+      "떡볶이랑 먹으면 굿귯",
+      "떡볶이 해서 먹으면 간식용으로도 너무 괜찮아요",
+      "떡볶이에 넣어서 먹으니 좋아요"
+     ],
+     "voices": 24,
+     "recent_voices": 1,
+     "earlier_voices": 23,
+     "per_100_voices_recent": 0.9259259259259259,
+     "per_100_voices_earlier": 5.2631578947368425,
+     "change_pp": -4.337231968810917,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    },
+    {
+     "topic": 3,
+     "units": 19,
+     "share": 0.095,
+     "unique_texts": 19,
+     "keywords": [
+      "튀김",
+      "야채",
+      "좋아하다",
+      "추천",
+      "메뉴",
+      "직원",
+      "하다",
+      "좋다"
+     ],
+     "top_texts": [
+      "야채튀김좋아요 (1)",
+      "한동안 요런 튀김 꽂혀서 잘 먹었어요 ㅋㅋ (1)",
+      "회사 점심 메뉴로 직원들이 가장 좋아하는 튀김이에요~ (1)",
+      "아주 만족도가 높은 튀김중. (1)",
+      "야채튀김 좋아요!! (1)"
+     ],
+     "representative": [
+      "야채튀김 좋아요~~",
+      "야채튀김 좋아요!!",
+      "야채튀김 추천합니다"
+     ],
+     "voices": 18,
+     "recent_voices": 4,
+     "earlier_voices": 14,
+     "per_100_voices_recent": 3.7037037037037037,
+     "per_100_voices_earlier": 3.203661327231121,
+     "change_pp": 0.5000423764725825,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    },
+    {
+     "topic": -1,
+     "units": 9,
+     "share": 0.042,
+     "unique_texts": 9,
+     "keywords": [],
+     "top_texts": [
+      "분식집갈필요가없습니다ㅎ (1)",
+      "야식이나 술안주로 좋아요 (1)",
+      "야채 싫어하는 아이도 잘 먹어요 (1)",
+      "이게이게 요물이네요 (1)",
+      "안시켜먹어도 됨 (1)"
+     ],
+     "representative": [],
+     "voices": 8,
+     "recent_voices": 1,
+     "earlier_voices": 7,
+     "per_100_voices_recent": 0.9259259259259259,
+     "per_100_voices_earlier": 1.6018306636155606,
+     "change_pp": -0.6759047376896347,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "taste|NEG": {
+   "aspect": "taste",
+   "label": "NEG",
+   "units": 14,
+   "voices": 11,
+   "min_cluster_size": 0,
+   "unique_texts": 14,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 14,
+     "share": 1.0,
+     "unique_texts": 14,
+     "keywords": [],
+     "top_texts": [
+      "저는별로였어요 (1)",
+      "좀 자극적이네요 (1)",
+      "야채튀김이 거진 고구마맛 나요 (1)",
+      "알던 야채튀김보다 고구마 맛이 노무 많이나요 (1)",
+      "좀 자극적이긴 한데 (1)"
+     ],
+     "representative": [],
+     "voices": 11,
+     "recent_voices": 1,
+     "earlier_voices": 10,
+     "per_100_voices_recent": 0.9259259259259259,
+     "per_100_voices_earlier": 2.288329519450801,
+     "change_pp": -1.362403593524875,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "taste|POS": {
+   "aspect": "taste",
+   "label": "POS",
+   "units": 419,
+   "voices": 307,
+   "min_cluster_size": 15,
+   "unique_texts": 291,
+   "clustering_status": "clustered",
+   "groups": [
+    {
+     "topic": 1,
+     "units": 145,
+     "share": 0.414,
+     "unique_texts": 42,
+     "keywords": [
+      "맛있다",
+      "달달하다",
+      "맛나다",
+      "끄다",
+      "걱정",
+      "짱",
+      "내다",
+      "도리"
+     ],
+     "top_texts": [
+      "맛있어요 (65)",
+      "맛있어요. (13)",
+      "맛있고 (8)",
+      "맛있습니다 (8)",
+      "맛있어요! (4)"
+     ],
+     "representative": [
+      "먹었더니 맛있네요~!",
+      "오~~ 이거 맛있어요",
+      "부드러운게 맛있어요"
+     ],
+     "voices": 127,
+     "recent_voices": 19,
+     "earlier_voices": 108,
+     "per_100_voices_recent": 17.59259259259259,
+     "per_100_voices_earlier": 24.71395881006865,
+     "change_pp": -7.121366217476059,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    },
+    {
+     "topic": 0,
+     "units": 53,
+     "share": 0.147,
+     "unique_texts": 52,
+     "keywords": [
+      "튀김",
+      "야채",
+      "고구마",
+      "맛있다",
+      "똑같다",
+      "맛나다",
+      "먹다",
+      "너무"
+     ],
+     "top_texts": [
+      "야채튀김 너무 맛있어요 (2)",
+      "고구마 야채가 고소하니 맛있어요 (1)",
+      "야채튀김 너무 맛나요 (1)",
+      "고구마 들어가서 달달하니 맛있어요 (1)",
+      "맛있는튀김을 저렴한가격에 간편하게 해 먹을수있어서 너무 좋아요 (1)"
+     ],
+     "representative": [
+      "야채튀김 맛있어요",
+      "야채튀김 맛있어요.",
+      "야채튀김 너무 맛있어요"
+     ],
+     "voices": 45,
+     "recent_voices": 13,
+     "earlier_voices": 34,
+     "per_100_voices_recent": 12.037037037037036,
+     "per_100_voices_earlier": 7.780320366132723,
+     "change_pp": 4.256716670904313,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    },
+    {
+     "topic": 3,
+     "units": 47,
+     "share": 0.137,
+     "unique_texts": 38,
+     "keywords": [
+      "잘",
+      "먹다",
+      "맛있다",
+      "다",
+      "항상",
+      "하다",
+      "딸아이",
+      "되다"
+     ],
+     "top_texts": [
+      "맛있게 잘 먹었습니다 (6)",
+      "맛있게 잘먹었습니다 (4)",
+      "맛있게잘먹었습니다 (2)",
+      "맛있게잘먹엏어요 (1)",
+      "너무 맛있게 잘먹었습니다 (1)"
+     ],
+     "representative": [
+      "맛있게 잘먹었습니다",
+      "맛있게 잘 먹었습니다",
+      "맛있게 잘 먹었어요"
+     ],
+     "voices": 42,
+     "recent_voices": 8,
+     "earlier_voices": 35,
+     "per_100_voices_recent": 7.407407407407407,
+     "per_100_voices_earlier": 8.009153318077804,
+     "change_pp": -0.6017459106703962,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    },
+    {
+     "topic": 2,
+     "units": 43,
+     "share": 0.127,
+     "unique_texts": 41,
+     "keywords": [
+      "맛",
+      "좋다",
+      "가격",
+      "괜찮다",
+      "있다",
+      "배송",
+      "간",
+      "딱"
+     ],
+     "top_texts": [
+      "맛도 좋아요 (2)",
+      "맛도 좋고 (2)",
+      "예전 분식집 맛 그대로입니다.. (1)",
+      "맛좋으네요 (1)",
+      "맛,가격 만족합니다.. (1)"
+     ],
+     "representative": [
+      "맛도 좋았습니다.",
+      "ㅠ맛도 좋네요 ㅎㅎ",
+      "착한가격 맛도 좋네요"
+     ],
+     "voices": 39,
+     "recent_voices": 9,
+     "earlier_voices": 30,
+     "per_100_voices_recent": 8.333333333333334,
+     "per_100_voices_earlier": 6.864988558352403,
+     "change_pp": 1.468344774980931,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    },
+    {
+     "topic": 4,
+     "units": 30,
+     "share": 0.094,
+     "unique_texts": 30,
+     "keywords": [
+      "돌리다",
+      "에프",
+      "에어프라이어",
+      "먹다",
+      "에어프라이기",
+      "에어",
+      "맛있다",
+      "에어프라이"
+     ],
+     "top_texts": [
+      "에어프라이기로 돌려서 먹으니 금방 튀긴거처럼 맛있어요~ (1)",
+      "냥동냠새안나고 에프에도 ok (1)",
+      "에어프라이어에 하면 맛있어요 (1)",
+      "에프에 앞뒤로 잘 돌려가며 구우면 몹시 맛잇음 바삭바삭ㅇㅇ 국내생산인 것도 좋음 (1)",
+      "에어프라이기에 돌려 먹으니 맛있네요 (1)"
+     ],
+     "representative": [
+      "에어프라이어에 돌려먹으니 맛있네요",
+      "에어프라이기에 돌려 먹으니 맛있네요",
+      "에어프라이에 돌려 먹으면 맛있어요"
+     ],
+     "voices": 29,
+     "recent_voices": 6,
+     "earlier_voices": 23,
+     "per_100_voices_recent": 5.555555555555555,
+     "per_100_voices_earlier": 5.2631578947368425,
+     "change_pp": 0.2923976608187129,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    },
+    {
+     "topic": 5,
+     "units": 22,
+     "share": 0.072,
+     "unique_texts": 22,
+     "keywords": [
+      "너무",
+      "진짜",
+      "맛있다",
+      "아주",
+      "제일",
+      "넘",
+      "때",
+      "냉동"
+     ],
+     "top_texts": [
+      "아주 맛있어요. (1)",
+      "맛은 정말 최고 입니다 (1)",
+      "먹을 때마다 너무 맛있네요. (1)",
+      "너무 맛있어요 (1)",
+      "아주 맛있어요 (1)"
+     ],
+     "representative": [
+      "너무 맛있네요^^",
+      "이거너무맛있어요",
+      "너무 맛있어요 ~~^^"
+     ],
+     "voices": 22,
+     "recent_voices": 10,
+     "earlier_voices": 12,
+     "per_100_voices_recent": 9.25925925925926,
+     "per_100_voices_earlier": 2.745995423340961,
+     "change_pp": 6.513263835918298,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    },
+    {
+     "topic": 6,
+     "units": 22,
+     "share": 0.062,
+     "unique_texts": 20,
+     "keywords": [
+      "구매",
+      "주문",
+      "또",
+      "맛있다",
+      "사다",
+      "있다",
+      "맛나",
+      "비비수산"
+     ],
+     "top_texts": [
+      "맛있어서 재구매했어요~ (2)",
+      "맛있어서 재구매 했어요 (2)",
+      "댜용량으로 맛도 좋구 잘샀어요 (1)",
+      "맛있어서 재주문했어요 (1)",
+      "맛있어서 재구매했습니다 (1)"
+     ],
+     "representative": [
+      "맛있어서 재구매 했어요",
+      "맛있어서 재구매했습니다",
+      "맛있어서 재구매했어요~"
+     ],
+     "voices": 19,
+     "recent_voices": 6,
+     "earlier_voices": 13,
+     "per_100_voices_recent": 5.555555555555555,
+     "per_100_voices_earlier": 2.9748283752860414,
+     "change_pp": 2.580727180269514,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    },
+    {
+     "topic": -1,
+     "units": 57,
+     "share": 0.173,
+     "unique_texts": 46,
+     "keywords": [],
+     "top_texts": [
+      "맛잇어요 (8)",
+      "맛나요 (3)",
+      "맛 (3)",
+      "떡볶이랑 궁합이 좋아요 (1)",
+      "더 감칠맛이 있어 맛있어요 (1)"
+     ],
+     "representative": [],
+     "voices": 53,
+     "recent_voices": 10,
+     "earlier_voices": 43,
+     "per_100_voices_recent": 9.25925925925926,
+     "per_100_voices_earlier": 9.839816933638444,
+     "change_pp": -0.5805576743791843,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "texture|NEG": {
+   "aspect": "texture",
+   "label": "NEG",
+   "units": 16,
+   "voices": 16,
+   "min_cluster_size": 0,
+   "unique_texts": 16,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 16,
+     "share": 1.0,
+     "unique_texts": 16,
+     "keywords": [],
+     "top_texts": [
+      "바삭히지도안고 (1)",
+      "튀김은 다 녹아 물렁거리네요 (1)",
+      "하지만 바삭바삭한 튀김은 아닙니다 (1)",
+      "야채는 좀 눅눅한편!! (1)",
+      "에어프라이어를 사용하지 않아서인지 바삭하진 않지만 (1)"
+     ],
+     "representative": [],
+     "voices": 16,
+     "recent_voices": 2,
+     "earlier_voices": 14,
+     "per_100_voices_recent": 1.8518518518518519,
+     "per_100_voices_earlier": 3.203661327231121,
+     "change_pp": -1.3518094753792693,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "texture|POS": {
+   "aspect": "texture",
+   "label": "POS",
+   "units": 34,
+   "voices": 29,
+   "min_cluster_size": 0,
+   "unique_texts": 31,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 34,
+     "share": 1.0,
+     "unique_texts": 31,
+     "keywords": [],
+     "top_texts": [
+      "바삭하고 (4)",
+      "에프에 데워먹으니 바삭해요 (1)",
+      "에프에 앞뒤로 잘 돌려가며 구우면 몹시 맛잇음 바삭바삭ㅇㅇ 국내생산인 것도 좋음 (1)",
+      "에프로 돌리니 겉바속촉에 포슬하니 맛이 있네요. (1)",
+      "나름 단백하고 (1)"
+     ],
+     "representative": [],
+     "voices": 29,
+     "recent_voices": 7,
+     "earlier_voices": 22,
+     "per_100_voices_recent": 6.481481481481482,
+     "per_100_voices_earlier": 5.034324942791762,
+     "change_pp": 1.44715653868972,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "cooking_convenience|NEG": {
+   "aspect": "cooking_convenience",
+   "label": "NEG",
+   "units": 6,
+   "voices": 6,
+   "min_cluster_size": 0,
+   "unique_texts": 6,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 6,
+     "share": 1.0,
+     "unique_texts": 6,
+     "keywords": [],
+     "top_texts": [
+      "기름은 부담스럽고 (1)",
+      "부서지는 단점말곤 괜팒아요 (1)",
+      "손수 만들기엔 난이도가 너무 높은 야채튀김. (1)",
+      "후라이팬은 불조절 잘못하면 금방 타네요 (1)",
+      "시간낭비 NO!! (1)"
+     ],
+     "representative": [],
+     "voices": 6,
+     "recent_voices": 0,
+     "earlier_voices": 6,
+     "per_100_voices_recent": 0.0,
+     "per_100_voices_earlier": 1.3729977116704806,
+     "change_pp": -1.3729977116704806,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "cooking_convenience|POS": {
+   "aspect": "cooking_convenience",
+   "label": "POS",
+   "units": 72,
+   "voices": 57,
+   "min_cluster_size": 15,
+   "unique_texts": 72,
+   "clustering_status": "clustered",
+   "groups": [
+    {
+     "topic": 0,
+     "units": 27,
+     "share": 0.421,
+     "unique_texts": 27,
+     "keywords": [
+      "먹다",
+      "좋다",
+      "편하다",
+      "간편하다",
+      "있다",
+      "조리",
+      "집",
+      "사용"
+     ],
+     "top_texts": [
+      "명절날 별도로 전할필요 없어 좋았어요 (1)",
+      "조리가 간단해요. (1)",
+      "편하게 먹을 수 있어서 너무 좋아요 (1)",
+      "편하게 간당하기 먹긴 좋아요 (1)",
+      "패키지라서 더 편리하고 (1)"
+     ],
+     "representative": [
+      "간편하게 먹을수 있어 참 좋아요",
+      "간편하게 먹을수 있어서 좋아요",
+      "편하게 먹을 수 있어서 너무 좋아요"
+     ],
+     "voices": 24,
+     "recent_voices": 6,
+     "earlier_voices": 18,
+     "per_100_voices_recent": 5.555555555555555,
+     "per_100_voices_earlier": 4.118993135011442,
+     "change_pp": 1.4365624205441136,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    },
+    {
+     "topic": 1,
+     "units": 16,
+     "share": 0.281,
+     "unique_texts": 16,
+     "keywords": [
+      "에어프라이어",
+      "바로",
+      "하다",
+      "먹다",
+      "있다",
+      "조리",
+      "편리",
+      "에어프라이"
+     ],
+     "top_texts": [
+      "야채튀김을 에어프라이어로 사용해서 바로 먹을 수 있어서 편리하네요. (1)",
+      "튀김먹고싶을때 꺼내서 에어프라이기에 돌려먹으면 간편하고 (1)",
+      "도착하자마자 간편하게 렌지에 데웠는데 (1)",
+      "에어후라이어 이용가능해서 편하고 (1)",
+      "에어프라이를 이용해서 바로 먹을 수 있는 제품이라 편리하고 (1)"
+     ],
+     "representative": [
+      "에어프라이어에 구워서 먹을 수 있어서 편리합니다.",
+      "에어프라이어로 간편하게 조리가 되니 더 좋아요.",
+      "에어프라이어로 간단하게 조리해 먹습니다."
+     ],
+     "voices": 16,
+     "recent_voices": 2,
+     "earlier_voices": 14,
+     "per_100_voices_recent": 1.8518518518518519,
+     "per_100_voices_earlier": 3.203661327231121,
+     "change_pp": -1.3518094753792693,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    },
+    {
+     "topic": -1,
+     "units": 29,
+     "share": 0.474,
+     "unique_texts": 29,
+     "keywords": [],
+     "top_texts": [
+      "간편하게 에어에 돌리면 맥주 안주로 굿입니다.. (1)",
+      "에프 180도 10분이면 충분하네요. (1)",
+      "냥동냠새안나고 에프에도 ok (1)",
+      "티튀김먹을수있어편하네요 (1)",
+      "야채튀김을 편하게 먹을 수 있어서 좋아요. (1)"
+     ],
+     "representative": [],
+     "voices": 27,
+     "recent_voices": 5,
+     "earlier_voices": 22,
+     "per_100_voices_recent": 4.62962962962963,
+     "per_100_voices_earlier": 5.034324942791762,
+     "change_pp": -0.40469531316213203,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "delivery|NEG": {
+   "aspect": "delivery",
+   "label": "NEG",
+   "units": 1,
+   "voices": 1,
+   "min_cluster_size": 0,
+   "unique_texts": 1,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 1,
+     "share": 1.0,
+     "unique_texts": 1,
+     "keywords": [],
+     "top_texts": [
+      "다만아이스박스두개로 배송되 불편 했습니다. (1)"
+     ],
+     "representative": [],
+     "voices": 1,
+     "recent_voices": 0,
+     "earlier_voices": 1,
+     "per_100_voices_recent": 0.0,
+     "per_100_voices_earlier": 0.2288329519450801,
+     "change_pp": -0.2288329519450801,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "delivery|POS": {
+   "aspect": "delivery",
+   "label": "POS",
+   "units": 116,
+   "voices": 92,
+   "min_cluster_size": 15,
+   "unique_texts": 58,
+   "clustering_status": "no_clusters",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 116,
+     "share": 1.0,
+     "unique_texts": 58,
+     "keywords": [],
+     "top_texts": [
+      "배송빠르고 (21)",
+      "배송도 빠르고 (17)",
+      "배송 빠르고 (11)",
+      "빠른배송감사합니다 ~~^^ (6)",
+      "빠르고 (3)"
+     ],
+     "representative": [],
+     "voices": 92,
+     "recent_voices": 16,
+     "earlier_voices": 78,
+     "per_100_voices_recent": 14.814814814814815,
+     "per_100_voices_earlier": 17.848970251716246,
+     "change_pp": -3.0341554369014307,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "price|NEG": {
+   "aspect": "price",
+   "label": "NEG",
+   "units": 2,
+   "voices": 2,
+   "min_cluster_size": 0,
+   "unique_texts": 2,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 2,
+     "share": 1.0,
+     "unique_texts": 2,
+     "keywords": [],
+     "top_texts": [
+      "마트꺼는 비싸기도 하고 (1)",
+      "배달은 비싸고 (1)"
+     ],
+     "representative": [],
+     "voices": 2,
+     "recent_voices": 1,
+     "earlier_voices": 1,
+     "per_100_voices_recent": 0.9259259259259259,
+     "per_100_voices_earlier": 0.2288329519450801,
+     "change_pp": 0.6970929739808458,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "price|POS": {
+   "aspect": "price",
+   "label": "POS",
+   "units": 70,
+   "voices": 55,
+   "min_cluster_size": 15,
+   "unique_texts": 59,
+   "clustering_status": "no_clusters",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 70,
+     "share": 1.0,
+     "unique_texts": 59,
+     "keywords": [],
+     "top_texts": [
+      "저렴한가격에 잘산거같아요 (4)",
+      "가성비 좋아요 (3)",
+      "가격도 저렴하고 (3)",
+      "싸고 (2)",
+      "저렴하게 잘 구매 합니다. (2)"
+     ],
+     "representative": [],
+     "voices": 55,
+     "recent_voices": 9,
+     "earlier_voices": 49,
+     "per_100_voices_recent": 8.333333333333334,
+     "per_100_voices_earlier": 11.212814645308924,
+     "change_pp": -2.8794813119755904,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "quantity|NEG": {
+   "aspect": "quantity",
+   "label": "NEG",
+   "units": 4,
+   "voices": 3,
+   "min_cluster_size": 0,
+   "unique_texts": 4,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 4,
+     "share": 1.0,
+     "unique_texts": 4,
+     "keywords": [],
+     "top_texts": [
+      "크기가 점점 작아지는건지 (1)",
+      "조금 큼지막하게 왓음 좋겠네용 (1)",
+      "양도 적어서 아쉬웠거든요^^;; (1)",
+      "살짝 아쉬운 점은 양파 양이 좀 증가하고 (1)"
+     ],
+     "representative": [],
+     "voices": 3,
+     "recent_voices": 0,
+     "earlier_voices": 3,
+     "per_100_voices_recent": 0.0,
+     "per_100_voices_earlier": 0.6864988558352403,
+     "change_pp": -0.6864988558352403,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "quantity|POS": {
+   "aspect": "quantity",
+   "label": "POS",
+   "units": 92,
+   "voices": 82,
+   "min_cluster_size": 15,
+   "unique_texts": 67,
+   "clustering_status": "clustered",
+   "groups": [
+    {
+     "topic": 1,
+     "units": 41,
+     "share": 0.488,
+     "unique_texts": 18,
+     "keywords": [
+      "많다",
+      "양",
+      "엄청",
+      "무시",
+      "듀",
+      "되다",
+      "어마어마하다",
+      "아주"
+     ],
+     "top_texts": [
+      "양도 많고 (21)",
+      "양도많고 (3)",
+      "양도 많아요 (2)",
+      "양이 어마무시하네요^ (1)",
+      "양도 꽤 되서 배불러요 (1)"
+     ],
+     "representative": [
+      "양이 엄청 많네요~",
+      "가격대비 양도 많고",
+      "양도 꽤 되서 배불러요"
+     ],
+     "voices": 40,
+     "recent_voices": 3,
+     "earlier_voices": 37,
+     "per_100_voices_recent": 2.7777777777777777,
+     "per_100_voices_earlier": 8.466819221967963,
+     "change_pp": -5.6890414441901855,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    },
+    {
+     "topic": 0,
+     "units": 23,
+     "share": 0.268,
+     "unique_texts": 23,
+     "keywords": [
+      "좋다",
+      "넉넉",
+      "양",
+      "용량",
+      "먹다",
+      "푸짐",
+      "넉넉하다",
+      "저렴하다"
+     ],
+     "top_texts": [
+      "고추는 통통하고 (1)",
+      "양이 생각보다 더 많아서 너무 좋네요ㅎㅎ (1)",
+      "튼실하고 (1)",
+      "넉넉한 양이라 너무 좋습니다. (1)",
+      "양도 풍부하고 (1)"
+     ],
+     "representative": [
+      "양이 넉넉해서 좋아요",
+      "넉넉한 양이라 너무 좋습니다.",
+      "일단 양은 넉넉하니 좋아요"
+     ],
+     "voices": 22,
+     "recent_voices": 4,
+     "earlier_voices": 18,
+     "per_100_voices_recent": 3.7037037037037037,
+     "per_100_voices_earlier": 4.118993135011442,
+     "change_pp": -0.415289431307738,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    },
+    {
+     "topic": -1,
+     "units": 28,
+     "share": 0.329,
+     "unique_texts": 26,
+     "keywords": [],
+     "top_texts": [
+      "양도 넉넉하고 (2)",
+      "양도 적당하고 (2)",
+      "분식점에서 먹던 튀김보다 통통하고 (1)",
+      "마음이 푸짐해짐 (1)",
+      "크기도크고 (1)"
+     ],
+     "representative": [],
+     "voices": 27,
+     "recent_voices": 3,
+     "earlier_voices": 24,
+     "per_100_voices_recent": 2.7777777777777777,
+     "per_100_voices_earlier": 5.491990846681922,
+     "change_pp": -2.7142130689041446,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "ingredient_composition|NEG": {
+   "aspect": "ingredient_composition",
+   "label": "NEG",
+   "units": 6,
+   "voices": 5,
+   "min_cluster_size": 0,
+   "unique_texts": 6,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 6,
+     "share": 1.0,
+     "unique_texts": 6,
+     "keywords": [],
+     "top_texts": [
+      "감자가 좀 많아요 (1)",
+      "고구마가 많네요 (1)",
+      "고구마가 많은것 같아요 (1)",
+      "고구마만 많이 들었어요 (1)",
+      "고구마함량이 높아서 개인적으론 별로였지만 (1)"
+     ],
+     "representative": [],
+     "voices": 5,
+     "recent_voices": 0,
+     "earlier_voices": 5,
+     "per_100_voices_recent": 0.0,
+     "per_100_voices_earlier": 1.1441647597254005,
+     "change_pp": -1.1441647597254005,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "ingredient_composition|POS": {
+   "aspect": "ingredient_composition",
+   "label": "POS",
+   "units": 16,
+   "voices": 14,
+   "min_cluster_size": 0,
+   "unique_texts": 16,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 16,
+     "share": 1.0,
+     "unique_texts": 16,
+     "keywords": [],
+     "top_texts": [
+      "채소비율이 나쁘지 않아요. (1)",
+      "튀김 반죽이 많지 않고 (1)",
+      ", 내용물이 알차게 들어가 있어서 만족함. (1)",
+      "안에 야채들이 다양하고 (1)",
+      "재료가 풍성해서 더 맛나네요 (1)"
+     ],
+     "representative": [],
+     "voices": 14,
+     "recent_voices": 4,
+     "earlier_voices": 10,
+     "per_100_voices_recent": 3.7037037037037037,
+     "per_100_voices_earlier": 2.288329519450801,
+     "change_pp": 1.4153741842529026,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "quality|NEG": {
+   "aspect": "quality",
+   "label": "NEG",
+   "units": 12,
+   "voices": 11,
+   "min_cluster_size": 0,
+   "unique_texts": 12,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 12,
+     "share": 1.0,
+     "unique_texts": 12,
+     "keywords": [],
+     "top_texts": [
+      "근데 많이 녹아서 와요 ㅠㅠ (1)",
+      "감자가 좀더 있었으면 했지만.. (1)",
+      "잘 부서지는건지 (1)",
+      "부서지는 단점말곤 괜팒아요 (1)",
+      "겉은 조금탔어요 (1)"
+     ],
+     "representative": [],
+     "voices": 11,
+     "recent_voices": 1,
+     "earlier_voices": 10,
+     "per_100_voices_recent": 0.9259259259259259,
+     "per_100_voices_earlier": 2.288329519450801,
+     "change_pp": -1.362403593524875,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "quality|POS": {
+   "aspect": "quality",
+   "label": "POS",
+   "units": 24,
+   "voices": 20,
+   "min_cluster_size": 0,
+   "unique_texts": 23,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 24,
+     "share": 1.0,
+     "unique_texts": 23,
+     "keywords": [],
+     "top_texts": [
+      "안녹고 (2)",
+      "내용구성도 깔끔하니 알차고 (1)",
+      "부서진거 하나없이 이쁘게 배송되었어요 (1)",
+      "전체적으로 품질도 좋아요 (1)",
+      "가격대 성능 좋아요 ~~ (1)"
+     ],
+     "representative": [],
+     "voices": 20,
+     "recent_voices": 5,
+     "earlier_voices": 15,
+     "per_100_voices_recent": 4.62962962962963,
+     "per_100_voices_earlier": 3.4324942791762014,
+     "change_pp": 1.1971353504534283,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "packaging|NEG": {
+   "aspect": "packaging",
+   "label": "NEG",
+   "units": 6,
+   "voices": 6,
+   "min_cluster_size": 0,
+   "unique_texts": 6,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 6,
+     "share": 1.0,
+     "unique_texts": 6,
+     "keywords": [],
+     "top_texts": [
+      "아이스팩은 물이됐고 (1)",
+      "두번째구매요 지퍼가없어서아숩 (1)",
+      "봉지가 빵빵하게 부풀기는 했는데 (1)",
+      "다만아이스박스두개로 배송되 불편 했습니다. (1)",
+      "그런데 포장 이렇게 해주셔도 남는게 있으실까요? (1)"
+     ],
+     "representative": [],
+     "voices": 6,
+     "recent_voices": 2,
+     "earlier_voices": 4,
+     "per_100_voices_recent": 1.8518518518518519,
+     "per_100_voices_earlier": 0.9153318077803204,
+     "change_pp": 0.9365200440715314,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "packaging|POS": {
+   "aspect": "packaging",
+   "label": "POS",
+   "units": 20,
+   "voices": 19,
+   "min_cluster_size": 0,
+   "unique_texts": 19,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 20,
+     "share": 1.0,
+     "unique_texts": 19,
+     "keywords": [],
+     "top_texts": [
+      "배송빠르고요 포장도 잘됬어요 (2)",
+      "내용구성도 깔끔하니 알차고 (1)",
+      "포장꼼꼼하게 잘되어왔어요. (1)",
+      "포장잘되어왔습니디 맛있게 잘먹을께요 (1)",
+      "산 드라이아이스는 흔적이 없어요 (1)"
+     ],
+     "representative": [],
+     "voices": 19,
+     "recent_voices": 5,
+     "earlier_voices": 14,
+     "per_100_voices_recent": 4.62962962962963,
+     "per_100_voices_earlier": 3.203661327231121,
+     "change_pp": 1.4259683023985086,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "cooking_result|NEG": {
+   "aspect": "cooking_result",
+   "label": "NEG",
+   "units": 5,
+   "voices": 5,
+   "min_cluster_size": 0,
+   "unique_texts": 5,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 5,
+     "share": 1.0,
+     "unique_texts": 5,
+     "keywords": [],
+     "top_texts": [
+      "에프에 해서 튀김집보다 덜 빠삭 하지만 (1)",
+      "야채튀김은 후라이팬에 구워야 하나봐요! (1)",
+      "에프가없어서 팬으로 했는데 (1)",
+      "에어프라이어가 없고 (1)",
+      "에어프라이어에는 그닥인거보니 에프용은 아닌듯 (1)"
+     ],
+     "representative": [],
+     "voices": 5,
+     "recent_voices": 1,
+     "earlier_voices": 4,
+     "per_100_voices_recent": 0.9259259259259259,
+     "per_100_voices_earlier": 0.9153318077803204,
+     "change_pp": 0.010594118145605513,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "cooking_result|POS": {
+   "aspect": "cooking_result",
+   "label": "POS",
+   "units": 12,
+   "voices": 12,
+   "min_cluster_size": 0,
+   "unique_texts": 12,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 12,
+     "share": 1.0,
+     "unique_texts": 12,
+     "keywords": [],
+     "top_texts": [
+      "떡볶이랑 같이 에어프라이에 돌려 먹으니 좋아요~ (1)",
+      "에프에돌리면 짱 (1)",
+      "에프로도 괜찮아요 (1)",
+      "기름에 둘러야 저는 더 맛나게 먹어요 ㅎ (1)",
+      "에어프라이어에 돌리니까 굿 (1)"
+     ],
+     "representative": [],
+     "voices": 12,
+     "recent_voices": 3,
+     "earlier_voices": 9,
+     "per_100_voices_recent": 2.7777777777777777,
+     "per_100_voices_earlier": 2.059496567505721,
+     "change_pp": 0.7182812102720568,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "description_match|POS": {
+   "aspect": "description_match",
+   "label": "POS",
+   "units": 2,
+   "voices": 2,
+   "min_cluster_size": 0,
+   "unique_texts": 2,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 2,
+     "share": 1.0,
+     "unique_texts": 2,
+     "keywords": [],
+     "top_texts": [
+      "제품은 설명에 나온대로입니다. (1)",
+      "상품 정보와 동일하고 (1)"
+     ],
+     "representative": [],
+     "voices": 2,
+     "recent_voices": 1,
+     "earlier_voices": 1,
+     "per_100_voices_recent": 0.9259259259259259,
+     "per_100_voices_earlier": 0.2288329519450801,
+     "change_pp": 0.6970929739808458,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "freshness|POS": {
+   "aspect": "freshness",
+   "label": "POS",
+   "units": 3,
+   "voices": 3,
+   "min_cluster_size": 0,
+   "unique_texts": 3,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 3,
+     "share": 1.0,
+     "unique_texts": 3,
+     "keywords": [],
+     "top_texts": [
+      "아이스팩 2개에 드라이아이스까지 추가패 주셔거 신선한 상태로 제품을 받아보았습니다 (1)",
+      "신선하게 잘와서 여기서 사라고 지인들에게 추천도 많이합니다. (1)",
+      "아이스박스에 신선하게 잘 도착했네요. (1)"
+     ],
+     "representative": [],
+     "voices": 3,
+     "recent_voices": 2,
+     "earlier_voices": 1,
+     "per_100_voices_recent": 1.8518518518518519,
+     "per_100_voices_earlier": 0.2288329519450801,
+     "change_pp": 1.6230188999067718,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  }
+ },
+ "report_version": 4,
+ "seconds": 8.599118300015107
+}
