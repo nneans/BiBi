@@ -1,0 +1,31 @@
+{
+  "verified_at": "2026-11-04T22:42:24.3680559+09:00",
+  "remote": "https://github.com/nneans/BiBi.git",
+  "branch": "main",
+  "data_commit": "ec8da6e1580a21d9e0561af3c8e7eda6b80d135a",
+  "remote_tree_truncated": false,
+  "remote_product_reports": 539,
+  "remote_product_unit_files": 539,
+  "remote_default_expanded_model_verified": true,
+  "baseline_model_preserved": true,
+  "lfs": {
+    "checked_at": "2026-11-04T22:25:48.4108720+09:00",
+    "verified_new_objects": 540,
+    "verified_bytes": 5245386504,
+    "all_objects_available_for_authenticated_download": true,
+    "content_integrity": "Local LFS OIDs match exporter SHA256; remote OID and size verified through authenticated batch download metadata",
+    "contains_signed_urls_or_credentials": false
+  },
+  "test_verification": {
+    "checked_at": "2026-11-04T22:44:50.669795+09:00",
+    "command": "python -m pytest -q",
+    "passed": 82,
+    "failed": 0,
+    "warnings": 1,
+    "warning": "Pinned BERTopic backend uses a deprecated sentence-transformers import",
+    "duration_seconds": 61.77
+  },
+  "committed_key_files_match_runtime_bytes": 14,
+  "all_export_sha256_verified_after_commit": true,
+  "scope": "Verified model/data commit; this publication record is added in a following documentation-only commit"
+}
