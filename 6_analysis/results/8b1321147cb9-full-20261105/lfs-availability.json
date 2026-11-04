@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/nneans/BiBi",
+  "checked_at": "2026-11-05T01:53:07.6759687+09:00",
+  "inventory_sha256": "0e67dd3d1a931aac5bf69fd0d71243de7706a9a30c22389d37ab48a662f03529",
+  "inventory_paths": 539,
+  "verified_objects": 539,
+  "verified_bytes": 5259377785,
+  "all_objects_available_for_authenticated_download": true,
+  "verification": "Authenticated LFS download-batch metadata confirms OID, size and available download action",
+  "contains_signed_urls_or_credentials": false
+}

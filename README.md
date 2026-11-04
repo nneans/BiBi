@@ -33,6 +33,7 @@
 - **남은 약점:** 새 모델의 AI 보조 시험에서 설명 일치 F1은 0, 조리 결과는 0.286이며 정답이 각각 2개뿐입니다. 추가 사람 검수가 필요합니다. 자세한 내용은 [5_classifier](5_classifier/README.md).
 - **전체 재분석 완료:** 539개 상품·정상 리뷰 642,172건을 1,373,045단위로 분석했습니다. [상품별 결과](6_analysis/results/7110934fbf36/README.md) · [전체 불만 집계](7_report/complaints/results/2026-11-04-expanded/README.md). 원문 연결과 모델·입력 해시를 검증했습니다.
 - **모델 교체 전후 비교:** 같은 539개 상품의 문장 구간을 기준으로 속성·감성·불만 집계 변화와 원문 사례를 [비교 보고서](7_report/complaints/results/2026-11-04-model-comparison/README.md)에 정리했습니다. 부정 예측 감소와 미배정 증가를 함께 해석합니다.
+- **기존 모델 전체 군집 재생성:** 기존 모델도 539개 상품의 긍정·부정 군집을 모두 만들었습니다. [불만 주제 비교](7_report/complaints/results/2026-11-05-topic-comparison/README.md)에서 유지된 주제, 실제 NEG 속성 재배정, 중복 속성 정리와 남은 오류를 원문으로 확인합니다.
 - **④~⑥:** KURE-v1(고정) 문장 임베딩 → 상품 × 속성 × 긍정|부정 묶음마다 BERTopic. 결과는 `6_analysis/results/`.
 
 ## 시작하기

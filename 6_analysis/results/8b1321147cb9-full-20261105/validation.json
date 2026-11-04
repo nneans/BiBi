@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-11-05T02:08:49.786133+09:00",
+  "products": 539,
+  "reviews": 642172,
+  "units": 1373045,
+  "purchase_groups": 458990,
+  "checkpoint_id": "8b1321147cb923d74711ed614e87ba8d1b542832d24ff6441187611095b246e4",
+  "reference_checkpoint_id": "7110934fbf36d081335781b26025ab0d1d8498ec51c677aa8568700aac3fbd85",
+  "named_negative_groups": 1095,
+  "named_positive_groups": 6937,
+  "named_groups_total": 8032,
+  "all_units_paired_by_id_and_source_fields": true,
+  "all_source_spans_review_texts_purchase_ids_and_months_verified": true,
+  "all_POS_and_NEG_group_units_purchase_counts_and_unique_text_counts_verified": true,
+  "expanded_input_hashes_and_published_negative_counts_verified": true,
+  "producer_frozen_sources_unchanged": true,
+  "baseline_replay_matching_product_aspect_rows": 7007,
+  "lfs_verified_objects": 539,
+  "lfs_verified_bytes": 5259377785,
+  "full_topic_comparison": "7_report/complaints/results/2026-11-05-topic-comparison/summary.json",
+  "human_verified": false,
+  "threshold_status": "uncalibrated",
+  "independent_artifact_review": "No Critical/Important findings; totals, all8257 nodes,7007 replay rows and24 selected full contexts verified",
+  "plots_visually_checked": true,
+  "git_snapshot_byte_verification": {
+    "regular_frozen_files": 558,
+    "lfs_pointers": 539,
+    "exact_bytes_preserved": true
+  }
+}
