@@ -1,6 +1,6 @@
 # 전체 구조 그림 (7_report/framework)
 
-[BiBi_Framework.pdf](BiBi_Framework.pdf): ① 리뷰 입력 → ② Kiwi 분절 → ③ 속성·감성 분류 → ④ KURE 임베딩 → ⑤ 문장별 정보 통합 → ⑥ 속성·감성별 BERTopic.
+[BiBi_Framework.pdf](BiBi_Framework.pdf) (README용 이미지: `BiBi_Framework.png`): ① 리뷰 입력 → ② Kiwi 분절 → ③ 속성·감성 분류 → ④ KURE 임베딩 → ⑤ 문장별 정보 통합 → ⑥ 속성·감성별 BERTopic.
 
 | 위치 | 내용 |
 | --- | --- |

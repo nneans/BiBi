@@ -2,7 +2,9 @@
 
 상품(`product_id`)마다 고객이 **무엇을 칭찬하고 무엇에 불만인지, 왜 그런지**를 근거 문장과 함께 찾아 집계합니다. 상품은 ID 하나씩 따로 분석하고 서로 합치지 않습니다.
 
-구조 그림: [7_report/framework/BiBi_Framework.pdf](7_report/framework/BiBi_Framework.pdf)
+![BiBi 리뷰 분석 구조](7_report/framework/BiBi_Framework.png)
+
+구조 그림 원본: [BiBi_Framework.pdf](7_report/framework/BiBi_Framework.pdf)
 
 ```text
 ① 리뷰 입력 → ② Kiwi 분절 → ③ 고정 KcELECTRA + 공통 LoRA → 속성 분류 Head(13개) + 감성 분류 Head(속성마다)   = 무엇이 좋고 나쁜가
