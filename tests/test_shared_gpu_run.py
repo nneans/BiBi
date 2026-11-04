@@ -33,7 +33,11 @@ def test_staged_run_moves_classifier_before_embedding_and_exposes_failures(monke
             return np.repeat(np.array([ord(s[0]) for s in sentences], dtype=np.float16)[:, None], 1024, axis=1)
 
     classifier = DeviceModel()
-    monkeypatch.setattr(module.analysis.JointModel, 'load', lambda *a, **k: classifier)
+    loads = []
+    def load(*args, **kwargs):
+        loads.append((args, kwargs))
+        return classifier
+    monkeypatch.setattr(module.analysis.JointModel, 'load', load)
     monkeypatch.setattr(module.analysis, 'SentenceTransformer', DeviceModel)
     monkeypatch.setattr(module.analysis, 'OUT', tmp_path)
     monkeypatch.setattr(module.analysis, 'RESULTS_ROOT', tmp_path)
@@ -49,6 +53,10 @@ def test_staged_run_moves_classifier_before_embedding_and_exposes_failures(monke
         assert vectors[:, 0].tolist() == [120, 121, 122]
     monkeypatch.setattr(module.analysis, 'main', analyse)
     module.main()
+    assert module.analysis.RESULTS_ROOT == tmp_path / 'results/model'
+    module.main(tmp_path / 'baseline', output=tmp_path / 'separate-full-run', base_dir=tmp_path / 'compatible-backbone')
+    assert loads[-1] == ((tmp_path / 'baseline',), {'base_dir': tmp_path / 'compatible-backbone', 'device': 'cpu'})
+    assert module.analysis.RESULTS_ROOT == tmp_path / 'separate-full-run'
     def fail(*args):
         raise RuntimeError('failed')
     monkeypatch.setattr(module.analysis, 'main', fail)

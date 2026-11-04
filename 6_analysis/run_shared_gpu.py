@@ -3,19 +3,21 @@
 Deployment profile: CUDA cap 14%, padded-token budget 8192; see results/7110934fbf36/kure-calibration.json.
 For an unconstrained device, analyze_product.py remains the regular entry point.
 """
+import argparse
+from pathlib import Path
 import traceback
 
 import numpy as np
 import torch
 
 import analyze_product as analysis
-from bibi_reviews.paths import JOINT_MODEL, KURE_V1
+from bibi_reviews.paths import BACKBONE_ENCODER, JOINT_MODEL, KURE_V1
 
 
-def main():
+def main(model_path=JOINT_MODEL, *, output=None, base_dir=BACKBONE_ENCODER):
     torch.cuda.set_per_process_memory_fraction(.14, 0)
-    classifier = analysis.JointModel.load(JOINT_MODEL, device='cpu')
-    analysis.RESULTS_ROOT = analysis.OUT / 'results' / classifier.checkpoint_id[:12]
+    classifier = analysis.JointModel.load(model_path, base_dir=base_dir, device='cpu')
+    analysis.RESULTS_ROOT = output if output is not None else analysis.OUT / 'results' / classifier.checkpoint_id[:12]
 
     class StagedKURE(analysis.SentenceTransformer):
         def encode(self, sentences, **kwargs):
@@ -62,4 +64,9 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--model', type=Path, default=JOINT_MODEL)
+    parser.add_argument('--backbone', type=Path, default=BACKBONE_ENCODER)
+    parser.add_argument('--output', type=Path, help='Separate run directory; defaults to the checkpoint prefix')
+    args = parser.parse_args()
+    main(args.model, output=args.output, base_dir=args.backbone)
