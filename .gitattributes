@@ -17,3 +17,5 @@ configs/aspects.json -text
 5_classifier/evaluation/2026-11-04-expanded/**/*.json* -text
 6_analysis/results/7110934fbf36/** -text
 7_report/complaints/results/2026-11-04-expanded/* -text
+7_report/complaints/results/2026-11-04-model-comparison/* -text
+7_report/complaints/compare_full_predictions.py text eol=lf
