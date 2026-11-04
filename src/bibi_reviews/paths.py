@@ -48,7 +48,8 @@ SAME_MEANING = GOLD_DIR / 'same-meaning' / 'judgments.json'
 
 # step 5: shared LoRA + aspect / per-aspect sentiment heads on the frozen encoder (bibi_reviews.joint_lora)
 CLASSIFIER = ROOT / '5_classifier'
-JOINT_MODEL = CLASSIFIER / 'model'
+BASELINE_JOINT_MODEL = CLASSIFIER / 'model'
+JOINT_MODEL = CLASSIFIER / 'models' / 'expanded-3498-e60-20261104'
 
 # step 6: per-product analysis
 ANALYSIS = ROOT / '6_analysis'

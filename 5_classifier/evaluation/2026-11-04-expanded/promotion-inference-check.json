@@ -1,0 +1,17 @@
+{
+  "exact_text_deduplication": true,
+  "unique_inputs": 375,
+  "evaluation_inputs": 400,
+  "models": {
+    "old": {
+      "checkpoint_id": "8b1321147cb923d74711ed614e87ba8d1b542832d24ff6441187611095b246e4",
+      "identical_400_aspect_sentiment_assignments": true,
+      "max_aspect_score_delta": 2.086162567138672e-07
+    },
+    "expanded": {
+      "checkpoint_id": "7110934fbf36d081335781b26025ab0d1d8498ec51c677aa8568700aac3fbd85",
+      "identical_400_aspect_sentiment_assignments": true,
+      "max_aspect_score_delta": 4.172325134277344e-07
+    }
+  }
+}

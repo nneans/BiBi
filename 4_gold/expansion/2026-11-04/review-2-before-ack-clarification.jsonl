@@ -1,0 +1,1000 @@
+{"id": 1001, "s": {"quality": "NEG"}}
+{"id": 1002, "s": {"packaging": "POS"}}
+{"id": 1003, "s": {"texture": "POS"}}
+{"id": 1004, "s": {"quality": "POS"}}
+{"id": 1005, "s": {"taste": "NEG"}}
+{"id": 1006, "s": {}}
+{"id": 1007, "s": {"quality": "POS"}}
+{"id": 1008, "s": {"quality": "POS"}}
+{"id": 1009, "s": {"taste": "NEG"}}
+{"id": 1010, "s": {"quality": "POS"}}
+{"id": 1011, "s": {"quality": "NEG"}}
+{"id": 1012, "s": {"cooking_convenience": "POS"}}
+{"id": 1013, "s": {"quality": "NEG"}}
+{"id": 1014, "s": {"packaging": "NEG", "quality": "NEG"}}
+{"id": 1015, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1016, "s": {"quality": "POS"}}
+{"id": 1017, "s": {"packaging": "NEG"}}
+{"id": 1018, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1019, "s": {"packaging": "POS"}}
+{"id": 1020, "s": {"quality": "NEG"}}
+{"id": 1021, "s": {"quality": "NEG"}}
+{"id": 1022, "s": {"quality": "POS"}}
+{"id": 1023, "s": {}}
+{"id": 1024, "s": {"quality": "NEG"}}
+{"id": 1025, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1026, "s": {"quality": "POS"}}
+{"id": 1027, "s": {"texture": "POS"}}
+{"id": 1028, "s": {"quality": "NEG"}}
+{"id": 1029, "s": {"quality": "POS"}}
+{"id": 1030, "s": {"texture": "NEG"}}
+{"id": 1031, "s": {"cooking_convenience": "NEG"}}
+{"id": 1032, "s": {"taste": "POS"}}
+{"id": 1033, "s": {}}
+{"id": 1034, "s": {"packaging": "NEG"}}
+{"id": 1035, "s": {"taste": "POS"}}
+{"id": 1036, "s": {}}
+{"id": 1037, "s": {"packaging": "NONE", "quality": "NEG"}, "n": "아이스팩 양의 직접 사실 언급을 packaging NONE으로 추가"}
+{"id": 1038, "s": {"quality": "POS"}}
+{"id": 1039, "s": {"quality": "NEG"}}
+{"id": 1040, "s": {"quality": "NEG"}}
+{"id": 1041, "s": {}}
+{"id": 1042, "s": {"quality": "POS"}}
+{"id": 1043, "s": {"cooking_convenience": "NEG"}}
+{"id": 1044, "s": {"cooking_result": "POS"}}
+{"id": 1045, "s": {"quality": "NEG"}}
+{"id": 1046, "s": {}}
+{"id": 1047, "s": {}}
+{"id": 1048, "s": {"taste": "POS"}}
+{"id": 1049, "s": {"delivery": "POS", "quality": "POS"}}
+{"id": 1050, "s": {"quality": "POS"}}
+{"id": 1051, "s": {"quality": "NEG"}}
+{"id": 1052, "s": {"cooking_result": "NEG"}}
+{"id": 1053, "s": {"quality": "POS"}}
+{"id": 1054, "s": {"packaging": "NONE", "quality": "POS"}, "n": "아이스팩 포함 사실과 음식 냉동 상태 평가를 구분"}
+{"id": 1055, "s": {}}
+{"id": 1056, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1057, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1058, "s": {"packaging": "POS"}}
+{"id": 1059, "s": {"quality": "NEG"}}
+{"id": 1060, "s": {"texture": "POS"}}
+{"id": 1061, "s": {"overall_satisfaction": "POS"}}
+{"id": 1062, "s": {}}
+{"id": 1063, "s": {"packaging": "NEG"}}
+{"id": 1064, "s": {"price": "POS", "quantity": "POS"}}
+{"id": 1065, "s": {"cooking_result": "POS"}}
+{"id": 1066, "s": {"cooking_result": "NEG"}}
+{"id": 1067, "s": {}}
+{"id": 1068, "s": {"taste": "POS"}}
+{"id": 1069, "s": {}}
+{"id": 1070, "s": {"cooking_convenience": "NEG"}}
+{"id": 1071, "s": {"packaging": "POS"}}
+{"id": 1072, "s": {"quality": "NEG"}}
+{"id": 1073, "s": {"quality": "NEG"}}
+{"id": 1074, "s": {"quality": "NONE"}}
+{"id": 1075, "s": {}}
+{"id": 1076, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1077, "s": {}}
+{"id": 1078, "s": {"quality": "NEG"}, "n": "수령 시 냉동식품이 녹은 상태에 대한 언급; 별도 단위의 양호 평가를 옮기지 않음"}
+{"id": 1079, "s": {"packaging": "POS"}}
+{"id": 1080, "s": {}}
+{"id": 1081, "s": {"cooking_result": "POS"}}
+{"id": 1082, "s": {"quality": "POS"}}
+{"id": 1083, "s": {"quality": "POS"}}
+{"id": 1084, "s": {"quality": "POS"}}
+{"id": 1085, "s": {"taste": "NEG"}}
+{"id": 1086, "s": {}}
+{"id": 1087, "s": {"quality": "NEG"}}
+{"id": 1088, "s": {"packaging": "NEG"}}
+{"id": 1089, "s": {"texture": "POS"}}
+{"id": 1090, "s": {"taste": "POS"}}
+{"id": 1091, "s": {"texture": "POS"}}
+{"id": 1092, "s": {"quality": "POS"}}
+{"id": 1093, "s": {"quality": "POS"}}
+{"id": 1094, "s": {"quality": "POS"}}
+{"id": 1095, "s": {"ingredient_composition": "POS", "cooking_convenience": "POS", "overall_satisfaction": "POS"}, "n": "양념의 독특함·해동 편의와 별개로 비주얼 만족을 표현"}
+{"id": 1096, "s": {"quality": "POS"}}
+{"id": 1097, "s": {"packaging": "NONE", "quality": "NEG"}, "n": "드라이아이스 추가 사실을 packaging NONE으로 포함"}
+{"id": 1098, "s": {"quantity": "POS"}}
+{"id": 1099, "s": {"quality": "NEG"}}
+{"id": 1100, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1101, "s": {"texture": "POS"}}
+{"id": 1102, "s": {"taste": "POS"}}
+{"id": 1103, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1104, "s": {}, "u": ["texture"], "n": "평가 방향 불확실"}
+{"id": 1105, "s": {"quality": "POS"}}
+{"id": 1106, "s": {"quality": "NEG"}}
+{"id": 1107, "s": {"quality": "POS"}}
+{"id": 1108, "s": {"packaging": "POS"}}
+{"id": 1109, "s": {"cooking_convenience": "POS", "quantity": "POS"}}
+{"id": 1110, "s": {"quality": "NEG"}}
+{"id": 1111, "s": {"quality": "POS"}}
+{"id": 1112, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1113, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1114, "s": {}}
+{"id": 1115, "s": {}}
+{"id": 1116, "s": {}}
+{"id": 1117, "s": {"packaging": "POS"}}
+{"id": 1118, "s": {"quality": "POS"}}
+{"id": 1119, "s": {"texture": "NEG"}}
+{"id": 1120, "s": {"quality": "NEG", "cooking_convenience": "NEG"}}
+{"id": 1121, "s": {"quality": "POS"}}
+{"id": 1122, "s": {}}
+{"id": 1123, "s": {"quality": "NEG"}}
+{"id": 1124, "s": {}}
+{"id": 1125, "s": {"quality": "NEG"}}
+{"id": 1126, "s": {"quality": "NEG", "description_match": "NEG"}}
+{"id": 1127, "s": {}}
+{"id": 1128, "s": {"taste": "NEG"}}
+{"id": 1129, "s": {"packaging": "NEG"}}
+{"id": 1130, "s": {"packaging": "POS"}}
+{"id": 1131, "s": {}}
+{"id": 1132, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1133, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1134, "s": {}}
+{"id": 1135, "s": {}}
+{"id": 1136, "s": {"packaging": "NEG"}}
+{"id": 1137, "s": {}, "u": ["taste", "freshness", "quality", "delivery", "packaging", "price", "quantity", "texture", "ingredient_composition", "cooking_convenience", "cooking_result", "description_match", "overall_satisfaction"], "n": "상품명과 리뷰 대상 불명확"}
+{"id": 1138, "s": {"taste": "POS"}}
+{"id": 1139, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1140, "s": {"quality": "POS"}}
+{"id": 1141, "s": {"quality": "POS"}}
+{"id": 1142, "s": {"packaging": "POS"}}
+{"id": 1143, "s": {"quality": "POS"}}
+{"id": 1144, "s": {}}
+{"id": 1145, "s": {}}
+{"id": 1146, "s": {"cooking_convenience": "POS"}}
+{"id": 1147, "s": {}}
+{"id": 1148, "s": {"quality": "NEG"}}
+{"id": 1149, "s": {"packaging": "POS"}}
+{"id": 1150, "s": {"quantity": "NONE"}, "n": "두 팩 구매라는 총수량 사실을 별도로 표기"}
+{"id": 1151, "s": {"quality": "POS"}}
+{"id": 1152, "s": {"cooking_convenience": "NEG"}}
+{"id": 1153, "s": {"taste": "POS"}}
+{"id": 1154, "s": {"cooking_convenience": "POS"}}
+{"id": 1155, "s": {"packaging": "POS"}}
+{"id": 1156, "s": {"quality": "POS", "taste": "POS"}, "n": "맛있게 녹았다는 긍정적 상태·맛 표현을 반영"}
+{"id": 1157, "s": {"quality": "NEG"}}
+{"id": 1158, "s": {}}
+{"id": 1159, "s": {"packaging": "POS"}}
+{"id": 1160, "s": {"packaging": "NONE", "quality": "POS"}, "n": "아이스박스 자체는 사실 언급이며 냉동 유지에만 명확한 평가"}
+{"id": 1161, "s": {}}
+{"id": 1162, "s": {"quality": "POS"}}
+{"id": 1163, "s": {"quality": "NEG"}}
+{"id": 1164, "s": {"taste": "NEG"}}
+{"id": 1165, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1166, "s": {"cooking_convenience": "POS"}}
+{"id": 1167, "s": {"quality": "POS"}}
+{"id": 1168, "s": {"taste": "POS"}}
+{"id": 1169, "s": {}}
+{"id": 1170, "s": {"cooking_convenience": "NEG"}}
+{"id": 1171, "s": {"quantity": "NONE", "quality": "NONE"}}
+{"id": 1172, "s": {"cooking_convenience": "POS"}}
+{"id": 1173, "s": {"delivery": "POS", "packaging": "POS"}}
+{"id": 1174, "s": {"taste": "POS"}}
+{"id": 1175, "s": {"packaging": "NEG"}}
+{"id": 1176, "s": {"quality": "NEG"}}
+{"id": 1177, "s": {"quality": "POS"}}
+{"id": 1178, "s": {"quality": "POS"}}
+{"id": 1179, "s": {"quality": "NEG"}}
+{"id": 1180, "s": {"quality": "POS"}}
+{"id": 1181, "s": {"texture": "POS"}}
+{"id": 1182, "s": {"quality": "NEG"}}
+{"id": 1183, "s": {"quality": "NEG"}}
+{"id": 1184, "s": {"packaging": "NEG"}}
+{"id": 1185, "s": {"quality": "POS"}}
+{"id": 1186, "s": {"quality": "POS"}}
+{"id": 1187, "s": {"texture": "NEG"}}
+{"id": 1188, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1189, "s": {"packaging": "NONE", "quality": "POS", "taste": "POS"}, "n": "보냉재 포함 사실과 냉동 상태·맛 평가를 구분"}
+{"id": 1190, "s": {}}
+{"id": 1191, "s": {"quality": "POS", "packaging": "POS"}}
+{"id": 1192, "s": {"overall_satisfaction": "POS"}}
+{"id": 1193, "s": {"quality": "NEG"}}
+{"id": 1194, "s": {"quality": "POS"}}
+{"id": 1195, "s": {}}
+{"id": 1196, "s": {}}
+{"id": 1197, "s": {"quality": "POS", "cooking_result": "POS"}}
+{"id": 1198, "s": {"quality": "NEG"}}
+{"id": 1199, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1200, "s": {}}
+{"id": 1201, "s": {"freshness": "POS"}}
+{"id": 1202, "s": {"freshness": "POS"}}
+{"id": 1203, "s": {"freshness": "POS"}}
+{"id": 1204, "s": {"freshness": "POS", "taste": "POS"}}
+{"id": 1205, "s": {"freshness": "POS", "taste": "POS"}}
+{"id": 1206, "s": {"freshness": "POS"}}
+{"id": 1207, "s": {"delivery": "NONE", "freshness": "POS"}, "n": "다음날 수령 사실만으로 배송 긍정을 추정하지 않음"}
+{"id": 1208, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1209, "s": {"freshness": "POS"}}
+{"id": 1210, "s": {"freshness": "POS"}}
+{"id": 1211, "s": {"freshness": "POS"}}
+{"id": 1212, "s": {"freshness": "POS"}}
+{"id": 1213, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1214, "s": {"freshness": "POS", "packaging": "POS"}}
+{"id": 1215, "s": {"freshness": "POS", "taste": "POS"}}
+{"id": 1216, "s": {"freshness": "POS"}}
+{"id": 1217, "s": {"freshness": "POS"}}
+{"id": 1218, "s": {"freshness": "POS", "quantity": "POS"}}
+{"id": 1219, "s": {"freshness": "POS"}}
+{"id": 1220, "s": {}}
+{"id": 1221, "s": {"freshness": "POS"}}
+{"id": 1222, "s": {"freshness": "POS"}}
+{"id": 1223, "s": {"freshness": "POS"}}
+{"id": 1224, "s": {"freshness": "POS", "texture": "POS", "taste": "POS"}}
+{"id": 1225, "s": {"freshness": "POS", "taste": "POS"}}
+{"id": 1226, "s": {"freshness": "POS"}}
+{"id": 1227, "s": {"freshness": "POS"}}
+{"id": 1228, "s": {"freshness": "POS"}}
+{"id": 1229, "s": {"freshness": "POS"}}
+{"id": 1230, "s": {"freshness": "POS"}}
+{"id": 1231, "s": {"freshness": "POS"}}
+{"id": 1232, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1233, "s": {"freshness": "POS"}}
+{"id": 1234, "s": {"freshness": "POS", "taste": "POS"}}
+{"id": 1235, "s": {"price": "POS", "freshness": "POS"}}
+{"id": 1236, "s": {"freshness": "POS"}}
+{"id": 1237, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1238, "s": {"freshness": "POS"}}
+{"id": 1239, "s": {"freshness": "POS"}}
+{"id": 1240, "s": {"freshness": "POS"}}
+{"id": 1241, "s": {"freshness": "POS"}}
+{"id": 1242, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1243, "s": {}, "u": ["taste", "freshness", "quality", "delivery", "packaging", "price", "quantity", "texture", "ingredient_composition", "cooking_convenience", "cooking_result", "description_match", "overall_satisfaction"], "n": "상품명과 리뷰 대상 불명확"}
+{"id": 1244, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1245, "s": {"freshness": "POS"}}
+{"id": 1246, "s": {"freshness": "POS"}}
+{"id": 1247, "s": {"freshness": "POS"}}
+{"id": 1248, "s": {}}
+{"id": 1249, "s": {"freshness": "POS"}}
+{"id": 1250, "s": {"freshness": "POS"}}
+{"id": 1251, "s": {"freshness": "POS"}}
+{"id": 1252, "s": {"freshness": "POS"}}
+{"id": 1253, "s": {"freshness": "NEG"}}
+{"id": 1254, "s": {"freshness": "POS"}}
+{"id": 1255, "s": {"freshness": "POS"}}
+{"id": 1256, "s": {"freshness": "POS"}}
+{"id": 1257, "s": {"freshness": "POS"}}
+{"id": 1258, "s": {"freshness": "POS", "cooking_convenience": "POS"}}
+{"id": 1259, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1260, "s": {"freshness": "POS"}}
+{"id": 1261, "s": {"freshness": "POS"}}
+{"id": 1262, "s": {}, "u": ["taste", "freshness", "quality", "delivery", "packaging", "price", "quantity", "texture", "ingredient_composition", "cooking_convenience", "cooking_result", "description_match", "overall_satisfaction"], "n": "상품명과 리뷰 대상 불명확"}
+{"id": 1263, "s": {"price": "POS", "taste": "POS", "freshness": "POS"}}
+{"id": 1264, "s": {"freshness": "POS"}}
+{"id": 1265, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1266, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1267, "s": {"freshness": "POS"}}
+{"id": 1268, "s": {"taste": "NEG"}}
+{"id": 1269, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1270, "s": {"freshness": "POS"}, "n": "통짜는 형태 설명으로 총량·크기 평가가 아님"}
+{"id": 1271, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1272, "s": {"texture": "POS", "freshness": "POS"}}
+{"id": 1273, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1274, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1275, "s": {"freshness": "POS"}}
+{"id": 1276, "s": {"freshness": "POS"}}
+{"id": 1277, "s": {"freshness": "POS"}}
+{"id": 1278, "s": {"freshness": "POS"}}
+{"id": 1279, "s": {"freshness": "POS"}}
+{"id": 1280, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1281, "s": {}}
+{"id": 1282, "s": {"freshness": "POS"}}
+{"id": 1283, "s": {"freshness": "POS"}}
+{"id": 1284, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1285, "s": {"freshness": "NEG", "taste": "NEG"}}
+{"id": 1286, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1287, "s": {"freshness": "POS"}}
+{"id": 1288, "s": {"freshness": "POS"}}
+{"id": 1289, "s": {"freshness": "POS"}}
+{"id": 1290, "s": {"freshness": "POS", "taste": "POS"}}
+{"id": 1291, "s": {"freshness": "POS"}}
+{"id": 1292, "s": {"freshness": "POS"}}
+{"id": 1293, "s": {"freshness": "POS"}}
+{"id": 1294, "s": {"freshness": "POS"}}
+{"id": 1295, "s": {"freshness": "NEG"}}
+{"id": 1296, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1297, "s": {"cooking_convenience": "POS", "freshness": "POS"}}
+{"id": 1298, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1299, "s": {"freshness": "POS"}}
+{"id": 1300, "s": {"freshness": "POS", "taste": "POS"}}
+{"id": 1301, "s": {"freshness": "POS"}}
+{"id": 1302, "s": {"freshness": "POS", "quantity": "POS"}}
+{"id": 1303, "s": {"freshness": "POS"}}
+{"id": 1304, "s": {"freshness": "POS"}}
+{"id": 1305, "s": {"freshness": "POS"}}
+{"id": 1306, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1307, "s": {"freshness": "NEG"}}
+{"id": 1308, "s": {"freshness": "POS", "taste": "POS"}}
+{"id": 1309, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1310, "s": {"freshness": "POS"}}
+{"id": 1311, "s": {"freshness": "POS"}}
+{"id": 1312, "s": {"description_match": "NEG", "freshness": "POS"}}
+{"id": 1313, "s": {"freshness": "POS"}}
+{"id": 1314, "s": {"freshness": "POS", "taste": "POS"}}
+{"id": 1315, "s": {"freshness": "POS"}}
+{"id": 1316, "s": {"price": "POS"}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1317, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1318, "s": {"freshness": "POS"}}
+{"id": 1319, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1320, "s": {"freshness": "POS"}}
+{"id": 1321, "s": {"freshness": "NEG"}}
+{"id": 1322, "s": {"freshness": "POS"}}
+{"id": 1323, "s": {"freshness": "POS", "taste": "POS"}}
+{"id": 1324, "s": {"freshness": "POS"}}
+{"id": 1325, "s": {"freshness": "POS"}}
+{"id": 1326, "s": {"packaging": "POS", "freshness": "POS", "price": "POS"}}
+{"id": 1327, "s": {"ingredient_composition": "POS", "freshness": "POS"}}
+{"id": 1328, "s": {"freshness": "POS"}}
+{"id": 1329, "s": {"freshness": "POS"}}
+{"id": 1330, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1331, "s": {"taste": "NEG"}}
+{"id": 1332, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1333, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1334, "s": {"freshness": "NONE"}}
+{"id": 1335, "s": {"freshness": "POS"}}
+{"id": 1336, "s": {"freshness": "POS"}}
+{"id": 1337, "s": {"freshness": "POS"}}
+{"id": 1338, "s": {"freshness": "POS"}}
+{"id": 1339, "s": {}, "u": ["freshness", "quality"], "n": "유통기한 평가의 속성 경계 미정"}
+{"id": 1340, "s": {"freshness": "POS"}}
+{"id": 1341, "s": {"packaging": "NONE", "freshness": "POS"}, "n": "산소포장 방식은 사실, 명시적 신선함은 긍정"}
+{"id": 1342, "s": {"quantity": "POS", "freshness": "POS"}}
+{"id": 1343, "s": {"packaging": "POS", "freshness": "POS"}}
+{"id": 1344, "s": {"freshness": "POS"}}
+{"id": 1345, "s": {"freshness": "POS"}}
+{"id": 1346, "s": {"freshness": "POS"}}
+{"id": 1347, "s": {"delivery": "POS", "freshness": "POS"}}
+{"id": 1348, "s": {"freshness": "POS"}}
+{"id": 1349, "s": {"taste": "POS", "freshness": "POS"}}
+{"id": 1350, "s": {"freshness": "NEG"}}
+{"id": 1351, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1352, "s": {"texture": "POS"}}
+{"id": 1353, "s": {"texture": "NEG"}}
+{"id": 1354, "s": {"texture": "POS"}}
+{"id": 1355, "s": {"taste": "POS"}}
+{"id": 1356, "s": {"quantity": "NONE", "texture": "POS"}, "n": "작은 한입 크기는 설명 사실, 바삭함은 긍정"}
+{"id": 1357, "s": {"texture": "POS"}}
+{"id": 1358, "s": {"texture": "POS", "cooking_result": "POS"}, "n": "취향대로 두 조리 결과를 낼 수 있다는 방법 적합성 포함"}
+{"id": 1359, "s": {"texture": "POS"}}
+{"id": 1360, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1361, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1362, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1363, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1364, "s": {"quantity": "NONE", "texture": "NEG"}}
+{"id": 1365, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1366, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1367, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1368, "s": {"texture": "NEG"}}
+{"id": 1369, "s": {"texture": "NONE", "overall_satisfaction": "POS"}, "n": "식감 묘사는 사실이나 해당 취향에 대한 추천은 종합 긍정"}
+{"id": 1370, "s": {"texture": "NEG"}}
+{"id": 1371, "s": {"texture": "POS"}}
+{"id": 1372, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1373, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1374, "s": {"texture": "NEG"}}
+{"id": 1375, "s": {"texture": "NEG"}}
+{"id": 1376, "s": {"texture": "POS"}}
+{"id": 1377, "s": {"taste": "POS"}}
+{"id": 1378, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1379, "s": {"texture": "POS", "taste": "POS", "cooking_result": "POS"}, "n": "기름 조리 시 더 좋은 결과라는 방법 차이 평가 포함"}
+{"id": 1380, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1381, "s": {"texture": "POS"}}
+{"id": 1382, "s": {"texture": "NEG"}}
+{"id": 1383, "s": {"ingredient_composition": "NEG", "cooking_result": "NEG", "texture": "NEG"}}
+{"id": 1384, "s": {}}
+{"id": 1385, "s": {"texture": "NEG"}}
+{"id": 1386, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1387, "s": {"texture": "POS"}}
+{"id": 1388, "s": {"texture": "POS"}}
+{"id": 1389, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1390, "s": {"texture": "POS", "taste": "POS", "quantity": "POS", "price": "POS"}}
+{"id": 1391, "s": {"quality": "POS"}}
+{"id": 1392, "s": {"texture": "POS"}}
+{"id": 1393, "s": {"quantity": "POS", "texture": "POS", "taste": "POS"}}
+{"id": 1394, "s": {"texture": "POS"}}
+{"id": 1395, "s": {"texture": "POS"}}
+{"id": 1396, "s": {"texture": "POS"}}
+{"id": 1397, "s": {}}
+{"id": 1398, "s": {"texture": "POS"}}
+{"id": 1399, "s": {"texture": "POS"}}
+{"id": 1400, "s": {"texture": "NEG"}}
+{"id": 1401, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1402, "s": {"overall_satisfaction": "POS", "texture": "NEG", "cooking_result": "NEG"}, "n": "오래 익힐 때 질겨지는 조리 결과의 부정도 직접 표현"}
+{"id": 1403, "s": {"texture": "POS"}}
+{"id": 1404, "s": {"texture": "NEG"}}
+{"id": 1405, "s": {"texture": "POS"}}
+{"id": 1406, "s": {}}
+{"id": 1407, "s": {"texture": "NEG"}}
+{"id": 1408, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1409, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1410, "s": {"texture": "NEG", "cooking_result": "NEG"}}
+{"id": 1411, "s": {"texture": "NEG"}}
+{"id": 1412, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1413, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1414, "s": {}}
+{"id": 1415, "s": {"texture": "POS"}}
+{"id": 1416, "s": {"texture": "POS", "overall_satisfaction": "POS"}}
+{"id": 1417, "s": {"texture": "POS"}}
+{"id": 1418, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1419, "s": {"texture": "NEG", "taste": "POS"}}
+{"id": 1420, "s": {"taste": "NEG", "texture": "NEG"}}
+{"id": 1421, "s": {}}
+{"id": 1422, "s": {"texture": "POS"}}
+{"id": 1423, "s": {"quantity": "POS", "texture": "POS", "taste": "POS"}}
+{"id": 1424, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1425, "s": {"texture": "POS"}}
+{"id": 1426, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1427, "s": {"texture": "NEG"}}
+{"id": 1428, "s": {"texture": "POS"}}
+{"id": 1429, "s": {"texture": "POS"}}
+{"id": 1430, "s": {"texture": "POS"}}
+{"id": 1431, "s": {"texture": "NEG"}}
+{"id": 1432, "s": {"texture": "NEG"}}
+{"id": 1433, "s": {"texture": "NEG"}}
+{"id": 1434, "s": {"taste": "POS"}}
+{"id": 1435, "s": {"texture": "POS"}}
+{"id": 1436, "s": {"texture": "NEG"}}
+{"id": 1437, "s": {"taste": "POS", "texture": "NEG"}}
+{"id": 1438, "s": {"texture": "POS"}}
+{"id": 1439, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1440, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1441, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1442, "s": {"texture": "NEG"}}
+{"id": 1443, "s": {"texture": "POS"}}
+{"id": 1444, "s": {}}
+{"id": 1445, "s": {}, "u": ["taste", "freshness", "quality", "delivery", "packaging", "price", "quantity", "texture", "ingredient_composition", "cooking_convenience", "cooking_result", "description_match", "overall_satisfaction"], "n": "상품명과 리뷰 대상 불명확"}
+{"id": 1446, "s": {"texture": "POS"}}
+{"id": 1447, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1448, "s": {}}
+{"id": 1449, "s": {"quality": "NEG"}}
+{"id": 1450, "s": {"texture": "NEG"}}
+{"id": 1451, "s": {"ingredient_composition": "NONE", "texture": "POS"}}
+{"id": 1452, "s": {"texture": "POS"}}
+{"id": 1453, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1454, "s": {"texture": "POS"}}
+{"id": 1455, "s": {"texture": "POS"}}
+{"id": 1456, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1457, "s": {"texture": "POS", "quantity": "POS"}}
+{"id": 1458, "s": {"texture": "NEG"}}
+{"id": 1459, "s": {"texture": "POS"}}
+{"id": 1460, "s": {"texture": "POS"}}
+{"id": 1461, "s": {"texture": "POS"}}
+{"id": 1462, "s": {"texture": "POS"}}
+{"id": 1463, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1464, "s": {"texture": "NEG"}}
+{"id": 1465, "s": {"texture": "NEG"}}
+{"id": 1466, "s": {"texture": "POS"}}
+{"id": 1467, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1468, "s": {"quantity": "NONE", "texture": "POS"}}
+{"id": 1469, "s": {"texture": "POS"}}
+{"id": 1470, "s": {"texture": "POS"}}
+{"id": 1471, "s": {"texture": "POS"}}
+{"id": 1472, "s": {"texture": "POS"}}
+{"id": 1473, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1474, "s": {"texture": "NEG"}}
+{"id": 1475, "s": {"texture": "NEG"}}
+{"id": 1476, "s": {"texture": "POS"}}
+{"id": 1477, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1478, "s": {"texture": "POS"}}
+{"id": 1479, "s": {"texture": "POS"}}
+{"id": 1480, "s": {"texture": "POS"}}
+{"id": 1481, "s": {"texture": "NEG"}}
+{"id": 1482, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1483, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1484, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1485, "s": {"texture": "POS"}}
+{"id": 1486, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1487, "s": {"texture": "POS", "overall_satisfaction": "POS"}}
+{"id": 1488, "s": {"texture": "POS"}}
+{"id": 1489, "s": {"taste": "POS", "price": "POS", "texture": "POS"}}
+{"id": 1490, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1491, "s": {}}
+{"id": 1492, "s": {"texture": "POS", "freshness": "POS", "taste": "POS"}}
+{"id": 1493, "s": {"texture": "POS"}}
+{"id": 1494, "s": {"texture": "POS"}}
+{"id": 1495, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1496, "s": {"texture": "NEG"}}
+{"id": 1497, "s": {"texture": "POS"}}
+{"id": 1498, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1499, "s": {"texture": "POS"}}
+{"id": 1500, "s": {"texture": "POS"}}
+{"id": 1501, "s": {"texture": "POS"}}
+{"id": 1502, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1503, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1504, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1505, "s": {"texture": "POS", "quantity": "POS", "taste": "POS"}}
+{"id": 1506, "s": {"taste": "POS", "texture": "POS"}}
+{"id": 1507, "s": {}, "u": ["taste", "freshness", "quality", "delivery", "packaging", "price", "quantity", "texture", "ingredient_composition", "cooking_convenience", "cooking_result", "description_match", "overall_satisfaction"], "n": "상품명과 리뷰 대상 불명확"}
+{"id": 1508, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1509, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1510, "s": {}}
+{"id": 1511, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1512, "s": {"texture": "POS"}}
+{"id": 1513, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1514, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1515, "s": {"texture": "POS"}}
+{"id": 1516, "s": {"ingredient_composition": "POS", "texture": "POS"}}
+{"id": 1517, "s": {"texture": "POS"}}
+{"id": 1518, "s": {"texture": "POS"}}
+{"id": 1519, "s": {"texture": "NEG"}}
+{"id": 1520, "s": {"texture": "POS"}}
+{"id": 1521, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1522, "s": {"texture": "POS"}}
+{"id": 1523, "s": {"texture": "POS", "cooking_result": "POS"}}
+{"id": 1524, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1525, "s": {"texture": "POS"}}
+{"id": 1526, "s": {"texture": "POS"}}
+{"id": 1527, "s": {"texture": "POS", "quality": "POS"}}
+{"id": 1528, "s": {"texture": "POS"}}
+{"id": 1529, "s": {"texture": "NEG"}}
+{"id": 1530, "s": {"quantity": "POS", "texture": "POS"}}
+{"id": 1531, "s": {"texture": "NEG"}}
+{"id": 1532, "s": {"cooking_convenience": "POS", "texture": "POS"}}
+{"id": 1533, "s": {}}
+{"id": 1534, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1535, "s": {"texture": "POS"}}
+{"id": 1536, "s": {"texture": "POS", "description_match": "NEG"}, "n": "표기된 시간보다 더 필요하다는 설명과 실제 차이"}
+{"id": 1537, "s": {"texture": "POS"}}
+{"id": 1538, "s": {"texture": "POS"}}
+{"id": 1539, "s": {"texture": "NEG"}}
+{"id": 1540, "s": {"texture": "NEG"}}
+{"id": 1541, "s": {"texture": "POS", "taste": "POS"}}
+{"id": 1542, "s": {"texture": "POS"}}
+{"id": 1543, "s": {"texture": "POS"}}
+{"id": 1544, "s": {"texture": "POS"}}
+{"id": 1545, "s": {"quantity": "NONE", "cooking_convenience": "NEG", "texture": "POS"}}
+{"id": 1546, "s": {"ingredient_composition": "NEG", "texture": "NEG"}}
+{"id": 1547, "s": {"ingredient_composition": "NEG", "texture": "NEG"}, "n": "적은 지방을 퍽퍽함의 원인으로 직접 지목한 원료 평가"}
+{"id": 1548, "s": {"texture": "POS"}}
+{"id": 1549, "s": {"texture": "POS"}}
+{"id": 1550, "s": {"cooking_convenience": "POS", "texture": "POS"}}
+{"id": 1551, "s": {}}
+{"id": 1552, "s": {"packaging": "POS", "quantity": "NONE", "cooking_convenience": "POS"}, "n": "450g 단위라는 수량 사실도 직접 언급"}
+{"id": 1553, "s": {"packaging": "POS"}}
+{"id": 1554, "s": {"packaging": "POS"}}
+{"id": 1555, "s": {"packaging": "POS"}}
+{"id": 1556, "s": {"quantity": "POS"}}
+{"id": 1557, "s": {"packaging": "POS"}}
+{"id": 1558, "s": {"packaging": "POS"}}
+{"id": 1559, "s": {"freshness": "POS", "packaging": "POS"}}
+{"id": 1560, "s": {"packaging": "NONE"}}
+{"id": 1561, "s": {"packaging": "POS"}}
+{"id": 1562, "s": {"packaging": "POS"}}
+{"id": 1563, "s": {"packaging": "POS", "freshness": "POS"}}
+{"id": 1564, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1565, "s": {"packaging": "POS"}}
+{"id": 1566, "s": {"packaging": "NEG", "cooking_convenience": "NEG"}}
+{"id": 1567, "s": {"packaging": "POS"}}
+{"id": 1568, "s": {"packaging": "POS"}}
+{"id": 1569, "s": {"packaging": "POS"}}
+{"id": 1570, "s": {"packaging": "POS"}}
+{"id": 1571, "s": {"packaging": "NEG"}}
+{"id": 1572, "s": {"quantity": "NONE", "packaging": "POS", "delivery": "POS", "overall_satisfaction": "POS"}}
+{"id": 1573, "s": {"packaging": "NEG"}}
+{"id": 1574, "s": {"packaging": "NONE", "quality": "POS"}, "n": "보냉 구성 자체는 사실, 냉동 유지 상태는 긍정"}
+{"id": 1575, "s": {"packaging": "POS"}}
+{"id": 1576, "s": {"overall_satisfaction": "POS"}}
+{"id": 1577, "s": {"packaging": "POS"}}
+{"id": 1578, "s": {"packaging": "POS"}}
+{"id": 1579, "s": {"packaging": "POS"}}
+{"id": 1580, "s": {"packaging": "NONE"}}
+{"id": 1581, "s": {"freshness": "POS", "packaging": "POS"}}
+{"id": 1582, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1583, "s": {"packaging": "POS"}}
+{"id": 1584, "s": {"packaging": "NEG"}}
+{"id": 1585, "s": {"packaging": "POS"}}
+{"id": 1586, "s": {"packaging": "POS"}}
+{"id": 1587, "s": {"packaging": "POS"}}
+{"id": 1588, "s": {"packaging": "POS"}}
+{"id": 1589, "s": {"packaging": "POS"}}
+{"id": 1590, "s": {"packaging": "POS", "overall_satisfaction": "POS"}}
+{"id": 1591, "s": {"packaging": "POS"}}
+{"id": 1592, "s": {"packaging": "POS", "delivery": "POS"}}
+{"id": 1593, "s": {"price": "POS", "quantity": "POS"}}
+{"id": 1594, "s": {"packaging": "POS"}}
+{"id": 1595, "s": {"packaging": "NONE", "delivery": "NONE"}, "n": "보냉재 및 수령 사실을 긍정으로 자동 변환하지 않음"}
+{"id": 1596, "s": {"packaging": "POS"}}
+{"id": 1597, "s": {}}
+{"id": 1598, "s": {"packaging": "POS"}}
+{"id": 1599, "s": {"packaging": "POS", "delivery": "POS", "cooking_convenience": "POS"}}
+{"id": 1600, "s": {"packaging": "POS"}}
+{"id": 1601, "s": {"packaging": "POS"}}
+{"id": 1602, "s": {"packaging": "NEG"}}
+{"id": 1603, "s": {"packaging": "NEG"}}
+{"id": 1604, "s": {"packaging": "POS", "delivery": "POS"}}
+{"id": 1605, "s": {"packaging": "NEG", "quality": "NEG"}, "n": "냉장품을 얼린 드라이아이스 구성에 대한 불만도 명시"}
+{"id": 1606, "s": {"packaging": "POS"}}
+{"id": 1607, "s": {"packaging": "POS"}}
+{"id": 1608, "s": {"packaging": "POS"}}
+{"id": 1609, "s": {"quantity": "NONE"}}
+{"id": 1610, "s": {"taste": "POS", "freshness": "POS", "packaging": "POS"}}
+{"id": 1611, "s": {"overall_satisfaction": "POS", "packaging": "POS", "quality": "POS"}}
+{"id": 1612, "s": {"packaging": "POS"}}
+{"id": 1613, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1614, "s": {"packaging": "POS", "taste": "POS"}}
+{"id": 1615, "s": {"packaging": "POS"}}
+{"id": 1616, "s": {"packaging": "POS"}}
+{"id": 1617, "s": {"packaging": "POS"}}
+{"id": 1618, "s": {"delivery": "POS", "packaging": "POS"}}
+{"id": 1619, "s": {"quantity": "POS"}}
+{"id": 1620, "s": {"packaging": "POS"}}
+{"id": 1621, "s": {"packaging": "POS"}}
+{"id": 1622, "s": {"packaging": "NONE"}}
+{"id": 1623, "s": {"packaging": "POS", "delivery": "POS"}}
+{"id": 1624, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1625, "s": {"packaging": "POS"}}
+{"id": 1626, "s": {"packaging": "NEG"}}
+{"id": 1627, "s": {"packaging": "POS"}}
+{"id": 1628, "s": {"packaging": "POS"}}
+{"id": 1629, "s": {"packaging": "POS"}}
+{"id": 1630, "s": {"packaging": "POS"}}
+{"id": 1631, "s": {"packaging": "NONE"}}
+{"id": 1632, "s": {"packaging": "NEG"}}
+{"id": 1633, "s": {"quality": "POS", "packaging": "POS"}}
+{"id": 1634, "s": {"packaging": "POS", "cooking_convenience": "POS"}}
+{"id": 1635, "s": {"packaging": "POS"}}
+{"id": 1636, "s": {"packaging": "NEG"}}
+{"id": 1637, "s": {"packaging": "POS", "cooking_convenience": "POS"}}
+{"id": 1638, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1639, "s": {"packaging": "POS"}}
+{"id": 1640, "s": {"packaging": "POS"}}
+{"id": 1641, "s": {"delivery": "POS", "packaging": "POS", "quality": "POS"}}
+{"id": 1642, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1643, "s": {"packaging": "POS"}}
+{"id": 1644, "s": {"price": "NEG"}}
+{"id": 1645, "s": {"packaging": "POS"}}
+{"id": 1646, "s": {"packaging": "NEG"}}
+{"id": 1647, "s": {"packaging": "POS"}}
+{"id": 1648, "s": {"delivery": "POS"}}
+{"id": 1649, "s": {"packaging": "POS"}}
+{"id": 1650, "s": {"cooking_convenience": "POS"}}
+{"id": 1651, "s": {"packaging": "POS"}}
+{"id": 1652, "s": {"packaging": "POS"}}
+{"id": 1653, "s": {"delivery": "POS", "packaging": "POS"}}
+{"id": 1654, "s": {"packaging": "POS"}}
+{"id": 1655, "s": {"packaging": "POS"}}
+{"id": 1656, "s": {"packaging": "NEG"}}
+{"id": 1657, "s": {"packaging": "POS"}}
+{"id": 1658, "s": {}}
+{"id": 1659, "s": {"packaging": "POS"}}
+{"id": 1660, "s": {"packaging": "POS"}}
+{"id": 1661, "s": {"packaging": "POS"}}
+{"id": 1662, "s": {"packaging": "POS", "freshness": "POS", "delivery": "POS"}}
+{"id": 1663, "s": {"packaging": "POS"}}
+{"id": 1664, "s": {"packaging": "POS"}}
+{"id": 1665, "s": {"packaging": "POS"}}
+{"id": 1666, "s": {"packaging": "POS"}}
+{"id": 1667, "s": {"packaging": "POS"}}
+{"id": 1668, "s": {"delivery": "POS", "packaging": "POS", "quality": "POS"}}
+{"id": 1669, "s": {"packaging": "POS", "price": "POS"}}
+{"id": 1670, "s": {"packaging": "POS"}}
+{"id": 1671, "s": {}}
+{"id": 1672, "s": {"packaging": "POS"}}
+{"id": 1673, "s": {"packaging": "NONE"}, "n": "드라이아이스 미추가 사실은 packaging NONE"}
+{"id": 1674, "s": {"packaging": "NEG"}}
+{"id": 1675, "s": {"packaging": "POS"}}
+{"id": 1676, "s": {"packaging": "POS", "taste": "POS", "quality": "POS"}}
+{"id": 1677, "s": {"packaging": "POS"}}
+{"id": 1678, "s": {"packaging": "POS"}}
+{"id": 1679, "s": {"packaging": "POS"}}
+{"id": 1680, "s": {"packaging": "NONE", "freshness": "POS"}, "n": "산소포장 방식은 사실, 살아 도착한 신선함은 긍정"}
+{"id": 1681, "s": {"packaging": "POS"}}
+{"id": 1682, "s": {"packaging": "POS"}}
+{"id": 1683, "s": {"packaging": "NONE"}}
+{"id": 1684, "s": {"packaging": "NEG"}}
+{"id": 1685, "s": {"quantity": "NONE", "packaging": "POS"}, "n": "다섯 마리씩이라는 수량 사실도 직접 언급"}
+{"id": 1686, "s": {"packaging": "POS", "taste": "NEG"}}
+{"id": 1687, "s": {"packaging": "POS"}}
+{"id": 1688, "s": {"packaging": "POS"}}
+{"id": 1689, "s": {"packaging": "POS"}}
+{"id": 1690, "s": {"packaging": "POS"}}
+{"id": 1691, "s": {"packaging": "POS"}}
+{"id": 1692, "s": {"overall_satisfaction": "POS"}}
+{"id": 1693, "s": {"packaging": "POS", "delivery": "POS"}}
+{"id": 1694, "s": {"packaging": "POS"}}
+{"id": 1695, "s": {"taste": "POS"}}
+{"id": 1696, "s": {"quantity": "NONE", "overall_satisfaction": "POS"}}
+{"id": 1697, "s": {"packaging": "POS"}}
+{"id": 1698, "s": {"overall_satisfaction": "POS"}}
+{"id": 1699, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1700, "s": {"packaging": "POS"}}
+{"id": 1701, "s": {"delivery": "POS"}}
+{"id": 1702, "s": {"delivery": "POS"}}
+{"id": 1703, "s": {"packaging": "NONE", "quality": "POS"}, "n": "아이스팩 포함은 사실이고 양호한 냉동 상태만 긍정"}
+{"id": 1704, "s": {"delivery": "NONE"}}
+{"id": 1705, "s": {"delivery": "POS"}}
+{"id": 1706, "s": {"packaging": "POS", "freshness": "POS"}}
+{"id": 1707, "s": {"delivery": "POS"}}
+{"id": 1708, "s": {"packaging": "POS", "delivery": "POS"}}
+{"id": 1709, "s": {"delivery": "POS"}}
+{"id": 1710, "s": {"delivery": "POS"}}
+{"id": 1711, "s": {"delivery": "POS"}}
+{"id": 1712, "s": {"packaging": "NONE", "delivery": "POS"}}
+{"id": 1713, "s": {}}
+{"id": 1714, "s": {"taste": "POS", "delivery": "NONE"}}
+{"id": 1715, "s": {"delivery": "POS"}}
+{"id": 1716, "s": {"delivery": "POS"}}
+{"id": 1717, "s": {"delivery": "POS"}}
+{"id": 1718, "s": {"quality": "POS"}}
+{"id": 1719, "s": {"delivery": "POS"}}
+{"id": 1720, "s": {"delivery": "NEG"}, "u": ["quality"], "n": "배송 불만은 명확하나 '다 따라와서'가 해동 상태인지 불명확"}
+{"id": 1721, "s": {"delivery": "POS"}}
+{"id": 1722, "s": {"delivery": "NONE"}}
+{"id": 1723, "s": {"delivery": "POS"}}
+{"id": 1724, "s": {"delivery": "POS"}}
+{"id": 1725, "s": {"delivery": "POS"}}
+{"id": 1726, "s": {"delivery": "NONE"}}
+{"id": 1727, "s": {"delivery": "NONE", "overall_satisfaction": "POS"}}
+{"id": 1728, "s": {"delivery": "NONE"}}
+{"id": 1729, "s": {"delivery": "POS"}}
+{"id": 1730, "s": {"delivery": "POS"}}
+{"id": 1731, "s": {"description_match": "POS", "delivery": "NONE"}}
+{"id": 1732, "s": {"delivery": "POS"}}
+{"id": 1733, "s": {"delivery": "POS"}}
+{"id": 1734, "s": {"taste": "POS", "delivery": "POS"}}
+{"id": 1735, "s": {"taste": "POS", "delivery": "POS"}}
+{"id": 1736, "s": {"delivery": "POS", "packaging": "POS"}}
+{"id": 1737, "s": {"delivery": "POS", "quality": "POS"}}
+{"id": 1738, "s": {"freshness": "POS", "delivery": "POS"}}
+{"id": 1739, "s": {"delivery": "POS"}}
+{"id": 1740, "s": {"delivery": "POS", "freshness": "POS"}}
+{"id": 1741, "s": {"delivery": "POS"}}
+{"id": 1742, "s": {"delivery": "POS"}}
+{"id": 1743, "s": {"delivery": "POS"}}
+{"id": 1744, "s": {"delivery": "POS"}}
+{"id": 1745, "s": {"delivery": "POS"}}
+{"id": 1746, "s": {"delivery": "POS"}}
+{"id": 1747, "s": {"quality": "POS"}}
+{"id": 1748, "s": {"delivery": "POS"}}
+{"id": 1749, "s": {"packaging": "NONE", "quality": "POS"}, "n": "드라이아이스 미추가 사실도 직접 언급"}
+{"id": 1750, "s": {"freshness": "POS"}}
+{"id": 1751, "s": {"quality": "POS"}}
+{"id": 1752, "s": {"delivery": "POS"}}
+{"id": 1753, "s": {"delivery": "POS"}}
+{"id": 1754, "s": {"delivery": "NONE", "packaging": "NONE"}}
+{"id": 1755, "s": {"packaging": "NONE", "quality": "POS"}, "n": "아이스팩 두 개라는 구성 사실과 냉동 상태 평가를 구분"}
+{"id": 1756, "s": {"delivery": "POS"}}
+{"id": 1757, "s": {"delivery": "POS"}}
+{"id": 1758, "s": {"delivery": "POS"}}
+{"id": 1759, "s": {"delivery": "POS"}}
+{"id": 1760, "s": {"delivery": "NONE"}}
+{"id": 1761, "s": {"packaging": "POS", "freshness": "POS"}}
+{"id": 1762, "s": {"delivery": "POS"}}
+{"id": 1763, "s": {"delivery": "POS", "cooking_convenience": "POS", "taste": "NEUTRAL", "quality": "NEUTRAL"}}
+{"id": 1764, "s": {"delivery": "POS"}}
+{"id": 1765, "s": {"overall_satisfaction": "POS", "price": "POS", "delivery": "POS"}}
+{"id": 1766, "s": {"delivery": "POS"}}
+{"id": 1767, "s": {"quality": "POS"}}
+{"id": 1768, "s": {"delivery": "NONE"}}
+{"id": 1769, "s": {"delivery": "POS"}}
+{"id": 1770, "s": {"delivery": "POS"}}
+{"id": 1771, "s": {"delivery": "POS"}}
+{"id": 1772, "s": {"delivery": "POS"}}
+{"id": 1773, "s": {"delivery": "POS"}}
+{"id": 1774, "s": {"price": "NONE", "quantity": "NONE"}, "n": "한 봉지라는 구매 수량 사실도 직접 언급"}
+{"id": 1775, "s": {"delivery": "POS"}}
+{"id": 1776, "s": {"delivery": "NEG"}}
+{"id": 1777, "s": {"delivery": "POS"}}
+{"id": 1778, "s": {"delivery": "NONE", "packaging": "POS"}}
+{"id": 1779, "s": {"packaging": "POS", "quality": "POS"}}
+{"id": 1780, "s": {"delivery": "POS"}}
+{"id": 1781, "s": {"packaging": "POS"}}
+{"id": 1782, "s": {"quality": "POS"}}
+{"id": 1783, "s": {"delivery": "POS", "overall_satisfaction": "POS"}}
+{"id": 1784, "s": {"delivery": "POS", "overall_satisfaction": "POS"}}
+{"id": 1785, "s": {"delivery": "POS"}}
+{"id": 1786, "s": {"delivery": "POS"}}
+{"id": 1787, "s": {"delivery": "NONE"}}
+{"id": 1788, "s": {"delivery": "POS"}}
+{"id": 1789, "s": {"delivery": "POS"}}
+{"id": 1790, "s": {"delivery": "POS"}}
+{"id": 1791, "s": {"delivery": "POS", "quantity": "POS"}}
+{"id": 1792, "s": {"delivery": "POS"}}
+{"id": 1793, "s": {"delivery": "POS"}}
+{"id": 1794, "s": {"taste": "POS", "delivery": "NONE"}, "n": "온 가족에게 배송했다는 사실도 직접 언급"}
+{"id": 1795, "s": {"packaging": "POS", "delivery": "POS"}}
+{"id": 1796, "s": {"delivery": "NONE"}}
+{"id": 1797, "s": {"delivery": "POS"}}
+{"id": 1798, "s": {"delivery": "POS"}}
+{"id": 1799, "s": {"delivery": "POS"}}
+{"id": 1800, "s": {"delivery": "NONE"}}
+{"id": 1801, "s": {"price": "POS"}}
+{"id": 1802, "s": {"price": "POS"}}
+{"id": 1803, "s": {"price": "POS"}}
+{"id": 1804, "s": {"overall_satisfaction": "POS", "price": "POS"}}
+{"id": 1805, "s": {"overall_satisfaction": "POS", "price": "POS"}}
+{"id": 1806, "s": {"price": "POS"}}
+{"id": 1807, "s": {"price": "POS", "quality": "POS", "ingredient_composition": "POS"}}
+{"id": 1808, "s": {"taste": "POS"}, "u": ["price", "cooking_convenience"], "n": "기대치에 대한 가격·편의 평가 방향 불명확"}
+{"id": 1809, "s": {"price": "POS"}}
+{"id": 1810, "s": {"price": "POS"}}
+{"id": 1811, "s": {"price": "POS"}}
+{"id": 1812, "s": {"price": "POS"}}
+{"id": 1813, "s": {"price": "POS"}}
+{"id": 1814, "s": {}}
+{"id": 1815, "s": {"price": "POS"}}
+{"id": 1816, "s": {"delivery": "POS", "price": "POS", "taste": "POS"}}
+{"id": 1817, "s": {"price": "POS"}}
+{"id": 1818, "s": {"price": "POS"}}
+{"id": 1819, "s": {"overall_satisfaction": "POS", "price": "POS"}}
+{"id": 1820, "s": {}}
+{"id": 1821, "s": {"price": "POS"}}
+{"id": 1822, "s": {"taste": "POS", "price": "POS"}}
+{"id": 1823, "s": {"price": "POS"}}
+{"id": 1824, "s": {"price": "POS"}}
+{"id": 1825, "s": {"price": "POS", "delivery": "POS"}}
+{"id": 1826, "s": {"price": "POS"}}
+{"id": 1827, "s": {"price": "POS"}}
+{"id": 1828, "s": {}}
+{"id": 1829, "s": {"price": "POS"}}
+{"id": 1830, "s": {"price": "POS"}}
+{"id": 1831, "s": {"price": "POS"}}
+{"id": 1832, "s": {"price": "POS"}}
+{"id": 1833, "s": {"price": "POS"}}
+{"id": 1834, "s": {"price": "POS"}}
+{"id": 1835, "s": {"price": "POS"}}
+{"id": 1836, "s": {"price": "NONE"}}
+{"id": 1837, "s": {"price": "POS"}}
+{"id": 1838, "s": {"price": "POS"}}
+{"id": 1839, "s": {"price": "POS"}}
+{"id": 1840, "s": {"price": "POS"}}
+{"id": 1841, "s": {"price": "POS"}}
+{"id": 1842, "s": {"price": "NONE"}}
+{"id": 1843, "s": {"price": "POS", "quality": "POS"}}
+{"id": 1844, "s": {}}
+{"id": 1845, "s": {"price": "POS"}}
+{"id": 1846, "s": {"quantity": "POS", "price": "POS"}}
+{"id": 1847, "s": {"price": "POS"}}
+{"id": 1848, "s": {"price": "POS", "quantity": "POS", "taste": "POS"}}
+{"id": 1849, "s": {"price": "POS"}}
+{"id": 1850, "s": {"price": "POS"}}
+{"id": 1851, "s": {}}
+{"id": 1852, "s": {"price": "POS", "taste": "POS"}}
+{"id": 1853, "s": {"price": "POS", "taste": "POS"}}
+{"id": 1854, "s": {"price": "POS"}}
+{"id": 1855, "s": {}}
+{"id": 1856, "s": {"price": "NONE"}}
+{"id": 1857, "s": {"price": "POS"}}
+{"id": 1858, "s": {"quantity": "POS", "price": "POS"}}
+{"id": 1859, "s": {"price": "POS"}}
+{"id": 1860, "s": {"price": "POS"}}
+{"id": 1861, "s": {"price": "POS"}}
+{"id": 1862, "s": {"price": "POS"}}
+{"id": 1863, "s": {"price": "POS"}}
+{"id": 1864, "s": {"price": "POS"}}
+{"id": 1865, "s": {"price": "POS"}}
+{"id": 1866, "s": {"price": "POS", "quantity": "NONE", "cooking_convenience": "POS"}}
+{"id": 1867, "s": {"delivery": "POS", "price": "POS"}}
+{"id": 1868, "s": {"price": "NONE", "delivery": "NONE"}}
+{"id": 1869, "s": {"price": "POS"}}
+{"id": 1870, "s": {"price": "POS"}}
+{"id": 1871, "s": {"price": "POS"}}
+{"id": 1872, "s": {"price": "POS"}}
+{"id": 1873, "s": {"price": "POS"}}
+{"id": 1874, "s": {"price": "POS"}}
+{"id": 1875, "s": {"price": "POS"}}
+{"id": 1876, "s": {"price": "NEUTRAL"}}
+{"id": 1877, "s": {"price": "POS", "delivery": "NONE"}}
+{"id": 1878, "s": {"price": "NONE"}}
+{"id": 1879, "s": {"quantity": "POS", "price": "POS"}}
+{"id": 1880, "s": {"overall_satisfaction": "POS", "price": "POS"}}
+{"id": 1881, "s": {"overall_satisfaction": "POS", "price": "POS"}}
+{"id": 1882, "s": {"price": "POS"}}
+{"id": 1883, "s": {"price": "POS"}}
+{"id": 1884, "s": {"delivery": "POS", "price": "POS"}}
+{"id": 1885, "s": {"price": "POS"}}
+{"id": 1886, "s": {"price": "POS"}}
+{"id": 1887, "s": {"price": "POS"}}
+{"id": 1888, "s": {"price": "POS"}}
+{"id": 1889, "s": {"price": "POS"}}
+{"id": 1890, "s": {"price": "POS"}}
+{"id": 1891, "s": {"price": "POS"}}
+{"id": 1892, "s": {"price": "NEG"}}
+{"id": 1893, "s": {}}
+{"id": 1894, "s": {"delivery": "POS", "price": "POS"}}
+{"id": 1895, "s": {"price": "POS"}}
+{"id": 1896, "s": {"price": "POS"}}
+{"id": 1897, "s": {"price": "NEG"}}
+{"id": 1898, "s": {"price": "POS"}}
+{"id": 1899, "s": {"price": "POS"}}
+{"id": 1900, "s": {"price": "POS"}}
+{"id": 1901, "s": {"quantity": "NEG"}}
+{"id": 1902, "s": {"quantity": "POS"}}
+{"id": 1903, "s": {"quantity": "POS"}}
+{"id": 1904, "s": {"quantity": "POS"}}
+{"id": 1905, "s": {"quantity": "POS"}}
+{"id": 1906, "s": {"quantity": "NEG"}}
+{"id": 1907, "s": {"packaging": "NEG"}}
+{"id": 1908, "s": {"quantity": "POS"}}
+{"id": 1909, "s": {"quantity": "POS"}}
+{"id": 1910, "s": {"quantity": "POS"}}
+{"id": 1911, "s": {"quantity": "POS"}}
+{"id": 1912, "s": {"quantity": "NEG"}}
+{"id": 1913, "s": {"quantity": "POS"}}
+{"id": 1914, "s": {"quantity": "POS"}}
+{"id": 1915, "s": {"quantity": "NONE"}}
+{"id": 1916, "s": {"quantity": "POS"}}
+{"id": 1917, "s": {"quantity": "NEG"}}
+{"id": 1918, "s": {"quantity": "NEUTRAL"}}
+{"id": 1919, "s": {"quantity": "NEG"}}
+{"id": 1920, "s": {"quantity": "POS"}}
+{"id": 1921, "s": {"quantity": "POS"}}
+{"id": 1922, "s": {"quantity": "POS"}}
+{"id": 1923, "s": {"quantity": "POS"}}
+{"id": 1924, "s": {"quality": "NEG"}}
+{"id": 1925, "s": {"quantity": "NEG"}}
+{"id": 1926, "s": {"quantity": "POS"}}
+{"id": 1927, "s": {"quantity": "POS"}}
+{"id": 1928, "s": {"quantity": "POS"}}
+{"id": 1929, "s": {}}
+{"id": 1930, "s": {"quantity": "POS"}}
+{"id": 1931, "s": {"quantity": "POS"}}
+{"id": 1932, "s": {"ingredient_composition": "NEG"}}
+{"id": 1933, "s": {}}
+{"id": 1934, "s": {"quantity": "NEG"}}
+{"id": 1935, "s": {"quantity": "POS"}}
+{"id": 1936, "s": {"quantity": "POS"}}
+{"id": 1937, "s": {"quantity": "POS"}}
+{"id": 1938, "s": {"quantity": "POS", "price": "POS"}}
+{"id": 1939, "s": {"quantity": "POS"}}
+{"id": 1940, "s": {"quantity": "POS"}}
+{"id": 1941, "s": {"quantity": "POS"}}
+{"id": 1942, "s": {"quantity": "POS", "texture": "POS"}}
+{"id": 1943, "s": {"quantity": "POS"}}
+{"id": 1944, "s": {"quantity": "NEG"}}
+{"id": 1945, "s": {"quantity": "POS", "cooking_convenience": "POS"}}
+{"id": 1946, "s": {"quantity": "POS", "description_match": "POS"}}
+{"id": 1947, "s": {"quantity": "NEG"}}
+{"id": 1948, "s": {"quantity": "POS"}}
+{"id": 1949, "s": {"quantity": "POS"}}
+{"id": 1950, "s": {"quantity": "POS"}}
+{"id": 1951, "s": {"quantity": "POS"}}
+{"id": 1952, "s": {"quantity": "NONE"}}
+{"id": 1953, "s": {"quantity": "POS"}}
+{"id": 1954, "s": {"quantity": "POS"}}
+{"id": 1955, "s": {"quantity": "NEG"}}
+{"id": 1956, "s": {"quantity": "POS"}}
+{"id": 1957, "s": {"quantity": "NEG"}}
+{"id": 1958, "s": {"quantity": "NEG"}}
+{"id": 1959, "s": {"quantity": "NONE"}, "n": "큰 편이라는 크기 서술에 별도 호불호 평가 없음"}
+{"id": 1960, "s": {"quantity": "POS"}}
+{"id": 1961, "s": {"quantity": "NEUTRAL"}, "n": "기대 크기와 비슷하다는 비교를 중립 평가로 판정"}
+{"id": 1962, "s": {"quantity": "NONE"}}
+{"id": 1963, "s": {"price": "POS", "quality": "NEG"}}
+{"id": 1964, "s": {"quantity": "POS"}}
+{"id": 1965, "s": {"quantity": "POS"}}
+{"id": 1966, "s": {"quantity": "NEG", "taste": "POS"}}
+{"id": 1967, "s": {"quantity": "POS"}}
+{"id": 1968, "s": {"quantity": "NEG"}}
+{"id": 1969, "s": {"quantity": "POS"}}
+{"id": 1970, "s": {"quantity": "NONE"}}
+{"id": 1971, "s": {"quantity": "POS"}}
+{"id": 1972, "s": {"quantity": "POS"}}
+{"id": 1973, "s": {"quantity": "POS"}}
+{"id": 1974, "s": {"quantity": "POS"}}
+{"id": 1975, "s": {"quantity": "POS"}}
+{"id": 1976, "s": {"quantity": "POS", "price": "POS"}}
+{"id": 1977, "s": {"quantity": "POS", "ingredient_composition": "POS", "cooking_convenience": "POS"}}
+{"id": 1978, "s": {"quantity": "NEG"}}
+{"id": 1979, "s": {"quantity": "NEG"}}
+{"id": 1980, "s": {"quantity": "NEG"}}
+{"id": 1981, "s": {"quantity": "NEG"}}
+{"id": 1982, "s": {"quantity": "POS"}}
+{"id": 1983, "s": {"quantity": "NEG"}}
+{"id": 1984, "s": {"quantity": "POS"}}
+{"id": 1985, "s": {"quantity": "POS"}}
+{"id": 1986, "s": {"quantity": "POS"}}
+{"id": 1987, "s": {"quantity": "POS"}}
+{"id": 1988, "s": {"overall_satisfaction": "POS", "quantity": "NEG"}}
+{"id": 1989, "s": {"quantity": "NONE"}}
+{"id": 1990, "s": {"quantity": "POS"}}
+{"id": 1991, "s": {}}
+{"id": 1992, "s": {"overall_satisfaction": "NEG"}, "n": "손상·하자나 상품 설명의 근거 없이 모양에 대한 아쉬움만 표현"}
+{"id": 1993, "s": {"quantity": "POS"}}
+{"id": 1994, "s": {"overall_satisfaction": "POS"}}
+{"id": 1995, "s": {"quantity": "POS"}}
+{"id": 1996, "s": {"quantity": "NEG"}}
+{"id": 1997, "s": {"quantity": "POS", "texture": "POS"}}
+{"id": 1998, "s": {"quantity": "POS"}}
+{"id": 1999, "s": {"quantity": "POS"}}
+{"id": 2000, "s": {"quantity": "POS"}}

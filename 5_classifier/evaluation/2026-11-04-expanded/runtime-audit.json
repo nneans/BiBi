@@ -1,0 +1,42 @@
+{
+  "python": "3.11.16",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "training_device": "NVIDIA GeForce RTX 3060",
+  "inference_device": "cpu",
+  "original_baseline_checkpoint_id": "8b1321147cb923d74711ed614e87ba8d1b542832d24ff6441187611095b246e4",
+  "baseline_backbone_expected": {
+    "config.json": "27ae8433092969ba6eeb070b9cdcf58481f8a70ea8d7747e8d6c0ce08742dd89",
+    "model.safetensors": "4cadd37752a0f812ddff079101110d87c60b1f817989360c7242eed418c3096c",
+    "tokenizer.json": "1beb28419d4087668c6316aae66b0198e7b0a58b8584d9a892e4fd8bde370f29",
+    "tokenizer_config.json": "29694be30bf28909591c4f19784d1838dc21285995c1b9da453764a234ef4921",
+    "vocab.txt": "e58e7e071b2b7225c5682767b3ae0968cac65ca52262b0e0f957b07828c086ce"
+  },
+  "working_backbone": {
+    "config.json": "27ae8433092969ba6eeb070b9cdcf58481f8a70ea8d7747e8d6c0ce08742dd89",
+    "model.safetensors": "4cadd37752a0f812ddff079101110d87c60b1f817989360c7242eed418c3096c",
+    "tokenizer.json": "52683921a6fab95cd705f8bdc62d6a874533518f9e69cdd266c1ad1f04427c7e",
+    "tokenizer_config.json": "29694be30bf28909591c4f19784d1838dc21285995c1b9da453764a234ef4921",
+    "vocab.txt": "70146540807df1b7481dc048b28be35df9b100e7445c5e5ed7fdb352c4eeaa66"
+  },
+  "restored_backbone": {
+    "config.json": "27ae8433092969ba6eeb070b9cdcf58481f8a70ea8d7747e8d6c0ce08742dd89",
+    "model.safetensors": "4cadd37752a0f812ddff079101110d87c60b1f817989360c7242eed418c3096c",
+    "tokenizer.json": "1beb28419d4087668c6316aae66b0198e7b0a58b8584d9a892e4fd8bde370f29",
+    "tokenizer_config.json": "29694be30bf28909591c4f19784d1838dc21285995c1b9da453764a234ef4921",
+    "vocab.txt": "e58e7e071b2b7225c5682767b3ae0968cac65ca52262b0e0f957b07828c086ce"
+  },
+  "same_tokenizer_vocabulary": true,
+  "same_tokenizer_all_400_inputs": true,
+  "restoration": "Only tokenizer.json and vocab.txt newline bytes differ. Original encoder weights identical. Existing strict model hash guard preserved.",
+  "first_training_attempt": "Process ended after epoch46 without final checkpoint. Preserved training.log; retry from original initialization with unchanged protocol; saved final checkpoint required.",
+  "completed_epochs": 60,
+  "training_rows": 3498,
+  "first46_loss_records_exactly_reproduced": true,
+  "new_checkpoint_id": "7110934fbf36d081335781b26025ab0d1d8498ec51c677aa8568700aac3fbd85",
+  "training_seconds": 1012.1881139999896,
+  "inference_completed_both_400": true,
+  "source_hashes_verified_after_evaluation": true,
+  "prediction_id_and_checkpoint_coverage_verified": true,
+  "human_negative_counts_independently_recounted": true
+}

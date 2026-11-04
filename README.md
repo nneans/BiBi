@@ -19,7 +19,7 @@
 | 2 | [2_preprocessing](2_preprocessing/README.md) | 리뷰 DB → 정상 리뷰, 상품 ID별 대표 이름, 분석용 텍스트, 구매 번호(원 리뷰 + 한달사용 후기 = 한 구매) |
 | 3 | [3_kcelectra](3_kcelectra/README.md) | KcELECTRA를 우리 리뷰 49.5만 건으로 사후학습(그림의 점선). `frozen-encoder/`를 뒤 단계가 고정해서 씀 |
 | 4 | [4_gold](4_gold/README.md) | 정답: 학습용 300리뷰·666의견, ③ 채점용 사람 시험지, ⑥ 채점용 같은 뜻 판정 |
-| 5 | [5_classifier](5_classifier/README.md) | ②③ 공통 LoRA + 두 Head 학습·교차검증, 학습된 모델 `model/` |
+| 5 | [5_classifier](5_classifier/README.md) | ②③ 공통 LoRA + 두 Head 학습·교차검증, 기본 모델 `models/expanded-3498-e60-20261104/` |
 | 6 | [6_analysis](6_analysis/README.md) | ③~⑥ 상품별 실행: 분류 → KURE → 속성·감성별 BERTopic |
 | 7 | [7_report](7_report/README.md) | 구조 그림, 기초 통계 |
 
@@ -27,8 +27,9 @@
 
 ## 모델
 
-- **③ 분류:** 고정 KcELECTRA + 공통 LoRA(rank 8) + 두 Head, 학습되는 가중치는 LoRA와 Head뿐입니다. 정답 300리뷰를 Kiwi 단위 530개로 바꿔 60에폭 학습했습니다.
-- **리뷰 단위 5겹 교차검증:** 속성 검출 F1 0.718, 속성별 감성 정확도 0.952, (속성, 감성) 쌍 F1 0.691.
+- **③ 기본 분류:** 고정 KcELECTRA + 공통 LoRA(rank 8) + 두 Head. AI 초안·독립 AI 검토 라벨을 더한 3,498단위로 60에폭 학습한 `5_classifier/models/expanded-3498-e60-20261104/`를 기본으로 사용합니다. 기존 530단위 모델은 `5_classifier/model/`에 보존합니다.
+- **동일 시험 비교:** 사람 표본의 부정 F1은 66.7% → 78.3%(부정 정답 11개), 별도 AI 보조 기준의 속성·감성 쌍 F1은 69.6% → 80.6%입니다. [비교 결과와 한계](5_classifier/evaluation/2026-11-04-expanded/comparison/assessment.md).
+- **기존 530단위 모델의 리뷰 단위 5겹 교차검증:** 속성 검출 F1 0.718, 속성별 감성 정확도 0.952, (속성, 감성) 쌍 F1 0.691. 새 모델의 교차검증 점수는 아닙니다.
 - **약한 속성:** 정답이 적은 속성(조리 결과 4개, 설명 일치 10개, 재료 구성 16개)은 F1이 0.5 미만입니다. 자세한 내용은 [5_classifier](5_classifier/README.md).
 - **④~⑥:** KURE-v1(고정) 문장 임베딩 → 상품 × 속성 × 긍정|부정 묶음마다 BERTopic. 결과는 `6_analysis/results/`.
 
@@ -59,7 +60,7 @@ python -m pytest tests 3_kcelectra/test_rtd_core.py
 | 정리된 리뷰 parquet 4개 | `2_preprocessing/output/` | 192MB |
 | DB 백업 | `1_ingest/db/backups/` | 93MB |
 | 사후학습 KcELECTRA 인코더 | `3_kcelectra/frozen-encoder/` | 509MB |
-| 공통 LoRA + 두 Head | `5_classifier/model/` | 1.4MB |
+| 공통 LoRA + 두 Head (기본) | `5_classifier/models/expanded-3498-e60-20261104/` | 1.4MB |
 
 외부 모델 `beomi/KcELECTRA-base-v2022`(사후학습 출발점)와 `nlpai-lab/KURE-v1`(임베딩)은 `setup_models.py`가 Hugging Face에서 받습니다.
 

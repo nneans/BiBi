@@ -1,0 +1,26 @@
+{
+  "seed": 20261104,
+  "candidates": 3000,
+  "products": 296,
+  "strata": {
+    "cooking_result": 300,
+    "description_match": 250,
+    "ingredient_composition": 200,
+    "cooking_convenience": 250,
+    "quality": 200,
+    "freshness": 150,
+    "texture": 200,
+    "packaging": 150,
+    "delivery": 100,
+    "price": 100,
+    "quantity": 100,
+    "context_traps": 250,
+    "random": 750
+  },
+  "protected_purchases": 1483,
+  "protected_review_ids": 1484,
+  "test_purchase_overlap": 0,
+  "unit_text_duplicates": 0,
+  "selection_is_not_a_label": true,
+  "legacy_800_relabelled": false
+}
