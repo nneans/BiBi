@@ -10,7 +10,7 @@ previous version in review_history, a blinded one loses its text. A review missi
 (a new-period CSV holds no old reviews).
 The same file twice is refused (its hash); the copy in raw/ is never changed; raw/deliveries.json lists every
 delivery with its hash, rows, review period and what the DB import did with it.
-The DB is the one configured in configs/review_pipeline/pipeline.json (BIBI_DATABASE_URL overrides).
+The DB is the one configured in configs/database.json (BIBI_DATABASE_URL overrides).
 """
 import argparse
 import hashlib

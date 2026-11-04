@@ -1,0 +1,394 @@
+{
+  "data": "data/gold-units.jsonl",
+  "units": 530,
+  "reviews": 264,
+  "folds": 5,
+  "split": "by review_id",
+  "balance_aspects": false,
+  "batch_size": 16,
+  "lr": 0.0003,
+  "seed": 20261029,
+  "runs": {
+    "3": {
+      "aspect_micro": {
+        "precision": 0.5,
+        "recall": 0.004132231404958678,
+        "f1": 0.00819672131147541,
+        "tp": 2,
+        "fp": 2,
+        "fn": 482
+      },
+      "aspect_macro_f1": 0.02484472049689441,
+      "aspect": {
+        "taste": {
+          "precision": 0.5,
+          "recall": 0.012738853503184714,
+          "f1": 0.02484472049689441,
+          "tp": 2,
+          "fp": 2,
+          "fn": 155
+        },
+        "freshness": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12
+        },
+        "quality": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 37
+        },
+        "delivery": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 20
+        },
+        "packaging": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 24
+        },
+        "price": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 37
+        },
+        "quantity": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 38
+        },
+        "texture": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 27
+        },
+        "ingredient_composition": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 16
+        },
+        "cooking_convenience": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 11
+        },
+        "cooking_result": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "description_match": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 10
+        },
+        "overall_satisfaction": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 91
+        }
+      },
+      "sentiment_accuracy": 0.8657024793388429,
+      "sentiment_cells": 484,
+      "opinion": {
+        "precision": 0.5,
+        "recall": 0.004132231404958678,
+        "f1": 0.00819672131147541,
+        "tp": 2,
+        "fp": 2,
+        "fn": 482
+      }
+    },
+    "10": {
+      "aspect_micro": {
+        "precision": 0.7777777777777778,
+        "recall": 0.1012396694214876,
+        "f1": 0.17915904936014626,
+        "tp": 49,
+        "fp": 14,
+        "fn": 435
+      },
+      "aspect_macro_f1": 0.44545454545454544,
+      "aspect": {
+        "taste": {
+          "precision": 0.7777777777777778,
+          "recall": 0.31210191082802546,
+          "f1": 0.44545454545454544,
+          "tp": 49,
+          "fp": 14,
+          "fn": 108
+        },
+        "freshness": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12
+        },
+        "quality": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 37
+        },
+        "delivery": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 20
+        },
+        "packaging": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 24
+        },
+        "price": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 37
+        },
+        "quantity": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 38
+        },
+        "texture": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 27
+        },
+        "ingredient_composition": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 16
+        },
+        "cooking_convenience": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 11
+        },
+        "cooking_result": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "description_match": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 10
+        },
+        "overall_satisfaction": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 91
+        }
+      },
+      "sentiment_accuracy": 0.9524793388429752,
+      "sentiment_cells": 484,
+      "opinion": {
+        "precision": 0.7777777777777778,
+        "recall": 0.1012396694214876,
+        "f1": 0.17915904936014626,
+        "tp": 49,
+        "fp": 14,
+        "fn": 435
+      }
+    },
+    "20": {
+      "aspect_micro": {
+        "precision": 0.837037037037037,
+        "recall": 0.2334710743801653,
+        "f1": 0.3651050080775444,
+        "tp": 113,
+        "fp": 22,
+        "fn": 371
+      },
+      "aspect_macro_f1": 0.2370651163166789,
+      "aspect": {
+        "taste": {
+          "precision": 0.8253968253968254,
+          "recall": 0.6624203821656051,
+          "f1": 0.7349823321554769,
+          "tp": 104,
+          "fp": 22,
+          "fn": 53
+        },
+        "freshness": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12
+        },
+        "quality": {
+          "precision": 1.0,
+          "recall": 0.02702702702702703,
+          "f1": 0.052631578947368425,
+          "tp": 1,
+          "fp": 0,
+          "fn": 36
+        },
+        "delivery": {
+          "precision": 1.0,
+          "recall": 0.15,
+          "f1": 0.2608695652173913,
+          "tp": 3,
+          "fp": 0,
+          "fn": 17
+        },
+        "packaging": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 24
+        },
+        "price": {
+          "precision": 1.0,
+          "recall": 0.02702702702702703,
+          "f1": 0.052631578947368425,
+          "tp": 1,
+          "fp": 0,
+          "fn": 36
+        },
+        "quantity": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 38
+        },
+        "texture": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 27
+        },
+        "ingredient_composition": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 16
+        },
+        "cooking_convenience": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 11
+        },
+        "cooking_result": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "description_match": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 10
+        },
+        "overall_satisfaction": {
+          "precision": 1.0,
+          "recall": 0.04395604395604396,
+          "f1": 0.08421052631578947,
+          "tp": 4,
+          "fp": 0,
+          "fn": 87
+        }
+      },
+      "sentiment_accuracy": 0.9566115702479339,
+      "sentiment_cells": 484,
+      "opinion": {
+        "precision": 0.837037037037037,
+        "recall": 0.2334710743801653,
+        "f1": 0.3651050080775444,
+        "tp": 113,
+        "fp": 22,
+        "fn": 371
+      }
+    }
+  }
+}

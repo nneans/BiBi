@@ -20,7 +20,7 @@ def review_families(rows):
     """Original review + follow-up links only.
 
     Identical text is deliberately not a link: chaining through common phrases
-    ("맛있게 잘 먹었습니다") merged ~98k unrelated reviews into one family in v1.
+    ("맛있게 잘 먹었습니다") would merge ~98k unrelated reviews into one family.
     Duplicate text is handled separately by canonical_text_rows.
     """
     parent = {}

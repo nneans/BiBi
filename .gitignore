@@ -8,9 +8,10 @@ __pycache__/
 # Run scratch: logs, restart counters, training resume state
 *.log
 *.tmp
-6_이유분석/results-*/tries.json
 3_kcelectra/resume/
-3_kcelectra/train.jsonl
+3_kcelectra/data/train.jsonl
+3_kcelectra/epoch-*/
+3_kcelectra/generator-bootstrap.safetensors
 1_ingest/db/uploads/
 *.sqlite3
 

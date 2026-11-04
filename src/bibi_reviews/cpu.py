@@ -1,11 +1,7 @@
-"""Keep heavy CPU work off this PC's performance cores.
+"""Keep heavy CPU work off the unstable performance cores of the analysis PC (13th/14th-gen Intel i9).
 
-2026-10-25: the same numba compile job failed 11 of 24 times pinned to the P-cores (logical CPUs 0-15:
-access violations, stack overruns, impossible Python errors) and 0 of 24 times pinned to the E-cores
-(logical CPUs 16-31). That is the known 13th/14th-gen Intel P-core degradation, not a code bug. Until the
-CPU is fixed (BIOS microcode 0x12B+ or replacement), analysis processes pin themselves to the E-cores.
-Set BIBI_ALL_CORES=1 to skip the pinning once the hardware is fixed. Other PCs are left alone: only 13th/14th-gen
-Intel i9 parts with 8 P-cores + 16 E-cores (32 logical CPUs, P-cores first) get the mask.
+Only i9 parts with 8 P-cores + 16 E-cores (32 logical CPUs, P-cores first) are pinned to the E-cores; other PCs are
+left alone. BIBI_ALL_CORES=1 turns the pinning off.
 """
 import ctypes
 import os
@@ -42,9 +38,8 @@ def pin_to_efficiency_cores():
 
 
 def use_own_numba_cache():
-    """The numba cache inside site-packages (pynndescent, umap) was found corrupted on 2026-10-25. Use a cache of
-    our own instead; it must be a short path, because numba cache file names are long and Windows caps paths at
-    260 characters (a cache under the Claude scratchpad failed with FileNotFoundError)."""
+    """A numba cache of our own (not the one inside site-packages), on a short path: numba cache file names are
+    long and Windows caps paths at 260 characters."""
     path = os.path.join(os.path.expanduser('~'), '.bibi-numba')
     os.makedirs(path, exist_ok=True)
     os.environ.setdefault('NUMBA_CACHE_DIR', path)

@@ -1,7 +1,7 @@
 """Download the two outside models at the exact revisions the pipeline was built with.
 
 They land in the Hugging Face cache (~/.cache/huggingface/hub/...), which is where src/bibi_reviews/paths.py looks.
-The project's own models (post-trained encoder, sentiment classifier) come with the repository via Git LFS.
+The project's own models (post-trained encoder, shared LoRA joint model) come with the repository via Git LFS.
 Usage: python scripts/setup_models.py
 """
 from huggingface_hub import snapshot_download

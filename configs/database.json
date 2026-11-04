@@ -1,0 +1,4 @@
+{
+  "database": "postgresql+psycopg://bibi@127.0.0.1:5432/bibi_reviews",
+  "database_note": "리뷰 DB(PostgreSQL). 비밀번호는 URL에 넣지 않고 Windows 사용자 pgpass.conf에서 읽는다. 다른 PC·서버는 환경변수 BIBI_DATABASE_URL로 바꾼다."
+}

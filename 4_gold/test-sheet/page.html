@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>리뷰 시험지</title>
+<style>
+:root {
+  --bg: #f5f6f8; --card: #ffffff; --ink: #1d2733; --muted: #687587; --line: #dde2e8;
+  --accent: #2b6cb0; --mark: #fff1a8; --pos: #23855c; --neg: #c2413b; --none: #5c6b7c; --skip: #9a6a12;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14181d; --card: #1d232a; --ink: #e6ebf0; --muted: #98a5b3; --line: #2f3843;
+          --accent: #6aa5e6; --mark: #5b4c12; --pos: #4fbf8b; --neg: #ef7d77; --none: #a3b0bf; --skip: #d6a548; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+       font: 15px/1.6 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; max-width: 1180px; margin: 0 auto; padding: 20px 16px; }
+@media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+.top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.count { font-weight: 700; }
+.bar { flex: 1; min-width: 120px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar > div { height: 100%; background: var(--accent); }
+button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 7px;
+         padding: 6px 12px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+.product { color: var(--muted); font-size: 13px; }
+.unit { font-size: 22px; font-weight: 700; margin: 6px 0 12px; white-space: pre-wrap; }
+.review { border-left: 3px solid var(--line); padding: 4px 0 4px 12px; white-space: pre-wrap; color: var(--muted); }
+.review mark { background: var(--mark); color: var(--ink); padding: 0 2px; border-radius: 3px; }
+h3 { font-size: 13px; color: var(--muted); margin: 20px 0 8px; font-weight: 600; }
+.sents { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 600px) { .sents { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sents button { padding: 10px 6px; font-weight: 600; }
+.sents button kbd { display: block; font: 12px/1 inherit; color: var(--muted); font-weight: 400; margin-bottom: 4px; }
+.sents button.on[data-s=POS] { background: var(--pos); border-color: var(--pos); color: #fff; }
+.sents button.on[data-s=NEG] { background: var(--neg); border-color: var(--neg); color: #fff; }
+.sents button.on[data-s=NONE] { background: var(--none); border-color: var(--none); color: #fff; }
+.sents button.on[data-s=SKIP] { background: var(--skip); border-color: var(--skip); color: #fff; }
+.sents button.on kbd { color: inherit; }
+.other { display: flex; gap: 8px; align-items: center; margin-top: 10px; color: var(--muted); cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { padding: 3px 10px; border-radius: 14px; font-size: 13px; }
+.chips button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.none-note { color: var(--muted); font-size: 13px; margin-top: 6px; }
+input[type=text] { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+                   border-radius: 7px; padding: 7px 10px; }
+.status { margin-top: 14px; font-size: 13px; color: var(--muted); min-height: 1.6em; }
+.status.warn { color: var(--neg); }
+.guide { font-size: 13.5px; }
+.guide h2 { font-size: 15px; margin: 0 0 8px; }
+.guide h4 { margin: 14px 0 4px; font-size: 13.5px; }
+.guide ul { margin: 0; padding-left: 18px; }
+.guide li { margin: 2px 0; }
+.guide .k { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="card">
+    <div class="top">
+      <span class="count" id="count"></span>
+      <div class="bar"><div id="bar"></div></div>
+      <button id="prev">← 이전</button>
+      <button id="next">다음 →</button>
+      <button id="todo">안 한 곳으로</button>
+    </div>
+    <div class="product" id="product"></div>
+    <div class="unit" id="unit"></div>
+    <div class="review" id="review"></div>
+
+    <h3>감성 (노란 문장만)</h3>
+    <div class="sents" id="sents">
+      <button data-s="POS"><kbd>1</kbd>긍정</button>
+      <button data-s="NEG"><kbd>2</kbd>부정</button>
+      <button data-s="NONE"><kbd>3</kbd>평가 아님</button>
+      <button data-s="SKIP"><kbd>4</kbd>애매·섞임</button>
+    </div>
+    <label class="other"><input type="checkbox" id="other"> <span><b>O</b> · 이 상품 이야기가 아님 (다른 상품, 예전에 산 다른 브랜드 등)</span></label>
+
+    <h3>속성 (무엇에 대한 말인지, 여러 개 가능)</h3>
+    <div class="chips" id="chips"></div>
+    <div class="none-note" id="none-note">선택 없음 = 속성 없음</div>
+
+    <h3>메모 (선택)</h3>
+    <input type="text" id="note" placeholder="예: 맛 이야기인데 맞는 속성 없음, 판단 근거 등">
+
+    <div class="status" id="status"></div>
+  </main>
+
+  <aside class="card guide">
+    <h2>판정 기준</h2>
+    <p class="k">1·2·3·4 감성 · O 다른 상품 · Enter 다음 · ← → 이동. 고르는 순간 저장돼요.</p>
+    <h4>감성: 노란 문장만 판정</h4>
+    <ul>
+      <li>리뷰 전체는 문맥 확인용. 별점은 일부러 숨겼어요.</li>
+      <li><b>긍정</b>: 좋다는 평가. 맛있어요, 또 살게요, 추천해요, 가격 대비 괜찮아요</li>
+      <li><b>부정</b>: 불만·아쉬움. 좀 작네요, 비려요, 다신 안 사요</li>
+      <li><b>평가 아님</b>: 사실·상황·인사·조리법·질문. 어제 받았어요, 에어프라이어 10분, 감사합니다</li>
+      <li>단순 수령(잘 받았어요)은 평가 아님. "빨리 왔어요"는 긍정.</li>
+      <li><b>애매·섞임</b>: 한 문장에 좋고 나쁨이 섞여 나눌 수 없음, "보통이에요", 판단 불가 → 채점에서 빠짐</li>
+    </ul>
+    <h4>이 상품 이야기가 아님</h4>
+    <ul>
+      <li>다른 상품·예전 다른 브랜드·다른 가게에 대한 평가면 체크. 감성은 그 문장이 말하는 대로 고름.</li>
+    </ul>
+    <h4>속성</h4>
+    <ul>
+      <li>문장이 실제로 말한 대상만. 평가 아님 문장도 해당하면 고름(조리법 등).</li>
+      <li><b>맛</b>: 맛있다·맛없다·맛이 이상하다 같은 맛 전반. 짜다·맵다·달다·비리다는 해당 속성(같이 말하면 둘 다).</li>
+      <li>만족만 말하면(좋아요, 재구매할게요) 속성 없음.</li>
+      <li>분명한 대상이 있는데 맞는 속성이 없으면 메모에 적기(사전 보강 후보).</li>
+    </ul>
+  </aside>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let items = [], aspects = [], answers = {}, at = 0, cur = null;
+
+const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+function blank(id) { return {id, sentiment: null, aspects: [], other_product: false, note: ''}; }
+
+function render() {
+  const it = items[at];
+  cur = Object.assign(blank(it.id), JSON.parse(JSON.stringify(answers[it.id] || {})));
+  const done = items.filter(x => answers[x.id]).length;
+  $('count').textContent = `${at + 1}번 · 완료 ${done} / ${items.length}`;
+  $('bar').style.width = `${100 * done / items.length}%`;
+  $('product').textContent = it.product_name;
+  $('unit').textContent = it.unit;
+  const [s, e] = it.span;
+  $('review').innerHTML = esc(it.review.slice(0, s)) + '<mark>' + esc(it.review.slice(s, e)) + '</mark>' + esc(it.review.slice(e));
+  for (const b of $('sents').children) b.classList.toggle('on', b.dataset.s === cur.sentiment);
+  $('other').checked = cur.other_product;
+  for (const b of $('chips').children) b.classList.toggle('on', cur.aspects.includes(b.textContent));
+  $('none-note').style.visibility = cur.aspects.length ? 'hidden' : 'visible';
+  $('note').value = cur.note;
+  status(answers[it.id] ? `저장됨 ${answers[it.id].at.slice(11)}` : '감성을 고르면 저장돼요');
+}
+
+function status(text, warn) { $('status').textContent = text; $('status').classList.toggle('warn', !!warn); }
+
+async function save() {
+  if (!cur.sentiment) return;
+  const body = Object.assign({}, cur, {note: $('note').value});
+  const r = await fetch('/api/answer', {method: 'POST', body: JSON.stringify(body)});
+  if (!r.ok) { status('저장 실패: 서버(label.py)가 켜져 있는지 확인하세요', true); return; }
+  answers[cur.id] = (await r.json()).row;
+  if (items[at].id === cur.id) render();
+}
+
+function go(k) {
+  if (k < 0 || k >= items.length) return;
+  if (cur && cur.sentiment && $('note').value !== cur.note) { cur.note = $('note').value; save(); }
+  at = k; render(); window.scrollTo(0, 0);
+}
+
+function setSentiment(s) {
+  cur.sentiment = s;
+  for (const b of $('sents').children) b.classList.toggle('on', b.dataset.s === s);
+  save();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.target.id === 'note') {
+    if (e.key === 'Enter') { e.target.blur(); cur.note = e.target.value; save(); }
+    return;
+  }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const map = {'1': 'POS', '2': 'NEG', '3': 'NONE', '4': 'SKIP'};
+  if (map[e.key]) setSentiment(map[e.key]);
+  else if (e.key === 'o' || e.key === 'O' || e.key === 'ㅐ') { cur.other_product = !cur.other_product; render(); save(); }
+  else if (e.key === 'Enter') { if (!cur.sentiment) status('감성을 먼저 골라 주세요', true); else go(at + 1); }
+  else if (e.key === 'ArrowLeft') go(at - 1);
+  else if (e.key === 'ArrowRight') go(at + 1);
+  else return;
+  e.preventDefault();
+});
+
+$('sents').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setSentiment(b.dataset.s); });
+$('other').addEventListener('change', e => { cur.other_product = e.target.checked; save(); });
+$('note').addEventListener('change', e => { cur.note = e.target.value; save(); });
+$('prev').onclick = () => go(at - 1);
+$('next').onclick = () => go(at + 1);
+$('todo').onclick = () => { const k = items.findIndex(x => !answers[x.id]); go(k < 0 ? at : k); };
+
+fetch('/api/data').then(r => r.json()).then(d => {
+  items = d.items; aspects = d.aspects; answers = d.answers;
+  for (const a of aspects) {
+    const b = document.createElement('button');
+    b.textContent = a;
+    b.onclick = () => {
+      cur.aspects = cur.aspects.includes(a) ? cur.aspects.filter(x => x !== a) : cur.aspects.concat(a);
+      b.classList.toggle('on', cur.aspects.includes(a));
+      $('none-note').style.visibility = cur.aspects.length ? 'hidden' : 'visible';
+      if (cur.sentiment) save();
+      b.blur();
+    };
+    $('chips').appendChild(b);
+  }
+  const k = items.findIndex(x => !answers[x.id]);
+  at = k < 0 ? 0 : k;
+  render();
+}).catch(() => status('서버(label.py)에 연결하지 못했어요', true));
+</script>
+</body>
+</html>

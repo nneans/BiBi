@@ -1,0 +1,55 @@
+{
+  "data": "data/gold-units.jsonl",
+  "units": 530,
+  "folds": 5,
+  "split": "by review_id",
+  "balance_aspects": true,
+  "batch_size": 16,
+  "lr": 0.0003,
+  "seed": 20261029,
+  "note": "summary scores only (no per-aspect breakdown)",
+  "runs": {
+    "10": {
+      "aspect_micro": {
+        "precision": 0.22582582582582583,
+        "recall": 0.7768595041322314,
+        "f1": 0.3499302000930666,
+        "tp": 376,
+        "fp": 1289,
+        "fn": 108
+      },
+      "aspect_macro_f1": 0.2730056781211011,
+      "sentiment_accuracy": 0.9504132231404959,
+      "sentiment_cells": 484,
+      "opinion": {
+        "precision": 0.2168168168168168,
+        "recall": 0.7458677685950413,
+        "f1": 0.33597021870637506,
+        "tp": 361,
+        "fp": 1304,
+        "fn": 123
+      }
+    },
+    "20": {
+      "aspect_micro": {
+        "precision": 0.37271853986551395,
+        "recall": 0.8016528925619835,
+        "f1": 0.5088524590163934,
+        "tp": 388,
+        "fp": 653,
+        "fn": 96
+      },
+      "aspect_macro_f1": 0.42970732442900067,
+      "sentiment_accuracy": 0.9545454545454546,
+      "sentiment_cells": 484,
+      "opinion": {
+        "precision": 0.3573487031700288,
+        "recall": 0.768595041322314,
+        "f1": 0.48786885245901634,
+        "tp": 372,
+        "fp": 669,
+        "fn": 112
+      }
+    }
+  }
+}

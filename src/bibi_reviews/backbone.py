@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
-from .review_pipeline.common import plain_row
+from .db_config import plain_row
 from sqlalchemy import (create_engine, event, MetaData, Table, Column, String, Text,
                         Integer, ForeignKey, select, func, update, delete)
 
@@ -32,7 +32,7 @@ def hash_text(text):
 class ReviewStore:
     def __init__(self,url=None):
         if url is None:  # the configured review DB (PostgreSQL by default; BIBI_DATABASE_URL overrides)
-            from .review_pipeline.common import load_config
+            from .db_config import load_config
             url=load_config()['database']
         if url.startswith('sqlite:///'):
             Path(url.removeprefix('sqlite:///')).parent.mkdir(parents=True,exist_ok=True)
@@ -265,7 +265,7 @@ def main():
     # CSVs enter the DB only through 1_ingest/ingest.py (it also keeps the file and lists it) or the web upload
     parser=argparse.ArgumentParser(description='Summary of the review DB. New CSVs: python 1_ingest/ingest.py add <csv>')
     parser.add_argument('command',choices=['summary'])
-    parser.add_argument('--db',default=None,help='DB URL; default is configs/review_pipeline/pipeline.json')
+    parser.add_argument('--db',default=None,help='DB URL; default is configs/database.json')
     args=parser.parse_args()
     print(json.dumps(ReviewStore(args.db).summary(),ensure_ascii=False,indent=2))
 

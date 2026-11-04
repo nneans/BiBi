@@ -9,4 +9,4 @@
 | `audit/data-audit.md` | 컬럼 의미·건수·결측 등 데이터 진단 설명 (2026-10-13 기준) |
 | `audit/data_quality/` | 품질 점검: 길이 분포, 중복 텍스트, 별점과 부정 표현의 관계 |
 
-- `audit/data_quality/` 다시 만들기: `python -m bibi_reviews.review_pipeline.data_quality` (DB 읽기 전용)
+- `audit/data_quality/` 다시 만들기: `python 1_ingest/data_quality.py` (DB 읽기 전용)

@@ -1,4 +1,4 @@
-"""Learning curve of the post-training (results.json, history.json) -> training-curve.png, for slides."""
+"""Learning curve of the post-training (results/records/results.json, history.json) -> results/figures/training-curve.png, for slides."""
 import json
 from pathlib import Path
 
@@ -13,8 +13,8 @@ FONT = FontProperties(fname=FONT_PATH)
 
 
 def main():
-    result = json.loads((OUT / 'results.json').read_text(encoding='utf-8'))
-    history = json.loads((OUT / 'history.json').read_text(encoding='utf-8'))
+    result = json.loads((OUT / 'results' / 'records' / 'results.json').read_text(encoding='utf-8'))
+    history = json.loads((OUT / 'results' / 'records' / 'history.json').read_text(encoding='utf-8'))
     plt.rcParams['font.family'] = FONT.get_name()
     plt.rcParams['axes.unicode_minus'] = False
     stages = [result['baseline_validation']] + [h['validation'] for h in history]
@@ -52,9 +52,9 @@ def main():
     for item in text:
         box = item.get_window_extent(renderer)
         assert box.x0 >= 0 and box.y0 >= 0 and box.x1 <= fig.bbox.width and box.y1 <= fig.bbox.height
-    fig.savefig(OUT / 'training-curve.png', facecolor='white')
+    fig.savefig(OUT / 'results' / 'figures' / 'training-curve.png', facecolor='white')
     plt.close(fig)
-    print('wrote', OUT / 'training-curve.png')
+    print('wrote', OUT / 'results' / 'figures' / 'training-curve.png')
 
 
 if __name__ == '__main__':

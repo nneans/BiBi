@@ -1,10 +1,5 @@
-import sys
-from pathlib import Path
-
 import pytest
 from bibi_reviews.text_clean import clean_review
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '5_감성분류' / '단위나누기'))
 
 
 @pytest.mark.parametrize('raw,expected', [
@@ -27,7 +22,7 @@ def test_clean_review(raw, expected):
 
 def test_line_breaks_split_only_at_sentence_ends():
     from kiwipiepy import Kiwi
-    from kiwi_units import units
+    from bibi_reviews.units import units
     kiwi = Kiwi()
     pieces = lambda t: [t[s:e] for s, e in units(kiwi, t, True)]  # noqa: E731
     assert pieces('간식으로 좋아요\n많이 파세요') == ['간식으로 좋아요', '많이 파세요']

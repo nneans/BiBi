@@ -12,7 +12,7 @@ Which version of a review counts, duplicates, edits and blinding are decided onc
   2. product names  one display name per product_id (the most frequent; canonicalize_products.canonicalize; the DB's
                     products table follows the same rule and is checked against it); the product_id stays the key
                     and products are never merged -> output/canonical_products/
-  3. analysis text  text_clean.clean_review (v2: line breaks kept, repeats shortened, invisible characters and
+  3. analysis text  text_clean.clean_review (line breaks kept, repeats shortened, invisible characters and
                     filler removed; emoji and spelling kept) and purchase_id = one customer's purchase: the
                     review_group_id, or the first copy's purchase for a long text (COPY_MIN_CHARS+) pasted again
                     into the same product -> output/analysis_text.parquet

@@ -1,0 +1,2168 @@
+{
+  "schema_id": "bibi-review-aspects",
+  "reviews": 300,
+  "units": 530,
+  "excluded": {
+    "cross_unit_evidence": 56,
+    "unknown_aspect": 46,
+    "non_attribute_purchase_intent": 51,
+    "uncertain_sentiment": 12,
+    "other_target": 12
+  },
+  "exclusions": [
+    {
+      "review_id": "4756330240",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "씹히는게 없고 납작한게 질기기만 해시",
+        "aspect": "식감",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4756330240",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "그래서 버렸어요.상품가치도 없는걸 돈받고 팔다니 악덕판매자네요",
+        "aspect": "종합불만",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4765949887",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "저번에 장바구니서 지운걸 까먹고 구매해버렸네요…",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4996336090",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "계속 구매할 듯요",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4884751337",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "야채랑 같이 잘왔어요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4884751337",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "순식간에 먹어버려서 사진이 없네요 아쉬워요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4888441677",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "두개나 구매했어요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5049706927",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "미리 해동후 조리 추천 드립니다.",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5049706927",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "3~5분정도 살짝 찐 후 팬프라잉이나 조리 하셔야 안퍽퍽하게 드실 수 있습니다.",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4696705080",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "중간에 한번 까불어주는 건 필수고요!!",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4696705080",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "저희는 한번 먹을 양으로 소분해서 냉동해둡니다",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4805729976",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "상한알들도 있고..",
+        "aspect": "신선도",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4769136685",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "푹삶아서먹었써요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4835817870",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "식단 중인데",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4660722879",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "성인 2~3인분으로 전골처럼 먹기도 좋고 부추 얹혀서 그냥 국밥처럼 먹기도 좋은것 같습니다.",
+        "aspect": "종합만족",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4660722879",
+      "reason": "uncertain_sentiment",
+      "opinion": {
+        "evidence": "뚝배기에 끓어먹었음 더 맛있었을듯",
+        "aspect": "조리결과",
+        "sentiment": "애매",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4986408281",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "에어프라이에 하고 먹으면 눅눅한 편임",
+        "aspect": "식감",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4943492849",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "닭다리살 이라고해서 구매해봤어요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4943492849",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "먹어보고 맛있으면 재구매하러올게요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4718442105",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "중국산인줄 모르고 샀네요 잘 확인해야겠어요",
+        "aspect": "종합불만",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4758459825",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "항상 애용하는 제품입니다.",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4863709680",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "10쪽씩 두개로 포장되어 왔으며",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4863709680",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "꽁치과메기가 비린내 없고 깔끔합니다",
+        "aspect": "맛",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4780833564",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "제조일자 보고 놀랬네요 2024년12월10일 이라뇨..",
+        "aspect": "품질",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4780833564",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "아이 먹일건데 찜찜해서 안먹이고 싶네요",
+        "aspect": "종합불만",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4880074411",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "자주 이용할게요",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4720009983",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "곰탕 베이스입니다",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4983091426",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "아주 좋습니다!! 강추!!!",
+        "aspect": "종합만족",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4993930126",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "치즈성분을 보고샀어야했는데..",
+        "aspect": "재료구성",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4933040829",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "만없어요 ㅠㅠ밀가루맛",
+        "aspect": "맛",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4823536799",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "너무 좋아요 추천합니다",
+        "aspect": "종합만족",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4801901630",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "익지도 않고 처음부터 계속 누런색만 띄고 있습니다.",
+        "aspect": "조리결과",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4701436720",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "자주구매합니다",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5044741738",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "앞으로도 종종 시킬거 같아요",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4871580805",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "다먹어서 사진을 못올리네요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4909761781",
+      "reason": "other_target",
+      "opinion": {
+        "evidence": "대부분 대만족이긴한데",
+        "aspect": "종합만족",
+        "sentiment": "긍정",
+        "target": "다른 상품"
+      }
+    },
+    {
+      "review_id": "4909761781",
+      "reason": "other_target",
+      "opinion": {
+        "evidence": "새로운 제품 구매하면 실망할때가 있어요",
+        "aspect": "종합불만",
+        "sentiment": "부정",
+        "target": "일반 경험"
+      }
+    },
+    {
+      "review_id": "4909761781",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "한번 데치고 사용했는데도 물이 꽤 많이 나와요",
+        "aspect": "조리결과",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4909761781",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "손질쭈꾸미는 재구매는 없을거 같아요",
+        "aspect": "재구매",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5081303995",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "계란이랑 같이 볶아서 먹습니다.",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4657554989",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "가시제거라써있는데 그냥 머리만없는가자미이였음 ㅜㅜ",
+        "aspect": "설명일치",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4827274012",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "중국산인지 제대로 안보고 샀네요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4714910846",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "재구매 중인 상품입니다.",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4714910846",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "에어프라이어에 돌리면 아주 간도 맞고 좋아요",
+        "aspect": "맛",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4964874050",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "와우 행사때 얼른 구매했어요 감사해요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4966154879",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "버터구이 오징어가 먹고싶어 구입했어요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4966154879",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "크기도 크고 도톰하고 큰사이즈라",
+        "aspect": "양",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4916700008",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "다음엔 구매하지 않을 듯 합니다.",
+        "aspect": "재구매",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4933144439",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "재구매입니다",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5004220390",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "맛도 좋아요 😀",
+        "aspect": "맛",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4929334443",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "비비수산 이제 이용 안하겠습니다",
+        "aspect": "재구매",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4855477416",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "흑내? 잡내가 많이납니다.",
+        "aspect": "맛",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5074273207",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "1+1팩으로 2개 구매했는데 벌크로 왔어요",
+        "aspect": "포장",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5074273207",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "생선모양이 일정하지않고 너무 들쑥날쑥함",
+        "aspect": "품질",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4703385929",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "제목은 손질 순살인데 잔가시 있다는 주의사항은 상세에 맨 밑에 있네요",
+        "aspect": "설명일치",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4902776140",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "명절선물로 구입했습니다",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4752679715",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "배송도 너무 빠르고 좋아요🥰",
+        "aspect": "배송",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4812857547",
+      "reason": "uncertain_sentiment",
+      "opinion": {
+        "evidence": "괜찮은듯하기도 그냥 그런듯하기도. 난해함.",
+        "aspect": "종합만족",
+        "sentiment": "애매",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5030688678",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "타코 잘 받았습니다",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4802812878",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "2봉지 재구매 했습니당~!",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4885889944",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "포장을 정말 꼼꼼하고 튼튼하게 해주셔서",
+        "aspect": "포장",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4648873667",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "잘좀............",
+        "aspect": "모름",
+        "sentiment": "애매",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4961676133",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "두번째 주문했어요",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4961676133",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "계속 구매할게요~^^",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4844549900",
+      "reason": "uncertain_sentiment",
+      "opinion": {
+        "evidence": "첨먹어봤는데 기대대요",
+        "aspect": "종합만족",
+        "sentiment": "애매",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5029716054",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "두번다시 구매는 하지않을것같네요.",
+        "aspect": "재구매",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5067860583",
+      "reason": "uncertain_sentiment",
+      "opinion": {
+        "evidence": "잘 못 구워서 퍽퍽할 수 있다고 치고",
+        "aspect": "식감",
+        "sentiment": "애매",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4881889545",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "유명하다고해서 구매했어요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4881889545",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "다먹고 재구매할게요~!",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5070739505",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "안 녹고 잘 왔어요.",
+        "aspect": "품질",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5070739505",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "내일 맛나게 구워볼께요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4957043768",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "괜찮아서 재구매했는데",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5063894280",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "또 시키고싶네오",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4659920300",
+      "reason": "other_target",
+      "opinion": {
+        "evidence": "맘스터치 감자튀김이 젤 맛있어서",
+        "aspect": "맛",
+        "sentiment": "긍정",
+        "target": "다른 상품"
+      }
+    },
+    {
+      "review_id": "4659920300",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "아직 시식전이지만 비슷하겠지요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4927732927",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "손작은편인데 손사이즈랑 비슷",
+        "aspect": "양",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4927732927",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "담엔 뼈없는걸로 사보려구여.",
+        "aspect": "재구매",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4941275341",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "아직 먹어 보진 않았지만 맛있겠죠.",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4766319069",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "오늘 저녁",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4789057887",
+      "reason": "uncertain_sentiment",
+      "opinion": {
+        "evidence": "일반 대창맛이 아니네요..",
+        "aspect": "맛",
+        "sentiment": "애매",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4789057887",
+      "reason": "uncertain_sentiment",
+      "opinion": {
+        "evidence": "굽기를 잘못한건지..",
+        "aspect": "조리결과",
+        "sentiment": "애매",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4842783717",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "재구매는 안하려구요",
+        "aspect": "재구매",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4789538367",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "새우 9개임",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4908387260",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "맛있게먹을게요!!",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4740819774",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "된장찌개에 넣었네요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4958749538",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "재구매했는데",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4958749538",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "안녹고 와서 좋은거같아요",
+        "aspect": "품질",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4975471026",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "등쪽 살이 비려서, 못먹고 버렸어요",
+        "aspect": "맛",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4751360272",
+      "reason": "other_target",
+      "opinion": {
+        "evidence": "다시는 중국산 안삽니다",
+        "aspect": "재구매",
+        "sentiment": "부정",
+        "target": "일반 경험"
+      }
+    },
+    {
+      "review_id": "4903306143",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "항상 애용하고 있습니다",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4764611973",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "짠맛이 조금 나긴 했는데 그리 심하지 않았고",
+        "aspect": "맛",
+        "sentiment": "중립",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4764611973",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "고소하고 맛있었어요",
+        "aspect": "맛",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4718950341",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "그냥 생물 오징어가 왔어요 반건조 아니고",
+        "aspect": "설명일치",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4748344968",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "항상 집에 두고 먹고잏습니다",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4872145958",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "새우젓 재구매~~",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4872145958",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "깔끔하고, 깨끗해서 좋아요^^",
+        "aspect": "품질",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4767891988",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "이것저것 넣고 막 갈아먹기좋아요",
+        "aspect": "조리편의",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4651429718",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "사이즈가 살짝 작았는데 알고 산거라 괜찮습니다.",
+        "aspect": "양",
+        "sentiment": "혼합",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4864430839",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "괜찮아서 재구매했어요!",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4910494571",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "맛있게 먹어 보고 싶어서 샀어요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5062665549",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "또 주문할께요",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5032279726",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "감바스 &파스타 만들었는데 새우가득넣고 만들어먹었습니다!",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4930784111",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "다음에 겨울 되면 또 먹을께요",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4838865349",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "치킨너겟 간편하게 먹을수있을거같아서 주문해ㅛ어요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5004639601",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "늘주문해요",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5004639601",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "세일자주해주세요 ㅎㅎ",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4840769716",
+      "reason": "uncertain_sentiment",
+      "opinion": {
+        "evidence": "아직 먹어보진 못했지만 좋은것같아요",
+        "aspect": "종합만족",
+        "sentiment": "애매",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4925084327",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "자주 시켜먹었었는데",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4895584494",
+      "reason": "other_target",
+      "opinion": {
+        "evidence": "이렇게 맛없는 호떡은 처음 먹어보네요",
+        "aspect": "맛",
+        "sentiment": "부정",
+        "target": "불명확"
+      }
+    },
+    {
+      "review_id": "4895584494",
+      "reason": "other_target",
+      "opinion": {
+        "evidence": "최악입니다",
+        "aspect": "종합불만",
+        "sentiment": "부정",
+        "target": "불명확"
+      }
+    },
+    {
+      "review_id": "4895584494",
+      "reason": "other_target",
+      "opinion": {
+        "evidence": "다 먹지도 못하고 버렸어요",
+        "aspect": "종합불만",
+        "sentiment": "부정",
+        "target": "불명확"
+      }
+    },
+    {
+      "review_id": "5030598088",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "이름은 순살로 해놓고 상품설명 중간쯤에 잔가시는 제거되지 않았다고 써놓으면 그만입니까?",
+        "aspect": "설명일치",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4844841214",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "하단부가 터져서 물 다 흐르고 난리였습니다.",
+        "aspect": "포장",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4881941001",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "밀가루맛만나고...",
+        "aspect": "맛",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4881941001",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "치즈맛은 안나고 밀가루맛에",
+        "aspect": "맛",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4801571996",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "깔끔하고 맛 있어요",
+        "aspect": "맛",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4670213587",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "재구매 의사 있습니다!",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4974652044",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "야채가 모두 중국산인거 인가봐요. 좀 그래요.",
+        "aspect": "종합불만",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4974652044",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "재구매 의사는 없어요",
+        "aspect": "재구매",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4947189824",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "매번 저렴하게 잘 구매하고있어요",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4987656014",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "몇번째 재구매 입니다",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5070863277",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "다음에도 구매할 생각입니다.",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5035030749",
+      "reason": "uncertain_sentiment",
+      "opinion": {
+        "evidence": "조리하기에 따라 완성도와 만족도가 다르게 느껴질것 같구여.",
+        "aspect": "조리결과",
+        "sentiment": "애매",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5035030749",
+      "reason": "uncertain_sentiment",
+      "opinion": {
+        "evidence": "단순히 쪄서 드신다면 글쎄요? 호불호는 가릴것 같네요.",
+        "aspect": "종합만족",
+        "sentiment": "애매",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4977617811",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "아이스팩은 꽁꽁 얼어있었는데",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4791701821",
+      "reason": "uncertain_sentiment",
+      "opinion": {
+        "evidence": "맛이 ...................",
+        "aspect": "맛",
+        "sentiment": "애매",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4922012704",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "늘 좋은 가자미를 구매할수 있어서 감사합니다.",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4860920542",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "또 시켜 먹을려고요",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4819526122",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "재주문 합니다",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4936902892",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "맛있게 먹을게요….",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4639879946",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "고등어는 아직 먹어 보지 안았지만",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4639879946",
+      "reason": "other_target",
+      "opinion": {
+        "evidence": "대구는 맛이 좋구요",
+        "aspect": "맛",
+        "sentiment": "긍정",
+        "target": "다른 상품"
+      }
+    },
+    {
+      "review_id": "4639879946",
+      "reason": "other_target",
+      "opinion": {
+        "evidence": "가자미는 슴금해오",
+        "aspect": "맛",
+        "sentiment": "애매",
+        "target": "다른 상품"
+      }
+    },
+    {
+      "review_id": "4639879946",
+      "reason": "other_target",
+      "opinion": {
+        "evidence": "전 대두가 좋아요",
+        "aspect": "종합만족",
+        "sentiment": "긍정",
+        "target": "다른 상품"
+      }
+    },
+    {
+      "review_id": "4920654034",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "에프 된다해서 주문",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4708414003",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "캠핑가서 먹느라 사진을 못찍었네요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4768890876",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "떨어지면 시킵니다.",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5043022877",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "평소랑 다른 사이즈로 샀더나 맛이 떨어져요.",
+        "aspect": "맛",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5043022877",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "담엔 그냥 먹던더 먹겠습미다..",
+        "aspect": "재구매",
+        "sentiment": "애매",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4732123306",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "저번에 먹어보고 너무맛잇어서",
+        "aspect": "맛",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4732123306",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "재구매해요",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4637864630",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "깔끔하고 좋네요",
+        "aspect": "품질",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5072501006",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "실수로 작은사이즈를 선택하는 바람에",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4985094358",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "항상 시켜먹어요~~",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4985094358",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "또 시키러 올께요!!",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5009739088",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "다음에도 또 구입해야겠어요.",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4740480242",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "재구매했어요",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4740480242",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "알찜해먹었습니다",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4646943911",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "다음에 또 주문할게요",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4932053209",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "버렸어요..아무도안먹어요",
+        "aspect": "종합불만",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4785973076",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "배송받고 너무 만족스러워서 후기 남깁니다.",
+        "aspect": "종합만족",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4785973076",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "부드럽고 촉촉한 살만 있으니",
+        "aspect": "식감",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4785973076",
+      "reason": "other_target",
+      "opinion": {
+        "evidence": "다음에 다른 생선도 여기서 구매해야겠어요.",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "다른 상품"
+      }
+    },
+    {
+      "review_id": "4923198358",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "순살이라고 적혀있는데 순살이 아님",
+        "aspect": "설명일치",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4650141143",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "명절에 새우전하려고 구매했어요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4885114232",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "다시한번또 구매합니다.",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4650925194",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "1kg 금방먹고 좋네요~~",
+        "aspect": "종합만족",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4883704777",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "지인분이 시골 사셔서 장보러 가기 힘드시대서 이것저것 보내드렸어요.",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4883704777",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "제가 맛있게 먹었으니 보내드렸겠죠 😋",
+        "aspect": "맛",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5054338219",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "항상맛있게먹어요",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4954184218",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "잘받았어요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4819767747",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "명란아보카도 덮밥해먹었어요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4819767747",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "파지라도 먹는데 이상없음",
+        "aspect": "품질",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4817319155",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "매번 잘 이용 중입니다",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4855567551",
+      "reason": "other_target",
+      "opinion": {
+        "evidence": "네이버리뷰도 못믿겠네요",
+        "aspect": "종합불만",
+        "sentiment": "부정",
+        "target": "일반 경험"
+      }
+    },
+    {
+      "review_id": "4855567551",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "애가 좋아해서 2봉지나 샀는데 별로예요",
+        "aspect": "종합불만",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4649868998",
+      "reason": "uncertain_sentiment",
+      "opinion": {
+        "evidence": "23년포장 유통기한 5개월 남았네요.",
+        "aspect": "품질",
+        "sentiment": "애매",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4657912479",
+      "reason": "unknown_aspect",
+      "opinion": {
+        "evidence": "잘먹을께요",
+        "aspect": "사실",
+        "sentiment": "해당없음",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5000054735",
+      "reason": "uncertain_sentiment",
+      "opinion": {
+        "evidence": "나름구성은 음..",
+        "aspect": "재료구성",
+        "sentiment": "애매",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4976921322",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "이번이 두 번째 주문이네요ㅎ",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4843941040",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "포장할 때부터 알텐데 이 무슨.",
+        "aspect": "종합불만",
+        "sentiment": "부정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4753211578",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "네이버 행사할 때 마다 구입해서",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5072756905",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "카레에 넣고 끓여 먹어도, 샐러드나 간식으로 그냥 먹어도 좋네요",
+        "aspect": "종합만족",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "5025577699",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "재주문합니다",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4695940483",
+      "reason": "non_attribute_purchase_intent",
+      "opinion": {
+        "evidence": "2번째 구매입니다ㅎ",
+        "aspect": "재구매",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4846403717",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "씨알도크고 좋습니다!!",
+        "aspect": "양",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    },
+    {
+      "review_id": "4719867941",
+      "reason": "cross_unit_evidence",
+      "opinion": {
+        "evidence": "만족합니다 아주좋아요",
+        "aspect": "종합만족",
+        "sentiment": "긍정",
+        "target": "이 상품"
+      }
+    }
+  ],
+  "supervision": {
+    "aspect_positive_counts": [
+      157,
+      12,
+      37,
+      20,
+      24,
+      37,
+      38,
+      27,
+      16,
+      11,
+      4,
+      10,
+      91
+    ],
+    "aspect_negative_counts": [
+      357,
+      495,
+      473,
+      488,
+      484,
+      473,
+      470,
+      484,
+      493,
+      496,
+      504,
+      497,
+      418
+    ],
+    "aspect_known_counts": [
+      514,
+      507,
+      510,
+      508,
+      508,
+      510,
+      508,
+      511,
+      509,
+      507,
+      508,
+      507,
+      509
+    ],
+    "aspect_sentiment_counts": [
+      [
+        109,
+        43,
+        5,
+        0,
+        0
+      ],
+      [
+        9,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        15,
+        22,
+        0,
+        0,
+        0
+      ],
+      [
+        18,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        14,
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        32,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        23,
+        15,
+        0,
+        0,
+        0
+      ],
+      [
+        14,
+        13,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        11,
+        0,
+        0,
+        0
+      ],
+      [
+        11,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        54,
+        36,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "absence_policy": "every finished review is exhaustively labelled",
+  "purpose": "training preparation; not an independent evaluation set",
+  "schema": {
+    "id": "bibi-review-aspects",
+    "config_sha256": "90c38dd5165685f79948965cbe045cfdb36d90959707cb2b7ffa4e84f982c1c2",
+    "aspects": [
+      {
+        "code": "taste",
+        "name": "맛·냄새",
+        "definition": "먹거나 냄새 맡을 때의 풍미·간·이취 평가",
+        "include": "맛있음, 밀가루 맛, 치즈 풍미, 짠맛·싱거움",
+        "exclude": "늘어남·질김·바삭함 같은 물성은 texture 후보; 냄새로 변질을 추정하지 않음",
+        "confused_with": [
+          "texture",
+          "freshness"
+        ],
+        "examples": [
+          {
+            "review_id": "4731268928",
+            "text": "고소한치즈맛이아니라실망이네요"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "freshness",
+        "name": "신선도",
+        "definition": "명시적인 신선함·변질·부패 평가",
+        "include": "신선하다, 상했다 등 직접 표현",
+        "exclude": "녹았다는 사실만으로 부패로 판정하지 않음",
+        "confused_with": [
+          "taste",
+          "quality",
+          "packaging"
+        ],
+        "examples": [],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "quality",
+        "name": "제품 상태·하자",
+        "definition": "제품 자체의 손상·해동 상태·하자 평가",
+        "include": "내용물 파손, 녹은 상태에 대한 평가",
+        "exclude": "포장재 손상은 packaging; 식감과 조리 결과는 별도 후보로 검토",
+        "confused_with": [
+          "packaging",
+          "texture",
+          "cooking_result"
+        ],
+        "examples": [
+          {
+            "review_id": "4748326331",
+            "text": "상품은 어느정도 녹아있었네요"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "delivery",
+        "name": "배송",
+        "definition": "도착 속도·지연·배송 경험의 평가",
+        "include": "빠르다, 늦다, 배송에 만족",
+        "exclude": "단순 수령 사실을 자동 긍정으로 만들지 않음; 보냉 원인을 추정해 중복 부여하지 않음",
+        "confused_with": [
+          "packaging",
+          "quality"
+        ],
+        "examples": [
+          {
+            "review_id": "4885033119",
+            "text": "빠른 배송에 만족도 최상입니다"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "packaging",
+        "name": "포장",
+        "definition": "봉지·상자·밀봉·누수·보냉 구성 평가",
+        "include": "꼼꼼한 포장, 아이스팩·드라이아이스 구성 불만",
+        "exclude": "음식 자체 상태는 quality; 배송 지연은 delivery",
+        "confused_with": [
+          "quality",
+          "delivery"
+        ],
+        "examples": [
+          {
+            "review_id": "4748326331",
+            "text": "포장에좀더 신경쓰셨으면.."
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "price",
+        "name": "가격·가성비",
+        "definition": "가격 수준과 가격 대비 가치 평가",
+        "include": "저렴함, 돈 아까움, 가격 대비 만족",
+        "exclude": "할인 구매 사실·가격 숫자만으로 평가를 추정하지 않음",
+        "confused_with": [
+          "quantity"
+        ],
+        "examples": [
+          {
+            "review_id": "4890912569",
+            "text": "싸게 산 거에 만족하고"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "quantity",
+        "name": "총량·크기",
+        "definition": "상품 전체의 양·무게·개수·크기·두께 평가",
+        "include": "전체 양이 많다, 크기가 작다",
+        "exclude": "1kg 구매는 사실일 수 있음; 치즈/튀김옷 비율은 ingredient_composition 후보와 경계 검토",
+        "confused_with": [
+          "ingredient_composition",
+          "price"
+        ],
+        "examples": [
+          {
+            "review_id": "4890912569",
+            "text": "치즈스틱 사이즈는 여자 어른 손가락 굵기 정도네요"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "texture",
+        "name": "식감·물성",
+        "definition": "입안의 촉감과 늘어남·질김·바삭함 등 물성 평가",
+        "include": "치즈가 안 늘어남, 쫀득함, 흐물거림, 딱딱함",
+        "exclude": "풍미는 taste, 재료 비율은 ingredient_composition; 조리 실패 자체는 cooking_result",
+        "confused_with": [
+          "taste",
+          "quality",
+          "cooking_result"
+        ],
+        "examples": [
+          {
+            "review_id": "4914483688",
+            "text": "치즈가 아예 안늘어나요"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "ingredient_composition",
+        "name": "재료 구성·비율",
+        "definition": "특정 재료 함량이나 내용물과 외피의 구성 비율 평가",
+        "include": "치즈가 적다, 튀김옷 비중이 크다",
+        "exclude": "상품 전체 크기·무게는 quantity; 성분 숫자만 언급하면 fact 가능",
+        "confused_with": [
+          "quantity",
+          "taste",
+          "quality"
+        ],
+        "examples": [
+          {
+            "review_id": "4853719449",
+            "text": "안에 치즈는 적고 튀김옷은 두꺼운 느낌이에요"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "cooking_convenience",
+        "name": "조리 편의",
+        "definition": "조리에 필요한 수고·시간·도구의 편리함 평가",
+        "include": "번거로움, 기름 사용 부담, 간편함",
+        "exclude": "온도·시간 설명만 있으면 fact; 맛 평가만 있으면 taste",
+        "confused_with": [
+          "cooking_result",
+          "description_match"
+        ],
+        "examples": [
+          {
+            "review_id": "4792191458",
+            "text": "기름도 아깝고 번거롭기도 해서"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "cooking_result",
+        "name": "조리 결과·적합성",
+        "definition": "조리 방법에 따른 완성·실패·적합성에 대한 평가",
+        "include": "특정 방법으로 조리가 되지 않음, 익힘 실패",
+        "exclude": "바삭함·풍미만 직접 평가하면 texture/taste; 방법·온도 정보만이면 fact",
+        "confused_with": [
+          "texture",
+          "taste",
+          "cooking_convenience",
+          "description_match"
+        ],
+        "examples": [
+          {
+            "review_id": "4905384952",
+            "text": "제대로 된 조리가 불가능 합니다."
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "description_match",
+        "name": "설명과 실제의 일치",
+        "definition": "표기·안내·기대된 제공 내용과 실제의 차이에 대한 고객 평가",
+        "include": "상품명에는 에어프라이어인데 제품 안내에는 없음",
+        "exclude": "단순 타사 비교나 맛 취향 차이만으로 설명 불일치를 추정하지 않음. 고객 주장과 검증된 사실을 구분",
+        "confused_with": [
+          "cooking_result",
+          "quality"
+        ],
+        "examples": [
+          {
+            "review_id": "4763579632",
+            "text": "제목(?)엔 에어프라이어 요리라고 써있는데 제품엔 어디에도 에어프라이어 사용법이 없어요;;;"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "overall_satisfaction",
+        "name": "종합 만족",
+        "definition": "특정 속성을 지목하지 않은 전반적 만족·불만. 용도·상황 만족과 원료 불신·애매한 불만도 여기에 둔다(2026-10-19 정책)",
+        "include": "좋아요, 별로예요, 만족, 실망 / 맥주 안주로 좋네요, 아이들 간식으로 딱이에요(용도 만족) / 가짜 치즈 같아요, 치즈가 싸구려인가?(원료 불신·애매한 불만)",
+        "exclude": "맛있어요처럼 속성이 드러나면 해당 속성. 구매 동기만 말한 문장(\"간식으로 샀어요\")은 사실",
+        "confused_with": [
+          "taste"
+        ],
+        "aggregation": "non_attribute"
+      }
+    ],
+    "sentiment_labels": [
+      "POS",
+      "NEG",
+      "NEUTRAL",
+      "NONE",
+      "MIXED"
+    ]
+  },
+  "missing_negative_supervision": [],
+  "source_gold_provenance": "Existing project-approved gold; original label_source/user_check_ids retained"
+}

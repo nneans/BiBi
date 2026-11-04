@@ -31,7 +31,7 @@ python 2_preprocessing/check_clean.py             # 분석용 텍스트 정리 �
                   → output/reviews_normal.parquet
  ② 상품 이름      product_id마다 가장 많이 쓰인 이름 하나(동률이면 이름순, DB의 상품 이름표와 같은 규칙이고 서로 대조함).
                   상품은 product_id로만 구분하고 합치지 않음 → output/canonical_products/
- ③ 분석용 텍스트  text_clean v2(아래 표) + purchase_id(한 고객의 한 구매) → output/analysis_text.parquet
+ ③ 분석용 텍스트  text_clean(아래 표) + purchase_id(한 고객의 한 구매) → output/analysis_text.parquet
  ④ 바뀐 리뷰       DB가 마지막으로 바뀌며 새로/수정/빠진 리뷰 → output/changes.parquet
  ⑤ 기록           읽은 곳과 그 지문(DB 전체 행 해시), 받은 CSV 목록, 단계별 건수, 규칙, 출력 해시 → output/preprocess-manifest.json
 ```
@@ -43,8 +43,8 @@ python 2_preprocessing/check_clean.py             # 분석용 텍스트 정리 �
 | `reviews_normal.parquet` | 정상 리뷰 642,172건 (원래 상품명) | 상품명 정리 입력 |
 | `canonical_products/reviews_normal_canonical.parquet` | 위 + 대표 상품명(`product_name`), 원래 이름(`product_name_original`) | 사후학습, 정답 만들기, 이유 분석 |
 | `canonical_products/product_name_mapping.csv` | product_id → 대표 이름, 이름 수, 리뷰 수 (분석할 상품 목록) | 이유 분석, 보고서 |
-| `canonical_products/product_name_aliases.csv` | product_id × 예전 이름 → 리뷰 수 | 상품 이름만 쓴 단위 걸러내기 |
-| `analysis_text.parquet` | review_id → `analysis_text`(v2), `purchase_id` | 이유 분석(단위 나누기, 구매 기준 집계) |
+| `canonical_products/product_name_aliases.csv` | product_id × 판매 당시 이름 → 리뷰 수 | 상품 이름만 쓴 단위 걸러내기 |
+| `analysis_text.parquet` | review_id → `analysis_text`, `purchase_id` | 이유 분석(단위 나누기, 구매 기준 집계) |
 | `changes.parquet` | review_id, product_id, change(new / updated / removed): DB가 마지막으로 바뀌며 달라진 리뷰 | 바뀐 상품만 다시 분석 |
 | `preprocess-manifest.json` | 읽은 곳과 지문, 받은 CSV 목록, 단계별 건수, 규칙, 출력 해시 | 재현 확인 |
 
@@ -55,13 +55,13 @@ python 2_preprocessing/check_clean.py             # 분석용 텍스트 정리 �
 | 컬럼 | 규칙 | 왜 따로 두나 |
 | --- | --- | --- |
 | `review_text` | `normalize_text` | DB 텍스트·해시(새 CSV의 신규·수정 판정), 정답 300리뷰의 근거 위치, 사후학습 데이터가 여기에 묶여 있어 바꾸지 않음 |
-| `analysis_text` | `text_clean.clean_review` v2 | 단위 나누기·모델·보고서용 |
+| `analysis_text` | `text_clean.clean_review` | 단위 나누기·모델·보고서용 |
 
-v2 정리 규칙(642,172건 기준, `output/checks/clean-report.json`):
+정리 규칙(642,172건 기준, `output/checks/clean-report.json`):
 
 | 규칙 | 해당 리뷰 | 예 |
 | --- | ---: | --- |
-| 줄바꿈 유지 (문장 끝 뒤의 줄바꿈 = 단위 경계, 문장 중간 = 이어 붙임, `kiwi_units`) | 98,432 | '괜츈해요⏎많이 파세요' → 두 단위 / '떼어내느라⏎고생했어요' → 한 단위 |
+| 줄바꿈 유지 (문장 끝 뒤의 줄바꿈 = 단위 경계, 문장 중간 = 이어 붙임, `bibi_reviews.units`) | 98,432 | '괜츈해요⏎많이 파세요' → 두 단위 / '떼어내느라⏎고생했어요' → 한 단위 |
 | 같은 문자 3번 이상 → 2번 (숫자 제외, KcELECTRA 원작 데이터 방식) | 30,462 | '좋아요~~~~~~~~' → '좋아요~~' |
 | 옛 한글 점 'ᆢ' → '..', 'ᆞ' → '.' | 614 | '불편하긴한데ᆢ좀녹여서' |
 | 보이지 않는 문자 제거 | 138 | 폭 없는 공백, BOM |
@@ -75,7 +75,7 @@ v2 정리 규칙(642,172건 기준, `output/checks/clean-report.json`):
 
 ## 구매 기준 (`purchase_id`)
 
-한 고객의 같은 의견은 한 번만 셉니다(2026-10-28 결정). 리뷰 수는 그대로 모두 셉니다.
+한 고객의 같은 의견은 한 번만 셉니다. 리뷰 수는 그대로 모두 셉니다.
 
 | 묶는 것 | 규모 |
 | --- | ---: |
@@ -86,4 +86,4 @@ v2 정리 규칙(642,172건 기준, `output/checks/clean-report.json`):
 ## 참고
 
 - 원본에는 카테고리 컬럼이 없습니다(상품주문번호, 마스킹된 등록자 nr****는 있음). 상품군은 비비수산 스토어의 카테고리를 받아 정할 예정이고, 그 전의 임시 초안은 공식이 아니어서 저장소에 올리지 않고 로컬 `archive/`에 둡니다.
-- 흐름 그림: [preprocess-flow.png](../7_보고/그림/preprocess-flow.png)
+- 그림(`figures/`): [전처리 흐름](figures/preprocess-flow.png)(`python 2_preprocessing/plot_flow.py`로 다시 그림), [상품명 정리 그래프 4장](figures/product-name-mapping/)(2026-10-16 기록)

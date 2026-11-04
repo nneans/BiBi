@@ -19,12 +19,12 @@ def test_add_repeat_edit_rating_cache_and_stale(store):
     assert store.import_frame(frame([{}]))['new']==1
     assert store.import_frame(frame([{}]))['unchanged']==1
     old=store.list_reviews()[0]
-    store.cache_result(old['text_hash'],'test-v1',{'status':'classified','opinions':[]})
+    store.cache_result(old['text_hash'],'test-model',{'status':'classified','opinions':[]})
     assert store.import_frame(frame([{'구매자평점':'1'}]))['updated']==1
-    assert store.list_reviews(model_version='test-v1')[0]['analysis'] is not None
+    assert store.list_reviews(model_version='test-model')[0]['analysis'] is not None
     assert store.summary()['mean_rating']==1
     assert store.import_frame(frame([{'리뷰상세내용':'너무 짜요','최종수정일':'2025.02.01. 10:00:00'}]))['updated']==1
-    assert store.list_reviews(model_version='test-v1')[0]['analysis'] is None
+    assert store.list_reviews(model_version='test-model')[0]['analysis'] is None
     assert store.import_frame(frame([{}]))['stale']==1
     assert store.summary()['review_count']==1
 
@@ -62,18 +62,6 @@ def test_failure_after_first_chunk_rolls_back(store,tmp_path):
     frame([{}, {'리뷰글번호':'r2','리뷰등록일':'invalid'}]).to_csv(p,index=False,encoding='utf-8-sig')
     with pytest.raises(ValueError): store.import_csv(p,chunksize=1)
     assert store.summary()['review_count']==0
-
-
-def test_unchanged_upload_can_retry_missing_analysis(store,tmp_path):
-    from bibi_reviews.local_worker import analyze_pending
-    class Fake:
-        version='retry-test'
-        def analyze(self,text):return {'status':'classified','opinions':[]}
-    path=tmp_path/'retry.csv';frame([{}]).to_csv(path,index=False,encoding='utf-8-sig')
-    store.import_csv(path)
-    job=store.import_csv(path)
-    assert job['unchanged']==1
-    assert analyze_pending(store,Fake(),upload_id=job['job_id'])['computed_texts']==1
 
 
 def test_blind_transition_scrubs_history_and_orphaned_cache(store):

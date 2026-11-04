@@ -1,0 +1,755 @@
+{
+  "format": "bibi-joint-lora",
+  "base_dir": "C:\\Users\\MingyunKang\\Desktop\\2026\\06. BiBi\\3_kcelectra\\frozen-encoder",
+  "base_fingerprint": {
+    "config.json": "27ae8433092969ba6eeb070b9cdcf58481f8a70ea8d7747e8d6c0ce08742dd89",
+    "model.safetensors": "4cadd37752a0f812ddff079101110d87c60b1f817989360c7242eed418c3096c",
+    "tokenizer.json": "1beb28419d4087668c6316aae66b0198e7b0a58b8584d9a892e4fd8bde370f29",
+    "tokenizer_config.json": "29694be30bf28909591c4f19784d1838dc21285995c1b9da453764a234ef4921",
+    "vocab.txt": "e58e7e071b2b7225c5682767b3ae0968cac65ca52262b0e0f957b07828c086ce"
+  },
+  "sentiment_labels": [
+    "POS",
+    "NEG",
+    "NEUTRAL",
+    "NONE",
+    "MIXED"
+  ],
+  "aspect_labels": [
+    "taste",
+    "freshness",
+    "quality",
+    "delivery",
+    "packaging",
+    "price",
+    "quantity",
+    "texture",
+    "ingredient_composition",
+    "cooking_convenience",
+    "cooking_result",
+    "description_match",
+    "overall_satisfaction"
+  ],
+  "max_length": 128,
+  "pooling": "CLS",
+  "head": "dropout-linear",
+  "status": "unvalidated",
+  "aspect_threshold": 0.5,
+  "sentiment_threshold": 0.5,
+  "threshold_status": "uncalibrated",
+  "sentiment_scope": "per_aspect",
+  "schema": {
+    "id": "bibi-review-aspects",
+    "config_sha256": "90c38dd5165685f79948965cbe045cfdb36d90959707cb2b7ffa4e84f982c1c2",
+    "aspects": [
+      {
+        "code": "taste",
+        "name": "맛·냄새",
+        "definition": "먹거나 냄새 맡을 때의 풍미·간·이취 평가",
+        "include": "맛있음, 밀가루 맛, 치즈 풍미, 짠맛·싱거움",
+        "exclude": "늘어남·질김·바삭함 같은 물성은 texture 후보; 냄새로 변질을 추정하지 않음",
+        "confused_with": [
+          "texture",
+          "freshness"
+        ],
+        "examples": [
+          {
+            "review_id": "4731268928",
+            "text": "고소한치즈맛이아니라실망이네요"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "freshness",
+        "name": "신선도",
+        "definition": "명시적인 신선함·변질·부패 평가",
+        "include": "신선하다, 상했다 등 직접 표현",
+        "exclude": "녹았다는 사실만으로 부패로 판정하지 않음",
+        "confused_with": [
+          "taste",
+          "quality",
+          "packaging"
+        ],
+        "examples": [],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "quality",
+        "name": "제품 상태·하자",
+        "definition": "제품 자체의 손상·해동 상태·하자 평가",
+        "include": "내용물 파손, 녹은 상태에 대한 평가",
+        "exclude": "포장재 손상은 packaging; 식감과 조리 결과는 별도 후보로 검토",
+        "confused_with": [
+          "packaging",
+          "texture",
+          "cooking_result"
+        ],
+        "examples": [
+          {
+            "review_id": "4748326331",
+            "text": "상품은 어느정도 녹아있었네요"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "delivery",
+        "name": "배송",
+        "definition": "도착 속도·지연·배송 경험의 평가",
+        "include": "빠르다, 늦다, 배송에 만족",
+        "exclude": "단순 수령 사실을 자동 긍정으로 만들지 않음; 보냉 원인을 추정해 중복 부여하지 않음",
+        "confused_with": [
+          "packaging",
+          "quality"
+        ],
+        "examples": [
+          {
+            "review_id": "4885033119",
+            "text": "빠른 배송에 만족도 최상입니다"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "packaging",
+        "name": "포장",
+        "definition": "봉지·상자·밀봉·누수·보냉 구성 평가",
+        "include": "꼼꼼한 포장, 아이스팩·드라이아이스 구성 불만",
+        "exclude": "음식 자체 상태는 quality; 배송 지연은 delivery",
+        "confused_with": [
+          "quality",
+          "delivery"
+        ],
+        "examples": [
+          {
+            "review_id": "4748326331",
+            "text": "포장에좀더 신경쓰셨으면.."
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "price",
+        "name": "가격·가성비",
+        "definition": "가격 수준과 가격 대비 가치 평가",
+        "include": "저렴함, 돈 아까움, 가격 대비 만족",
+        "exclude": "할인 구매 사실·가격 숫자만으로 평가를 추정하지 않음",
+        "confused_with": [
+          "quantity"
+        ],
+        "examples": [
+          {
+            "review_id": "4890912569",
+            "text": "싸게 산 거에 만족하고"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "quantity",
+        "name": "총량·크기",
+        "definition": "상품 전체의 양·무게·개수·크기·두께 평가",
+        "include": "전체 양이 많다, 크기가 작다",
+        "exclude": "1kg 구매는 사실일 수 있음; 치즈/튀김옷 비율은 ingredient_composition 후보와 경계 검토",
+        "confused_with": [
+          "ingredient_composition",
+          "price"
+        ],
+        "examples": [
+          {
+            "review_id": "4890912569",
+            "text": "치즈스틱 사이즈는 여자 어른 손가락 굵기 정도네요"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "texture",
+        "name": "식감·물성",
+        "definition": "입안의 촉감과 늘어남·질김·바삭함 등 물성 평가",
+        "include": "치즈가 안 늘어남, 쫀득함, 흐물거림, 딱딱함",
+        "exclude": "풍미는 taste, 재료 비율은 ingredient_composition; 조리 실패 자체는 cooking_result",
+        "confused_with": [
+          "taste",
+          "quality",
+          "cooking_result"
+        ],
+        "examples": [
+          {
+            "review_id": "4914483688",
+            "text": "치즈가 아예 안늘어나요"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "ingredient_composition",
+        "name": "재료 구성·비율",
+        "definition": "특정 재료 함량이나 내용물과 외피의 구성 비율 평가",
+        "include": "치즈가 적다, 튀김옷 비중이 크다",
+        "exclude": "상품 전체 크기·무게는 quantity; 성분 숫자만 언급하면 fact 가능",
+        "confused_with": [
+          "quantity",
+          "taste",
+          "quality"
+        ],
+        "examples": [
+          {
+            "review_id": "4853719449",
+            "text": "안에 치즈는 적고 튀김옷은 두꺼운 느낌이에요"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "cooking_convenience",
+        "name": "조리 편의",
+        "definition": "조리에 필요한 수고·시간·도구의 편리함 평가",
+        "include": "번거로움, 기름 사용 부담, 간편함",
+        "exclude": "온도·시간 설명만 있으면 fact; 맛 평가만 있으면 taste",
+        "confused_with": [
+          "cooking_result",
+          "description_match"
+        ],
+        "examples": [
+          {
+            "review_id": "4792191458",
+            "text": "기름도 아깝고 번거롭기도 해서"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "cooking_result",
+        "name": "조리 결과·적합성",
+        "definition": "조리 방법에 따른 완성·실패·적합성에 대한 평가",
+        "include": "특정 방법으로 조리가 되지 않음, 익힘 실패",
+        "exclude": "바삭함·풍미만 직접 평가하면 texture/taste; 방법·온도 정보만이면 fact",
+        "confused_with": [
+          "texture",
+          "taste",
+          "cooking_convenience",
+          "description_match"
+        ],
+        "examples": [
+          {
+            "review_id": "4905384952",
+            "text": "제대로 된 조리가 불가능 합니다."
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "description_match",
+        "name": "설명과 실제의 일치",
+        "definition": "표기·안내·기대된 제공 내용과 실제의 차이에 대한 고객 평가",
+        "include": "상품명에는 에어프라이어인데 제품 안내에는 없음",
+        "exclude": "단순 타사 비교나 맛 취향 차이만으로 설명 불일치를 추정하지 않음. 고객 주장과 검증된 사실을 구분",
+        "confused_with": [
+          "cooking_result",
+          "quality"
+        ],
+        "examples": [
+          {
+            "review_id": "4763579632",
+            "text": "제목(?)엔 에어프라이어 요리라고 써있는데 제품엔 어디에도 에어프라이어 사용법이 없어요;;;"
+          }
+        ],
+        "aggregation": "attribute"
+      },
+      {
+        "code": "overall_satisfaction",
+        "name": "종합 만족",
+        "definition": "특정 속성을 지목하지 않은 전반적 만족·불만. 용도·상황 만족과 원료 불신·애매한 불만도 여기에 둔다(2026-10-19 정책)",
+        "include": "좋아요, 별로예요, 만족, 실망 / 맥주 안주로 좋네요, 아이들 간식으로 딱이에요(용도 만족) / 가짜 치즈 같아요, 치즈가 싸구려인가?(원료 불신·애매한 불만)",
+        "exclude": "맛있어요처럼 속성이 드러나면 해당 속성. 구매 동기만 말한 문장(\"간식으로 샀어요\")은 사실",
+        "confused_with": [
+          "taste"
+        ],
+        "aggregation": "non_attribute"
+      }
+    ],
+    "sentiment_labels": [
+      "POS",
+      "NEG",
+      "NEUTRAL",
+      "NONE",
+      "MIXED"
+    ]
+  },
+  "training": {
+    "data_sha256": "aa574d9a081ed4ff91b07ae0b47a911bfbf7edd86a014e824500692d281c7865",
+    "schema_id": "bibi-review-aspects",
+    "epochs": 60,
+    "lr": 0.0003,
+    "batch_size": 16,
+    "seed": 20261029,
+    "balance_aspects": true,
+    "sampling": "shuffled-observed-aspect-rows",
+    "units": 530,
+    "supervision_sources": {
+      "project_gold": 530
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 2.298097245833453,
+        "steps": 34
+      },
+      {
+        "epoch": 2,
+        "loss": 1.6545199401238386,
+        "steps": 34
+      },
+      {
+        "epoch": 3,
+        "loss": 1.3651621218989878,
+        "steps": 34
+      },
+      {
+        "epoch": 4,
+        "loss": 1.13188237740713,
+        "steps": 34
+      },
+      {
+        "epoch": 5,
+        "loss": 1.0592006462461807,
+        "steps": 34
+      },
+      {
+        "epoch": 6,
+        "loss": 0.9488336154643227,
+        "steps": 34
+      },
+      {
+        "epoch": 7,
+        "loss": 0.8659543044426862,
+        "steps": 34
+      },
+      {
+        "epoch": 8,
+        "loss": 0.7953447585596758,
+        "steps": 34
+      },
+      {
+        "epoch": 9,
+        "loss": 0.7495464840356041,
+        "steps": 34
+      },
+      {
+        "epoch": 10,
+        "loss": 0.7277490084662157,
+        "steps": 34
+      },
+      {
+        "epoch": 11,
+        "loss": 0.6321168103638817,
+        "steps": 34
+      },
+      {
+        "epoch": 12,
+        "loss": 0.5885989087469438,
+        "steps": 34
+      },
+      {
+        "epoch": 13,
+        "loss": 0.515467135783504,
+        "steps": 34
+      },
+      {
+        "epoch": 14,
+        "loss": 0.48854804214309244,
+        "steps": 34
+      },
+      {
+        "epoch": 15,
+        "loss": 0.44720182962277355,
+        "steps": 34
+      },
+      {
+        "epoch": 16,
+        "loss": 0.4178604553727543,
+        "steps": 34
+      },
+      {
+        "epoch": 17,
+        "loss": 0.3890381131102057,
+        "steps": 34
+      },
+      {
+        "epoch": 18,
+        "loss": 0.38475681666065664,
+        "steps": 34
+      },
+      {
+        "epoch": 19,
+        "loss": 0.3411278693991549,
+        "steps": 34
+      },
+      {
+        "epoch": 20,
+        "loss": 0.30421754761653785,
+        "steps": 34
+      },
+      {
+        "epoch": 21,
+        "loss": 0.2777300227214308,
+        "steps": 34
+      },
+      {
+        "epoch": 22,
+        "loss": 0.2560393262435408,
+        "steps": 34
+      },
+      {
+        "epoch": 23,
+        "loss": 0.25760866394814325,
+        "steps": 34
+      },
+      {
+        "epoch": 24,
+        "loss": 0.24051597013193018,
+        "steps": 34
+      },
+      {
+        "epoch": 25,
+        "loss": 0.2183496412985465,
+        "steps": 34
+      },
+      {
+        "epoch": 26,
+        "loss": 0.22361892089247704,
+        "steps": 34
+      },
+      {
+        "epoch": 27,
+        "loss": 0.18474816443289027,
+        "steps": 34
+      },
+      {
+        "epoch": 28,
+        "loss": 0.1721347228569143,
+        "steps": 34
+      },
+      {
+        "epoch": 29,
+        "loss": 0.16784297061317108,
+        "steps": 34
+      },
+      {
+        "epoch": 30,
+        "loss": 0.16093848119763768,
+        "steps": 34
+      },
+      {
+        "epoch": 31,
+        "loss": 0.1473225175457842,
+        "steps": 34
+      },
+      {
+        "epoch": 32,
+        "loss": 0.15287892805302844,
+        "steps": 34
+      },
+      {
+        "epoch": 33,
+        "loss": 0.12840636227937305,
+        "steps": 34
+      },
+      {
+        "epoch": 34,
+        "loss": 0.11990349739789963,
+        "steps": 34
+      },
+      {
+        "epoch": 35,
+        "loss": 0.11282346266157486,
+        "steps": 34
+      },
+      {
+        "epoch": 36,
+        "loss": 0.10407184634138555,
+        "steps": 34
+      },
+      {
+        "epoch": 37,
+        "loss": 0.09341313481769141,
+        "steps": 34
+      },
+      {
+        "epoch": 38,
+        "loss": 0.08717134825008757,
+        "steps": 34
+      },
+      {
+        "epoch": 39,
+        "loss": 0.08367566106950536,
+        "steps": 34
+      },
+      {
+        "epoch": 40,
+        "loss": 0.08855337605756872,
+        "steps": 34
+      },
+      {
+        "epoch": 41,
+        "loss": 0.06984540913254023,
+        "steps": 34
+      },
+      {
+        "epoch": 42,
+        "loss": 0.07299069150844041,
+        "steps": 34
+      },
+      {
+        "epoch": 43,
+        "loss": 0.06291005727561082,
+        "steps": 34
+      },
+      {
+        "epoch": 44,
+        "loss": 0.05899178735254442,
+        "steps": 34
+      },
+      {
+        "epoch": 45,
+        "loss": 0.057207900318591035,
+        "steps": 34
+      },
+      {
+        "epoch": 46,
+        "loss": 0.04928624180748182,
+        "steps": 34
+      },
+      {
+        "epoch": 47,
+        "loss": 0.05153296476996997,
+        "steps": 34
+      },
+      {
+        "epoch": 48,
+        "loss": 0.04754644536468036,
+        "steps": 34
+      },
+      {
+        "epoch": 49,
+        "loss": 0.0445824565968531,
+        "steps": 34
+      },
+      {
+        "epoch": 50,
+        "loss": 0.045641005477484536,
+        "steps": 34
+      },
+      {
+        "epoch": 51,
+        "loss": 0.037659289972747076,
+        "steps": 34
+      },
+      {
+        "epoch": 52,
+        "loss": 0.03870333613389555,
+        "steps": 34
+      },
+      {
+        "epoch": 53,
+        "loss": 0.03611928884706953,
+        "steps": 34
+      },
+      {
+        "epoch": 54,
+        "loss": 0.03304959614487255,
+        "steps": 34
+      },
+      {
+        "epoch": 55,
+        "loss": 0.028883574722225174,
+        "steps": 34
+      },
+      {
+        "epoch": 56,
+        "loss": 0.027501950889606688,
+        "steps": 34
+      },
+      {
+        "epoch": 57,
+        "loss": 0.028488917084520355,
+        "steps": 34
+      },
+      {
+        "epoch": 58,
+        "loss": 0.03713962107020266,
+        "steps": 34
+      },
+      {
+        "epoch": 59,
+        "loss": 0.02792353889740565,
+        "steps": 34
+      },
+      {
+        "epoch": 60,
+        "loss": 0.02727232448866262,
+        "steps": 34
+      }
+    ],
+    "seconds": 114.23034340003505,
+    "aspect_positive_counts": [
+      157,
+      12,
+      37,
+      20,
+      24,
+      37,
+      38,
+      27,
+      16,
+      11,
+      4,
+      10,
+      91
+    ],
+    "aspect_negative_counts": [
+      357,
+      495,
+      473,
+      488,
+      484,
+      473,
+      470,
+      484,
+      493,
+      496,
+      504,
+      497,
+      418
+    ],
+    "aspect_known_counts": [
+      514,
+      507,
+      510,
+      508,
+      508,
+      510,
+      508,
+      511,
+      509,
+      507,
+      508,
+      507,
+      509
+    ],
+    "aspect_sentiment_counts": [
+      [
+        109,
+        43,
+        5,
+        0,
+        0
+      ],
+      [
+        9,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        15,
+        22,
+        0,
+        0,
+        0
+      ],
+      [
+        18,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        14,
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        32,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        23,
+        15,
+        0,
+        0,
+        0
+      ],
+      [
+        14,
+        13,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        11,
+        0,
+        0,
+        0
+      ],
+      [
+        11,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        54,
+        36,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "aspect_loss": {
+    "method": "positive-weighted-masked-bce",
+    "positive_weight_cap": 20,
+    "positive_weights": [
+      2.2738852500915527,
+      20.0,
+      12.783783912658691,
+      20.0,
+      20.0,
+      12.783783912658691,
+      12.368420600891113,
+      17.925926208496094,
+      20.0,
+      20.0,
+      20.0,
+      20.0,
+      4.593406677246094
+    ]
+  }
+}

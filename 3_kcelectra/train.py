@@ -32,6 +32,10 @@ from rtd_core import NativeGenerator, select_mask, corrupt_tokens, replaced_toke
 from prepare_data import BASE, SEED, sha
 
 OUT = Path(__file__).resolve().parent
+DATA = OUT / 'data'        # splits (prepare_data.py) and the fixed corruption banks
+RESULTS = OUT / 'results'
+RECORDS = RESULTS / 'records'          # json: config, history, chosen epoch, final results, audits
+PREDICTIONS = RESULTS / 'predictions'  # npz: raw discriminator scores
 CAPS = [(32, 64), (64, 64), (128, 32), (256, 16), (512, 8)]
 # This machine crashes at random under long loads (2026-10-23), so joint training is resumable:
 # every CHECKPOINT_EVERY steps the full training state is written to RESUME_STATE, and a restart
@@ -48,16 +52,17 @@ def save_resume(state):
 
 
 def load_bank(name):
-    with (OUT / name).open(encoding='utf-8') as f:
+    with (DATA / name).open(encoding='utf-8') as f:
         return {item['review_id']: item for item in map(json.loads, f)}
 
 
 def save(name, obj):
-    (OUT / name).write_text(json.dumps(obj, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+    RECORDS.mkdir(parents=True, exist_ok=True)
+    (RECORDS / name).write_text(json.dumps(obj, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8')
 
 
 def read_rows(split):
-    return [json.loads(line) for line in (OUT / f'{split}.jsonl').read_text(encoding='utf-8').splitlines()]
+    return [json.loads(line) for line in (DATA / f'{split}.jsonl').read_text(encoding='utf-8').splitlines()]
 
 
 def batches(rows, seed=None):
@@ -139,7 +144,7 @@ def make_bank(rows, generator, tokenizer, seed, name):
                 'corrupted_input_ids': corrupted[j, :size].cpu().tolist(),
                 'chosen_positions': torch.where(chosen[j, :size])[0].cpu().tolist(),
                 'replaced_labels': truth[j, :size].int().cpu().tolist()}
-    path = OUT / name
+    path = DATA / name
     with path.open('w', encoding='utf-8', newline='\n') as f:
         for row in rows:
             f.write(json.dumps(bank[row['review_id']]) + '\n')
@@ -187,7 +192,8 @@ def evaluate(rows, bank, discriminator, generator, tokenizer, tag):
         'roc_auc': float(roc_auc_score(labels, scores)), 'average_precision': float(average_precision_score(labels, scores)),
         'tp': tp, 'fp': fp, 'fn': fn, 'tn': tn, 'generator_mlm_ce': generator_sum / masked_count,
         'generator_masked_token_accuracy': generator_correct / masked_count}
-    np.savez_compressed(OUT / f'{tag}-predictions.npz', labels=labels, logits=scores)
+    PREDICTIONS.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(PREDICTIONS / f'{tag}-predictions.npz', labels=labels, logits=scores)
     return metrics
 
 
@@ -205,9 +211,9 @@ def main():
     torch.cuda.manual_seed_all(SEED)
     torch.backends.cuda.matmul.allow_tf32 = True
     started = time.perf_counter()
-    sampling = json.loads((OUT / 'sampling-report.json').read_text(encoding='utf-8'))
+    sampling = json.loads((DATA / 'sampling-report.json').read_text(encoding='utf-8'))
     for split, info in sampling['counts'].items():
-        assert sha(OUT / f'{split}.jsonl') == info['file_sha256']
+        assert sha(DATA / f'{split}.jsonl') == info['file_sha256']
     assert shutil.disk_usage(OUT).free > 3 * 1024 ** 3, 'Need space for checkpoints and frozen export'
     train, validation, test = [read_rows(s) for s in ['train', 'validation', 'test']]
     tokenizer = AutoTokenizer.from_pretrained(str(BASE), local_files_only=True)
@@ -231,14 +237,14 @@ def main():
                       'original_generator_checkpoint_available': False},
         'checkpoint_selection': 'lowest fixed-corruption validation BCE among the three trained epochs',
         'semantic_labels_used': False, 'ratings_used': False, 'product_id_supplied_to_encoder': False,
-        'data_manifest_sha256': sha(OUT / 'sampling-report.json'),
+        'data_manifest_sha256': sha(DATA / 'sampling-report.json'),
         'reference': 'https://github.com/google-research/electra',
         'adaptations': ['New generator bootstrap because original KcELECTRA generator is unavailable.',
                         'Whole reviews with dynamic length buckets; no document packing.',
                         'Structural special tokens excluded; unchanged sampled originals remain real-token labels.',
                         'Epoch comparison uses one fixed warmed-generator corruption bank.']}
     save('training-config.json', config)
-    bootstrap_done = (OUT / 'generator-bootstrap.safetensors').exists() and (OUT / 'generator-bootstrap-audit.json').exists()
+    bootstrap_done = (OUT / 'generator-bootstrap.safetensors').exists() and (RECORDS / 'generator-bootstrap-audit.json').exists()
     if bootstrap_done:
         from safetensors.torch import load_file
         missing, unexpected = generator.load_state_dict(load_file(OUT / 'generator-bootstrap.safetensors'), strict=False)
@@ -246,17 +252,18 @@ def main():
         print(json.dumps({'event': 'generator_bootstrap_reused'}), flush=True)
     else:
         bootstrap_generator(train, discriminator, generator, tokenizer, initial_digest)
-    banks_done = all((OUT / n).exists() for n in ['validation-corruptions.jsonl', 'test-corruptions.jsonl', 'baseline-validation.json'])
+    banks_done = (all((DATA / n).exists() for n in ['validation-corruptions.jsonl', 'test-corruptions.jsonl'])
+                  and (RECORDS / 'baseline-validation.json').exists())
     if banks_done:
         validation_bank, test_bank = load_bank('validation-corruptions.jsonl'), load_bank('test-corruptions.jsonl')
-        baseline = json.loads((OUT / 'baseline-validation.json').read_text(encoding='utf-8'))
+        baseline = json.loads((RECORDS / 'baseline-validation.json').read_text(encoding='utf-8'))
     else:
         validation_bank = make_bank(validation, generator, tokenizer, SEED + 100, 'validation-corruptions.jsonl')
         test_bank = make_bank(test, generator, tokenizer, SEED + 200, 'test-corruptions.jsonl')
         baseline = evaluate(validation, validation_bank, discriminator, generator, tokenizer, 'validation-epoch-0')
         save('baseline-validation.json', baseline)
         print(json.dumps({'event': 'baseline_validation', **baseline}), flush=True)
-    bank_sha = {'validation': sha(OUT / 'validation-corruptions.jsonl'), 'test': sha(OUT / 'test-corruptions.jsonl')}
+    bank_sha = {'validation': sha(DATA / 'validation-corruptions.jsonl'), 'test': sha(DATA / 'test-corruptions.jsonl')}
     joint_training(train, validation, test, validation_bank, test_bank, bank_sha, baseline,
                    discriminator, generator, tokenizer, sampling, started)
 
@@ -414,7 +421,7 @@ def joint_training(train, validation, test, validation_bank, test_bank, bank_sha
                 sys.exit(3)  # resume self-test only
         assert review_total == len(train)
         validation_metrics = evaluate(validation, validation_bank, discriminator, generator, tokenizer, f'validation-epoch-{epoch}')
-        assert sha(OUT / 'validation-corruptions.jsonl') == bank_sha['validation']
+        assert sha(DATA / 'validation-corruptions.jsonl') == bank_sha['validation']
         entry = {'epoch': epoch, 'train_reviews': review_total, 'content_tokens': content_total,
             'selected_tokens': masked_total, 'actually_replaced_tokens': actual_total,
             'train_generator_mlm_ce': mlm_sum / masked_total, 'train_discriminator_rtd_bce': rtd_sum / content_total,
@@ -470,7 +477,7 @@ def joint_training(train, validation, test, validation_bank, test_bank, bank_sha
                            'This adapts the original KcELECTRA discriminator using a new bootstrapped native generator; it does not resume the unavailable original pretraining optimizer/generator state.',
                            'The selected encoder is ready for frozen-feature Stage 2 experiments; task heads require separate training and evaluation.']}
     assert results['native_vocab_sha256'] == results['source_native_vocab_sha256']
-    assert sha(OUT / 'test-corruptions.jsonl') == bank_sha['test']
+    assert sha(DATA / 'test-corruptions.jsonl') == bank_sha['test']
     save('results.json', results)
     print(json.dumps({'event': 'complete', 'selected_epoch': best['epoch'],
         'baseline_test_bce': baseline_test['fixed_corruption_token_bce'],

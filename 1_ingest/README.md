@@ -10,7 +10,7 @@ python 1_ingest/check_db.py                          # DB가 받은 CSV와 정�
 
 ## 새 리뷰를 넣을 때
 
-새 기간만 담긴 CSV든, 처음부터 다시 뽑은 전체 CSV든 같은 명령입니다. 나중에 기업이 대시보드에서 올리는 웹 업로드도 같은 DB 반영 코드(`backbone.ReviewStore.import_csv`)를 씁니다.
+새 기간만 담긴 CSV든, 처음부터 다시 뽑은 전체 CSV든 같은 명령입니다. DB 반영 코드는 `backbone.ReviewStore.import_csv`입니다.
 
 **중복은 날짜가 아니라 리뷰글번호로 막습니다.** 같은 날에도 리뷰가 여럿이고, 옛 리뷰가 나중에 수정·블라인드될 수 있어서입니다.
 
@@ -32,9 +32,9 @@ python 1_ingest/check_db.py                          # DB가 받은 CSV와 정�
 
 | 항목 | 값 |
 | --- | --- |
-| 접속 주소 | `postgresql+psycopg://bibi@127.0.0.1:5432/bibi_reviews` (`configs/review_pipeline/pipeline.json`) |
+| 접속 주소 | `postgresql+psycopg://bibi@127.0.0.1:5432/bibi_reviews` (`configs/database.json`) |
 | 서버 위치 | `%USERPROFILE%\.bibi-postgres` (무설치판. 프로그램 `pgsql\`, 데이터 `data\`, 로그 `server.log`) |
-| 같은 서버의 다른 DB | `bibi_labeling`, `bibi_opinion_pilot` (예전 시범, 리뷰 DB와 분리) |
+| 같은 서버의 다른 DB | `bibi_labeling`, `bibi_opinion_pilot` (시범용, 리뷰 DB와 분리) |
 | 비밀번호 | 프로젝트에 없음. Windows 사용자 전용 `%APPDATA%\postgresql\pgpass.conf`에서 자동으로 읽음 |
 | 접속 범위 | 이 PC 안에서만(127.0.0.1) |
 | 다른 PC·서버 | 환경변수 `BIBI_DATABASE_URL`에 주소를 넣으면 코드 수정 없이 바뀜 |
@@ -63,9 +63,8 @@ powershell -File scripts/postgres_server.ps1 stop     # 끄기
 | `check_db.py` | DB 검증: 받은 CSV 전부를 같은 반영 코드로 임시 DB에 넣은 결과와 실제 DB를 컬럼마다 비교, 끝나지 않은 업로드 작업 표시 |
 | [raw/](raw/README.md) | 받은 CSV들(수정 금지), `deliveries.json`, `audit/`(원본을 처음 점검한 기록) |
 | `db/backups/` | PostgreSQL 백업 |
-| `db/uploads/` | 대시보드 웹 업로드로 들어온 CSV (자동 생성, 저장소에 올리지 않음) |
-| `verification/db-vs-raw.json` | `check_db.py`의 최근 결과 (예전 2026-10-16·10-18 적재 기록은 만든 코드가 없어 로컬 `archive/ingest/`로 옮김) |
+| `verification/db-vs-raw.json` | `check_db.py`의 최근 결과 |
+| `data_quality.py` | 원본 품질 점검 → `raw/audit/data_quality/` (DB 읽기 전용) |
 
 - DB가 없는 사람도 분석할 수 있습니다: 2_preprocessing의 결과 파일이 저장소에 있고, `python 2_preprocessing/preprocess.py --from-raw`는 raw/의 CSV를 같은 반영 코드로 임시 SQLite DB에 넣어 다시 만듭니다.
-- 아직 연결하지 않은 것: 대시보드 웹 업로드(`api.py`)는 DB 반영까지만 하고 `deliveries.json` 기록과 2_preprocessing은 부르지 않습니다. 대시보드를 새 흐름에 붙일 때 같이 연결합니다.
-- 코드: `src/bibi_reviews/backbone.py`(검사·증분 반영), `src/bibi_reviews/api.py`(웹 업로드·인증)
+- 코드: `src/bibi_reviews/backbone.py`(검사·증분 반영), `src/bibi_reviews/db_config.py`(DB 주소)

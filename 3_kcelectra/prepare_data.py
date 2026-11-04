@@ -1,11 +1,8 @@
-"""Stage 1 v3 data: every eligible review (not a 50k sample), on the cleaned text.
+"""Post-training data: every eligible review, text = review_text (normalize_text output) -> data/.
 
-Same rules as v2: one canonical copy per text_hash, families = original/follow-up links only, family-hash
-80/10/10 partition, prior-100 experiment excluded by direct links. Changes from v2:
-  - text = review_text (normalize_text output), not review_text_raw
-  - train = all train-partition candidates; validation/test = 2,000 diverse reviews each (as in v2)
-  - the 300 gold reviews (their families and identical texts) are excluded too, since they score the
-    downstream sentiment classifier
+One canonical copy per text_hash; families = original/follow-up links only; family-hash 80/10/10 partition;
+train = all train-partition candidates, validation/test = 2,000 diverse reviews each. Reviews linked to the
+prior-100 experiment or to the 300 gold reviews (families and identical texts) are excluded.
 """
 import os
 os.environ['TOKENIZERS_PARALLELISM'] = 'false'
@@ -23,6 +20,7 @@ from rtd_core import review_families, canonical_text_rows, diverse_sample
 from bibi_reviews.paths import BASE_KCELECTRA, CANONICAL_REVIEWS, GOLD as GOLD_PATH
 
 OUT = Path(__file__).resolve().parent
+DATA = OUT / 'data'
 BASE = BASE_KCELECTRA
 SEED = 20261022
 GOLD = GOLD_PATH
@@ -33,14 +31,14 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def main(out=OUT):
-    """out: where the splits and sampling-report.json go (default: this folder; the prior-100 list is read from here)."""
+def main(out=DATA):
+    """out: where the splits and sampling-report.json go (default: data/; the prior-100 list is read from data/)."""
     source = CANONICAL_REVIEWS
     fields = ['review_id', 'product_id', 'review_text', 'text_hash', 'review_group_id', 'related_review_id']
     rows = pq.read_table(source, columns=fields).to_pylist()
     assert len({r['review_id'] for r in rows}) == len(rows)
     families = review_families(rows)
-    prior_path = OUT / 'prior-100-dataset.json'
+    prior_path = DATA / 'prior-100-dataset.json'
     protected_ids = {r['review_id'] for r in json.loads(prior_path.read_text(encoding='utf-8'))['reviews']}
     gold_ids = {r['review_id'] for r in json.loads(GOLD.read_text(encoding='utf-8'))['reviews']}
     assert len(protected_ids) == 100 and len(gold_ids) == 300

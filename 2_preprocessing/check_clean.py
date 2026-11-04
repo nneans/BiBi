@@ -1,11 +1,11 @@
-"""What does the analysis text (bibi_reviews.text_clean, v2) change, and does it keep the units right?
+"""What does the analysis text (bibi_reviews.text_clean) change, and does it keep the units right?
 
-1. Every normal review: how many reviews each rule touches, with examples (raw -> v2).
+1. Every normal review: how many reviews each rule touches, with examples (raw -> cleaned; report key 'v2').
 2. Line breaks: how many are read as sentence ends vs wrapped lines, with random examples of both.
-3. The 300 gold reviews: units on today's text (normalize_text) vs units on v2 text, scored the same way
-   (5_감성분류/단위나누기/kiwi_units.score). Gold evidence lives on the normalize_text text, so its offsets are
-   carried over to the v2 text by character alignment (difflib).
-4. Copy-pasted reviews: the same v2 text (40+ characters) more than once in one product.
+3. The 300 gold reviews: units on today's text (normalize_text) vs units on the cleaned text, scored the same way
+   (bibi_reviews.units.score). Gold evidence lives on the normalize_text text, so its offsets are
+   carried over to the cleaned text by character alignment (difflib).
+4. Copy-pasted reviews: the same cleaned text (40+ characters) more than once in one product.
 Output: output/checks/clean-report.json
 """
 import difflib
@@ -22,10 +22,9 @@ from kiwipiepy import Kiwi  # noqa: E402
 
 from bibi_reviews import text_clean as C  # noqa: E402
 from bibi_reviews.backbone import normalize_text  # noqa: E402
-from bibi_reviews.paths import CANONICAL_REVIEWS, GOLD, PROCESSED, UNITS  # noqa: E402
+from bibi_reviews.paths import CANONICAL_REVIEWS, GOLD, PROCESSED  # noqa: E402
 
-sys.path.insert(0, str(UNITS))
-from kiwi_units import score, is_line_end  # noqa: E402
+from bibi_reviews.units import score, is_line_end  # noqa: E402
 
 OUT = PROCESSED / 'checks'
 SEED = 20261028
