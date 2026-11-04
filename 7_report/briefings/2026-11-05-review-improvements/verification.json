@@ -1,0 +1,105 @@
+{
+  "pages": 10,
+  "page_size": "A4 landscape",
+  "no_page_clipping_or_footer_overlap": true,
+  "browser_page_errors": [],
+  "rendered_pdf_all_pages": true,
+  "layout": [
+    {
+      "page": 1,
+      "width": 1122,
+      "height": 781,
+      "scroll": 781,
+      "footerGap": 203.625,
+      "horizontalOverflow": 0
+    },
+    {
+      "page": 2,
+      "width": 1122,
+      "height": 793,
+      "scroll": 793,
+      "footerGap": 93.078125,
+      "horizontalOverflow": 0
+    },
+    {
+      "page": 3,
+      "width": 1122,
+      "height": 793,
+      "scroll": 793,
+      "footerGap": 167.109375,
+      "horizontalOverflow": 0
+    },
+    {
+      "page": 4,
+      "width": 1122,
+      "height": 793,
+      "scroll": 793,
+      "footerGap": 123.609375,
+      "horizontalOverflow": 0
+    },
+    {
+      "page": 5,
+      "width": 1122,
+      "height": 793,
+      "scroll": 793,
+      "footerGap": 142.609375,
+      "horizontalOverflow": 0
+    },
+    {
+      "page": 6,
+      "width": 1122,
+      "height": 793,
+      "scroll": 793,
+      "footerGap": 56.609375,
+      "horizontalOverflow": 0
+    },
+    {
+      "page": 7,
+      "width": 1122,
+      "height": 793,
+      "scroll": 793,
+      "footerGap": 108.609375,
+      "horizontalOverflow": 0
+    },
+    {
+      "page": 8,
+      "width": 1122,
+      "height": 793,
+      "scroll": 793,
+      "footerGap": 113.109375,
+      "horizontalOverflow": 0
+    },
+    {
+      "page": 9,
+      "width": 1122,
+      "height": 793,
+      "scroll": 793,
+      "footerGap": 45.609375,
+      "horizontalOverflow": 0
+    },
+    {
+      "page": 10,
+      "width": 1122,
+      "height": 793,
+      "scroll": 793,
+      "footerGap": 86.828125,
+      "horizontalOverflow": 0
+    }
+  ],
+  "output_sha256": {
+    "briefing.html": "f1e62ef102c6d623f567b8683a170c7b9e1801fc4efde0400ef5dd9c5124fc34",
+    "briefing.pdf": "e5a7051ee62988ae940c982aabf639db73131edc37f9321fd3c53a2766dd2ca6",
+    "sources.json": "4d3917136f3bada08893043b0abaa335ac6163b15fa64c3208bdc599c8a978b5"
+  },
+  "tests": "119passed,1existing BERTopic deprecation warning",
+  "visual_review": "All10PDFpages rendered; overview and dense pages inspected; independent final reviewer found noCritical/Important issues",
+  "independent_review": {
+    "code_ready": true,
+    "artifact_ready": true,
+    "source_hashes_verified": 10,
+    "local_markdown_links_verified": 57,
+    "fresh_test_scores_recomputed": true,
+    "reused_test_scores_recomputed": true,
+    "remote_publication": "pending"
+  }
+}

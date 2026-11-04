@@ -93,3 +93,22 @@ def test_null_purchase_ids_fall_back_without_collapsing_distinct_reviews():
     for row in rows:
         row['voice'] = 'same-purchase'
     assert summarize_units(rows)[0]['purchases'] == 1
+
+
+def test_versioned_policy_is_applied_per_context_after_text_deduplication():
+    from bibi_reviews.decision_policy import policy_metadata
+
+    class DateModel(AspectModel):
+        info = {**AspectModel.info, 'aspect_labels': ['price', 'quality', 'texture'],
+                'decision_policy': policy_metadata()}
+
+        def predict(self, texts):
+            assert texts == ['유통기한 5월4일까지고요.']
+            return super().predict(texts)
+
+    rows = [{'unit': '유통기한 5월4일까지고요.', 'review': context}
+            for context in ['유통기한 5월4일까지고요. 맛있어요', '유통기한 5월4일까지고요. 너무 짧아요']]
+    after = annotate_units(rows, DateModel())
+    assert after[0]['aspect_sentiments']['quality'] == 'NONE'
+    assert after[1]['aspect_sentiments']['quality'] == 'NEG'
+    assert after[0]['aspect_sentiment_scores'] == after[1]['aspect_sentiment_scores']

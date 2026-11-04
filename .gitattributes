@@ -22,3 +22,13 @@ configs/aspects.json -text
 6_analysis/results/8b1321147cb9-full-20261105/** -text
 7_report/complaints/results/2026-11-05-topic-comparison/* -text
 7_report/complaints/compare_full_topics.py text eol=lf
+src/bibi_reviews/decision_policy.py text eol=lf
+src/bibi_reviews/decision_policy_v1.py text eol=lf
+5_classifier/collect_expiry_benchmark.py text eol=lf
+5_classifier/models/expanded-3498-factual-expiry-v2-20261105/*.json -text
+5_classifier/evaluation/2026-11-05-factual-expiry-v2/** -text
+7_report/complaints/results/2026-11-05-factual-expiry-v2/** -text
+5_classifier/models/expanded-3498-factual-expiry-v1-20261105/*.json -text
+5_classifier/evaluation/2026-11-05-factual-expiry/** -text
+7_report/briefings/2026-11-05-review-improvements/** -text
+7_report/complaints/results/2026-11-05-factual-expiry/** -text

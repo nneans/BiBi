@@ -1,0 +1,692 @@
+{
+  "as_of": "2026-11-05",
+  "internal_use": true,
+  "sources": {
+    "5_classifier/evaluation/2026-11-04-expanded/comparison/scores.json": {
+      "sha256": "4be64b58d86350f479759f2797e46ebd0c298176da65268de46efb68b2739fec",
+      "url": "https://github.com/nneans/BiBi/blob/main/5_classifier/evaluation/2026-11-04-expanded/comparison/scores.json"
+    },
+    "7_report/complaints/results/2026-11-04-model-comparison/summary.json": {
+      "sha256": "fbd4b277d5a7276c55998e916f8e73e0c3f214f0e6c74ff0f60faa5e3d5c1c79",
+      "url": "https://github.com/nneans/BiBi/blob/main/7_report/complaints/results/2026-11-04-model-comparison/summary.json"
+    },
+    "7_report/complaints/results/2026-11-05-topic-comparison/summary.json": {
+      "sha256": "ab5639f9f26030b0ff96fa0b329148796b7335d2e2fa2f638f7ea64cdb44ca36",
+      "url": "https://github.com/nneans/BiBi/blob/main/7_report/complaints/results/2026-11-05-topic-comparison/summary.json"
+    },
+    "7_report/complaints/results/2026-11-05-topic-comparison/topic-views.json": {
+      "sha256": "a6350bfb4472051801628e7f1119b518eca1916d2a6a76684481edf30d908c9b",
+      "url": "https://github.com/nneans/BiBi/blob/main/7_report/complaints/results/2026-11-05-topic-comparison/topic-views.json"
+    },
+    "7_report/complaints/results/2026-11-05-topic-comparison/candidate-contexts.jsonl": {
+      "sha256": "95336377a321197badadac8369111c0ae423e81131d9e2e7a6bf1d2164725dee",
+      "url": "https://github.com/nneans/BiBi/blob/main/7_report/complaints/results/2026-11-05-topic-comparison/candidate-contexts.jsonl"
+    },
+    "5_classifier/evaluation/2026-11-05-factual-expiry-v2/scores.json": {
+      "sha256": "e118fb459c68a81505a6c7facc99d75949d51280930bde8af38def7499f5029f",
+      "url": "https://github.com/nneans/BiBi/blob/main/5_classifier/evaluation/2026-11-05-factual-expiry-v2/scores.json"
+    },
+    "5_classifier/evaluation/2026-11-05-factual-expiry-v2/reused-round1-scores.json": {
+      "sha256": "df46af6c3c02eb1630248ce5b7fe1138ecada47a47207780a4523b571f67c14a",
+      "url": "https://github.com/nneans/BiBi/blob/main/5_classifier/evaluation/2026-11-05-factual-expiry-v2/reused-round1-scores.json"
+    },
+    "7_report/complaints/results/2026-11-05-factual-expiry-v2/summary.json": {
+      "sha256": "a47bc3e08c636b96f0bbc8011b5cdd205e4655d6a3ca8a25232ad68c0a0c6cf5",
+      "url": "https://github.com/nneans/BiBi/blob/main/7_report/complaints/results/2026-11-05-factual-expiry-v2/summary.json"
+    },
+    "5_classifier/evaluation/2026-11-05-factual-expiry-v2/release-verification.json": {
+      "sha256": "3c81fdb77ca9fd4dff1c2456f782062a50b0b711f608698aa97075ba212ee408",
+      "url": "https://github.com/nneans/BiBi/blob/main/5_classifier/evaluation/2026-11-05-factual-expiry-v2/release-verification.json"
+    },
+    "5_classifier/evaluation/2026-11-05-factual-expiry-v2/protocol.json": {
+      "sha256": "7995fbd4abfcfb82f6626ba4914546463a8f5562c4e58393f10d05ea970719aa",
+      "url": "https://github.com/nneans/BiBi/blob/main/5_classifier/evaluation/2026-11-05-factual-expiry-v2/protocol.json"
+    }
+  },
+  "slides": [
+    {
+      "page": 1,
+      "training_units": [
+        530,
+        3498
+      ],
+      "human_false_positives": [
+        7,
+        3
+      ],
+      "corpus_policy_overrides": 84
+    },
+    {
+      "page": 2,
+      "case_product": "12792105227",
+      "case_review": "4880247559",
+      "reading_is_explanatory_not_full_model_prediction": true
+    },
+    {
+      "page": 3,
+      "training_units": [
+        530,
+        3498
+      ],
+      "added_ai_draft_review_labels": 2968,
+      "human_verified": false
+    },
+    {
+      "page": 4,
+      "human": {
+        "old": {
+          "units": 134,
+          "excluded": [],
+          "label_counts": {
+            "POS": 93,
+            "NEG": 11,
+            "NONE": 30
+          },
+          "negative": {
+            "precision": 0.5625,
+            "recall": 0.8181818181818182,
+            "f1": 0.6666666666666666,
+            "tp": 9,
+            "fp": 7,
+            "fn": 2
+          },
+          "negative_tn": 116,
+          "unit_accuracy": 0.7835820895522388,
+          "abstentions": 1,
+          "confusion": {
+            "NEG->NEG": 9,
+            "NEG->NONE": 1,
+            "NEG->POS": 1,
+            "NONE->ABSTAIN": 1,
+            "NONE->NEG": 7,
+            "NONE->NONE": 17,
+            "NONE->POS": 5,
+            "POS->NONE": 14,
+            "POS->POS": 79
+          }
+        },
+        "expanded": {
+          "units": 134,
+          "excluded": [],
+          "label_counts": {
+            "POS": 93,
+            "NEG": 11,
+            "NONE": 30
+          },
+          "negative": {
+            "precision": 0.75,
+            "recall": 0.8181818181818182,
+            "f1": 0.782608695652174,
+            "tp": 9,
+            "fp": 3,
+            "fn": 2
+          },
+          "negative_tn": 120,
+          "unit_accuracy": 0.7910447761194029,
+          "abstentions": 1,
+          "confusion": {
+            "NEG->NEG": 9,
+            "NEG->NONE": 1,
+            "NEG->POS": 1,
+            "NONE->ABSTAIN": 1,
+            "NONE->NEG": 3,
+            "NONE->NONE": 22,
+            "NONE->POS": 4,
+            "POS->NONE": 18,
+            "POS->POS": 75
+          }
+        }
+      },
+      "ai_opinion_f1_rounded_percent": [
+        69.6,
+        80.6
+      ]
+    },
+    {
+      "page": 5,
+      "population": {
+        "reviews": 642172,
+        "purchases": 458990,
+        "note": "Includes reviews with no analysis units; use these denominators for population rates"
+      },
+      "products": 539,
+      "analysis_units": 1373045,
+      "negative_purchases": [
+        61615,
+        44033,
+        43957
+      ],
+      "negative_purchase_percent": [
+        13.42,
+        9.59,
+        9.58
+      ],
+      "unassigned_units": [
+        295158,
+        364702
+      ]
+    },
+    {
+      "page": 6,
+      "negative_named_topics": [
+        1095,
+        598
+      ],
+      "before_date_policy": true,
+      "reassignment_examples": {
+        "cheese_units": 115,
+        "cheese_purchases": 108,
+        "portioning_units": 66,
+        "portioning_purchases": 64
+      }
+    },
+    {
+      "page": 7,
+      "mechanism": "frozen3498weights plus versioned conservative decision rule; known pressure/contrast cues retained",
+      "retraining": false
+    },
+    {
+      "page": 8,
+      "reused_round1": {
+        "status": "reused_reference_not_fresh_validation",
+        "reason": "v2 followed review of v1 outputs and corpus; do not present these as new held-out scores",
+        "policy": {
+          "id": "factual-expiry-v2",
+          "source_sha256": "83d51eb4346d7ad73e64d9bf3a4cc47821cb062739cc4811f3ac44279d721e7d",
+          "base_source_sha256": "074a29bfd2889c533cbbb1f19ed0231074ef10b19fa130a6a815f15512aa211a"
+        },
+        "before": {
+          "tp": 40,
+          "fp": 24,
+          "fn": 16,
+          "tn": 56,
+          "scored": 136,
+          "excluded_uncertain": [
+            "t008",
+            "t011",
+            "t016",
+            "t035",
+            "t054",
+            "t073",
+            "t081",
+            "t085",
+            "t086",
+            "t118",
+            "t121",
+            "t125",
+            "t136",
+            "t141"
+          ],
+          "precision": 0.625,
+          "recall": 0.7142857142857143,
+          "f1": 0.6666666666666666
+        },
+        "after": {
+          "tp": 40,
+          "fp": 20,
+          "fn": 16,
+          "tn": 60,
+          "scored": 136,
+          "excluded_uncertain": [
+            "t008",
+            "t011",
+            "t016",
+            "t035",
+            "t054",
+            "t073",
+            "t081",
+            "t085",
+            "t086",
+            "t118",
+            "t121",
+            "t125",
+            "t136",
+            "t141"
+          ],
+          "precision": 0.6666666666666666,
+          "recall": 0.7142857142857143,
+          "f1": 0.6896551724137931
+        },
+        "changed_ids": [
+          "t055",
+          "t076",
+          "t091",
+          "t097"
+        ]
+      },
+      "fresh_round2": {
+        "before": {
+          "tp": 32,
+          "fp": 27,
+          "fn": 11,
+          "tn": 63,
+          "scored": 133,
+          "excluded_uncertain": [
+            "t012",
+            "t018",
+            "t020",
+            "t022",
+            "t024",
+            "t025",
+            "t029",
+            "t036",
+            "t037",
+            "t041",
+            "t042",
+            "t073",
+            "t074",
+            "t076",
+            "t089",
+            "t116",
+            "t139"
+          ],
+          "precision": 0.5423728813559322,
+          "recall": 0.7441860465116279,
+          "f1": 0.6274509803921569
+        },
+        "after": {
+          "tp": 32,
+          "fp": 27,
+          "fn": 11,
+          "tn": 63,
+          "scored": 133,
+          "excluded_uncertain": [
+            "t012",
+            "t018",
+            "t020",
+            "t022",
+            "t024",
+            "t025",
+            "t029",
+            "t036",
+            "t037",
+            "t041",
+            "t042",
+            "t073",
+            "t074",
+            "t076",
+            "t089",
+            "t116",
+            "t139"
+          ],
+          "precision": 0.5423728813559322,
+          "recall": 0.7441860465116279,
+          "f1": 0.6274509803921569
+        }
+      },
+      "fresh_changed_ids": [],
+      "human_verified": false,
+      "new_generalization_gain_established": false
+    },
+    {
+      "page": 9,
+      "corpus_totals": {
+        "units": 1373045,
+        "before_negative_units": 61247,
+        "before_negative_taste_units": 15571,
+        "after_negative_units": 61163,
+        "after_negative_taste_units": 15571,
+        "unit_bearing_reviews": 640902,
+        "unit_bearing_purchases": 458267,
+        "before_negative_reviews": 48423,
+        "before_negative_purchases": 44033,
+        "after_negative_reviews": 48345,
+        "after_negative_purchases": 43957,
+        "removed_negative_purchases": 76,
+        "removed_negative_reviews": 78,
+        "before_negative_texture_units": 6670,
+        "after_negative_texture_units": 6670,
+        "before_negative_overall_satisfaction_units": 7204,
+        "after_negative_overall_satisfaction_units": 7204,
+        "before_negative_quantity_units": 9395,
+        "after_negative_quantity_units": 9395,
+        "before_negative_cooking_result_units": 2212,
+        "after_negative_cooking_result_units": 2212,
+        "before_negative_description_match_units": 883,
+        "after_negative_description_match_units": 883,
+        "before_negative_quality_units": 12329,
+        "after_negative_quality_units": 12245,
+        "before_negative_cooking_convenience_units": 3538,
+        "after_negative_cooking_convenience_units": 3538,
+        "before_negative_freshness_units": 589,
+        "after_negative_freshness_units": 589,
+        "before_negative_packaging_units": 4740,
+        "after_negative_packaging_units": 4740,
+        "changed_units": 84,
+        "before_negative_ingredient_composition_units": 2538,
+        "after_negative_ingredient_composition_units": 2538,
+        "before_negative_price_units": 1998,
+        "after_negative_price_units": 1998,
+        "before_negative_delivery_units": 515,
+        "after_negative_delivery_units": 515
+      },
+      "general_human": {
+        "before": {
+          "units": 134,
+          "excluded": [],
+          "label_counts": {
+            "POS": 93,
+            "NEG": 11,
+            "NONE": 30
+          },
+          "negative": {
+            "precision": 0.75,
+            "recall": 0.8181818181818182,
+            "f1": 0.782608695652174,
+            "tp": 9,
+            "fp": 3,
+            "fn": 2
+          },
+          "negative_tn": 120,
+          "unit_accuracy": 0.7910447761194029,
+          "abstentions": 1,
+          "confusion": {
+            "NEG->NEG": 9,
+            "NEG->NONE": 1,
+            "NEG->POS": 1,
+            "NONE->ABSTAIN": 1,
+            "NONE->NEG": 3,
+            "NONE->NONE": 22,
+            "NONE->POS": 4,
+            "POS->NONE": 18,
+            "POS->POS": 75
+          }
+        },
+        "after": {
+          "units": 134,
+          "excluded": [],
+          "label_counts": {
+            "POS": 93,
+            "NEG": 11,
+            "NONE": 30
+          },
+          "negative": {
+            "precision": 0.75,
+            "recall": 0.8181818181818182,
+            "f1": 0.782608695652174,
+            "tp": 9,
+            "fp": 3,
+            "fn": 2
+          },
+          "negative_tn": 120,
+          "unit_accuracy": 0.7910447761194029,
+          "abstentions": 1,
+          "confusion": {
+            "NEG->NEG": 9,
+            "NEG->NONE": 1,
+            "NEG->POS": 1,
+            "NONE->ABSTAIN": 1,
+            "NONE->NEG": 3,
+            "NONE->NONE": 22,
+            "NONE->POS": 4,
+            "POS->NONE": 18,
+            "POS->POS": 75
+          }
+        }
+      },
+      "general_ai": {
+        "before": {
+          "units": 398,
+          "aspect_micro": {
+            "precision": 0.8534201954397395,
+            "recall": 0.8562091503267973,
+            "f1": 0.8548123980424144,
+            "tp": 262,
+            "fp": 45,
+            "fn": 44
+          },
+          "aspect_macro_f1": 0.7241246542132236,
+          "per_aspect": {
+            "taste": {
+              "precision": 0.9069767441860465,
+              "recall": 0.8764044943820225,
+              "f1": 0.8914285714285715,
+              "tp": 78,
+              "fp": 8,
+              "fn": 11
+            },
+            "freshness": {
+              "precision": 0.9,
+              "recall": 1.0,
+              "f1": 0.9473684210526315,
+              "tp": 9,
+              "fp": 1,
+              "fn": 0
+            },
+            "quality": {
+              "precision": 0.5789473684210527,
+              "recall": 0.7333333333333333,
+              "f1": 0.6470588235294118,
+              "tp": 11,
+              "fp": 8,
+              "fn": 4
+            },
+            "delivery": {
+              "precision": 0.9583333333333334,
+              "recall": 1.0,
+              "f1": 0.9787234042553191,
+              "tp": 23,
+              "fp": 1,
+              "fn": 0
+            },
+            "packaging": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "tp": 8,
+              "fp": 0,
+              "fn": 2
+            },
+            "price": {
+              "precision": 0.9,
+              "recall": 0.9642857142857143,
+              "f1": 0.9310344827586207,
+              "tp": 27,
+              "fp": 3,
+              "fn": 1
+            },
+            "quantity": {
+              "precision": 0.9090909090909091,
+              "recall": 0.8823529411764706,
+              "f1": 0.8955223880597015,
+              "tp": 30,
+              "fp": 3,
+              "fn": 4
+            },
+            "texture": {
+              "precision": 0.6923076923076923,
+              "recall": 0.9,
+              "f1": 0.782608695652174,
+              "tp": 9,
+              "fp": 4,
+              "fn": 1
+            },
+            "ingredient_composition": {
+              "precision": 0.42857142857142855,
+              "recall": 0.75,
+              "f1": 0.5454545454545454,
+              "tp": 3,
+              "fp": 4,
+              "fn": 1
+            },
+            "cooking_convenience": {
+              "precision": 0.75,
+              "recall": 0.8181818181818182,
+              "f1": 0.782608695652174,
+              "tp": 9,
+              "fp": 3,
+              "fn": 2
+            },
+            "cooking_result": {
+              "precision": 0.2,
+              "recall": 0.5,
+              "f1": 0.2857142857142857,
+              "tp": 1,
+              "fp": 4,
+              "fn": 1
+            },
+            "description_match": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            },
+            "overall_satisfaction": {
+              "precision": 0.9,
+              "recall": 0.782608695652174,
+              "f1": 0.8372093023255814,
+              "tp": 54,
+              "fp": 6,
+              "fn": 15
+            }
+          },
+          "sentiment_accuracy_given_gold_aspect": 0.9117647058823529,
+          "sentiment_cells": 306,
+          "opinion": {
+            "precision": 0.8045602605863192,
+            "recall": 0.8071895424836601,
+            "f1": 0.8058727569331158,
+            "tp": 247,
+            "fp": 60,
+            "fn": 59
+          }
+        },
+        "after": {
+          "units": 398,
+          "aspect_micro": {
+            "precision": 0.8534201954397395,
+            "recall": 0.8562091503267973,
+            "f1": 0.8548123980424144,
+            "tp": 262,
+            "fp": 45,
+            "fn": 44
+          },
+          "aspect_macro_f1": 0.7241246542132236,
+          "per_aspect": {
+            "taste": {
+              "precision": 0.9069767441860465,
+              "recall": 0.8764044943820225,
+              "f1": 0.8914285714285715,
+              "tp": 78,
+              "fp": 8,
+              "fn": 11
+            },
+            "freshness": {
+              "precision": 0.9,
+              "recall": 1.0,
+              "f1": 0.9473684210526315,
+              "tp": 9,
+              "fp": 1,
+              "fn": 0
+            },
+            "quality": {
+              "precision": 0.5789473684210527,
+              "recall": 0.7333333333333333,
+              "f1": 0.6470588235294118,
+              "tp": 11,
+              "fp": 8,
+              "fn": 4
+            },
+            "delivery": {
+              "precision": 0.9583333333333334,
+              "recall": 1.0,
+              "f1": 0.9787234042553191,
+              "tp": 23,
+              "fp": 1,
+              "fn": 0
+            },
+            "packaging": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "tp": 8,
+              "fp": 0,
+              "fn": 2
+            },
+            "price": {
+              "precision": 0.9,
+              "recall": 0.9642857142857143,
+              "f1": 0.9310344827586207,
+              "tp": 27,
+              "fp": 3,
+              "fn": 1
+            },
+            "quantity": {
+              "precision": 0.9090909090909091,
+              "recall": 0.8823529411764706,
+              "f1": 0.8955223880597015,
+              "tp": 30,
+              "fp": 3,
+              "fn": 4
+            },
+            "texture": {
+              "precision": 0.6923076923076923,
+              "recall": 0.9,
+              "f1": 0.782608695652174,
+              "tp": 9,
+              "fp": 4,
+              "fn": 1
+            },
+            "ingredient_composition": {
+              "precision": 0.42857142857142855,
+              "recall": 0.75,
+              "f1": 0.5454545454545454,
+              "tp": 3,
+              "fp": 4,
+              "fn": 1
+            },
+            "cooking_convenience": {
+              "precision": 0.75,
+              "recall": 0.8181818181818182,
+              "f1": 0.782608695652174,
+              "tp": 9,
+              "fp": 3,
+              "fn": 2
+            },
+            "cooking_result": {
+              "precision": 0.2,
+              "recall": 0.5,
+              "f1": 0.2857142857142857,
+              "tp": 1,
+              "fp": 4,
+              "fn": 1
+            },
+            "description_match": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            },
+            "overall_satisfaction": {
+              "precision": 0.9,
+              "recall": 0.782608695652174,
+              "f1": 0.8372093023255814,
+              "tp": 54,
+              "fp": 6,
+              "fn": 15
+            }
+          },
+          "sentiment_accuracy_given_gold_aspect": 0.9117647058823529,
+          "sentiment_cells": 306,
+          "opinion": {
+            "precision": 0.8045602605863192,
+            "recall": 0.8071895424836601,
+            "f1": 0.8058727569331158,
+            "tp": 247,
+            "fp": 60,
+            "fn": 59
+          }
+        }
+      },
+      "all84_changes_human_verified": false
+    },
+    {
+      "page": 10,
+      "next": "Human review of84changed units and remaining false positives/negatives before widening policy"
+    }
+  ]
+}

@@ -28,6 +28,10 @@ def annotate_units(rows, model):
     """Per unit: the aspects it mentions and each one's own sentiment (REVIEW when unsure or untrained)."""
     if not rows:
         return []
+    policy = model.info.get('decision_policy')
+    if policy is not None:
+        from bibi_reviews.decision_policy import validate_policy
+        correct_factual_expiry = validate_policy(policy)
     # The classifier only sees unit text; repeated text shares scores, never review identity.
     text_index = {text: i for i, text in enumerate(dict.fromkeys(r['unit'] for r in rows))}
     scores = model.predict(list(text_index))
@@ -70,6 +74,8 @@ def annotate_units(rows, model):
                        'unsupported_aspects': [label for label, ready in zip(labels, supported) if not ready],
                        'prediction_status': 'uncalibrated', 'model_status': model.info['status'],
                        'schema_id': model.info.get('schema', {}).get('id'), 'checkpoint_id': model.checkpoint_id})
+    if policy is not None:
+        result = [{**correct_factual_expiry(row), 'decision_policy': policy['id']} for row in result]
     return result
 
 

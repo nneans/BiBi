@@ -1,0 +1,526 @@
+{
+  "method": "Paired cached neural outputs + frozen inference policy; no retraining",
+  "human_verified": false,
+  "target_sampling": "Targeted stratified expiry-unit negative detection; not a prevalence sample of the full review corpus",
+  "reference_counts": {
+    "NEG": 56,
+    "NOT_NEG": 80,
+    "UNCERTAIN": 14
+  },
+  "draft_review_agreement": 0.9866666666666667,
+  "changed_review_ids": [
+    "t064",
+    "t085"
+  ],
+  "source_checkpoint": "7110934fbf36d081335781b26025ab0d1d8498ec51c677aa8568700aac3fbd85",
+  "policy_checkpoint": "304df302ebf35b904e3e8a787d46f2ec42beafffc7507773976b6db5310d268f",
+  "policy": {
+    "id": "factual-expiry-v1",
+    "source_sha256": "074a29bfd2889c533cbbb1f19ed0231074ef10b19fa130a6a815f15512aa211a"
+  },
+  "target": {
+    "before": {
+      "tp": 40,
+      "fp": 24,
+      "fn": 16,
+      "tn": 56,
+      "scored": 136,
+      "excluded_uncertain": [
+        "t008",
+        "t011",
+        "t016",
+        "t035",
+        "t054",
+        "t073",
+        "t081",
+        "t085",
+        "t086",
+        "t118",
+        "t121",
+        "t125",
+        "t136",
+        "t141"
+      ],
+      "precision": 0.625,
+      "recall": 0.7142857142857143,
+      "f1": 0.6666666666666666
+    },
+    "after": {
+      "tp": 40,
+      "fp": 20,
+      "fn": 16,
+      "tn": 60,
+      "scored": 136,
+      "excluded_uncertain": [
+        "t008",
+        "t011",
+        "t016",
+        "t035",
+        "t054",
+        "t073",
+        "t081",
+        "t085",
+        "t086",
+        "t118",
+        "t121",
+        "t125",
+        "t136",
+        "t141"
+      ],
+      "precision": 0.6666666666666666,
+      "recall": 0.7142857142857143,
+      "f1": 0.6896551724137931
+    }
+  },
+  "target_changed_ids": [
+    "t055",
+    "t076",
+    "t081",
+    "t091",
+    "t097"
+  ],
+  "by_stratum": {
+    "complaint_cue": {
+      "before": {
+        "tp": 29,
+        "fp": 3,
+        "fn": 4,
+        "tn": 10,
+        "scored": 46,
+        "excluded_uncertain": [
+          "t008",
+          "t011",
+          "t016",
+          "t035"
+        ],
+        "precision": 0.90625,
+        "recall": 0.8787878787878788,
+        "f1": 0.8923076923076924
+      },
+      "after": {
+        "tp": 29,
+        "fp": 3,
+        "fn": 4,
+        "tn": 10,
+        "scored": 46,
+        "excluded_uncertain": [
+          "t008",
+          "t011",
+          "t016",
+          "t035"
+        ],
+        "precision": 0.90625,
+        "recall": 0.8787878787878788,
+        "f1": 0.8923076923076924
+      }
+    },
+    "date_candidate": {
+      "before": {
+        "tp": 5,
+        "fp": 18,
+        "fn": 8,
+        "tn": 14,
+        "scored": 45,
+        "excluded_uncertain": [
+          "t054",
+          "t073",
+          "t081",
+          "t085",
+          "t086"
+        ],
+        "precision": 0.21739130434782608,
+        "recall": 0.38461538461538464,
+        "f1": 0.2777777777777778
+      },
+      "after": {
+        "tp": 5,
+        "fp": 14,
+        "fn": 8,
+        "tn": 18,
+        "scored": 45,
+        "excluded_uncertain": [
+          "t054",
+          "t073",
+          "t081",
+          "t085",
+          "t086"
+        ],
+        "precision": 0.2631578947368421,
+        "recall": 0.38461538461538464,
+        "f1": 0.3125
+      }
+    },
+    "other_expiry": {
+      "before": {
+        "tp": 6,
+        "fp": 3,
+        "fn": 4,
+        "tn": 32,
+        "scored": 45,
+        "excluded_uncertain": [
+          "t118",
+          "t121",
+          "t125",
+          "t136",
+          "t141"
+        ],
+        "precision": 0.6666666666666666,
+        "recall": 0.6,
+        "f1": 0.631578947368421
+      },
+      "after": {
+        "tp": 6,
+        "fp": 3,
+        "fn": 4,
+        "tn": 32,
+        "scored": 45,
+        "excluded_uncertain": [
+          "t118",
+          "t121",
+          "t125",
+          "t136",
+          "t141"
+        ],
+        "precision": 0.6666666666666666,
+        "recall": 0.6,
+        "f1": 0.631578947368421
+      }
+    }
+  },
+  "general_human": {
+    "before": {
+      "units": 134,
+      "excluded": [],
+      "label_counts": {
+        "POS": 93,
+        "NEG": 11,
+        "NONE": 30
+      },
+      "negative": {
+        "precision": 0.75,
+        "recall": 0.8181818181818182,
+        "f1": 0.782608695652174,
+        "tp": 9,
+        "fp": 3,
+        "fn": 2
+      },
+      "negative_tn": 120,
+      "unit_accuracy": 0.7910447761194029,
+      "abstentions": 1,
+      "confusion": {
+        "NEG->NEG": 9,
+        "NEG->NONE": 1,
+        "NEG->POS": 1,
+        "NONE->ABSTAIN": 1,
+        "NONE->NEG": 3,
+        "NONE->NONE": 22,
+        "NONE->POS": 4,
+        "POS->NONE": 18,
+        "POS->POS": 75
+      }
+    },
+    "after": {
+      "units": 134,
+      "excluded": [],
+      "label_counts": {
+        "POS": 93,
+        "NEG": 11,
+        "NONE": 30
+      },
+      "negative": {
+        "precision": 0.75,
+        "recall": 0.8181818181818182,
+        "f1": 0.782608695652174,
+        "tp": 9,
+        "fp": 3,
+        "fn": 2
+      },
+      "negative_tn": 120,
+      "unit_accuracy": 0.7910447761194029,
+      "abstentions": 1,
+      "confusion": {
+        "NEG->NEG": 9,
+        "NEG->NONE": 1,
+        "NEG->POS": 1,
+        "NONE->ABSTAIN": 1,
+        "NONE->NEG": 3,
+        "NONE->NONE": 22,
+        "NONE->POS": 4,
+        "POS->NONE": 18,
+        "POS->POS": 75
+      }
+    }
+  },
+  "general_ai": {
+    "before": {
+      "units": 398,
+      "aspect_micro": {
+        "precision": 0.8534201954397395,
+        "recall": 0.8562091503267973,
+        "f1": 0.8548123980424144,
+        "tp": 262,
+        "fp": 45,
+        "fn": 44
+      },
+      "aspect_macro_f1": 0.7241246542132236,
+      "per_aspect": {
+        "taste": {
+          "precision": 0.9069767441860465,
+          "recall": 0.8764044943820225,
+          "f1": 0.8914285714285715,
+          "tp": 78,
+          "fp": 8,
+          "fn": 11
+        },
+        "freshness": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315,
+          "tp": 9,
+          "fp": 1,
+          "fn": 0
+        },
+        "quality": {
+          "precision": 0.5789473684210527,
+          "recall": 0.7333333333333333,
+          "f1": 0.6470588235294118,
+          "tp": 11,
+          "fp": 8,
+          "fn": 4
+        },
+        "delivery": {
+          "precision": 0.9583333333333334,
+          "recall": 1.0,
+          "f1": 0.9787234042553191,
+          "tp": 23,
+          "fp": 1,
+          "fn": 0
+        },
+        "packaging": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8888888888888888,
+          "tp": 8,
+          "fp": 0,
+          "fn": 2
+        },
+        "price": {
+          "precision": 0.9,
+          "recall": 0.9642857142857143,
+          "f1": 0.9310344827586207,
+          "tp": 27,
+          "fp": 3,
+          "fn": 1
+        },
+        "quantity": {
+          "precision": 0.9090909090909091,
+          "recall": 0.8823529411764706,
+          "f1": 0.8955223880597015,
+          "tp": 30,
+          "fp": 3,
+          "fn": 4
+        },
+        "texture": {
+          "precision": 0.6923076923076923,
+          "recall": 0.9,
+          "f1": 0.782608695652174,
+          "tp": 9,
+          "fp": 4,
+          "fn": 1
+        },
+        "ingredient_composition": {
+          "precision": 0.42857142857142855,
+          "recall": 0.75,
+          "f1": 0.5454545454545454,
+          "tp": 3,
+          "fp": 4,
+          "fn": 1
+        },
+        "cooking_convenience": {
+          "precision": 0.75,
+          "recall": 0.8181818181818182,
+          "f1": 0.782608695652174,
+          "tp": 9,
+          "fp": 3,
+          "fn": 2
+        },
+        "cooking_result": {
+          "precision": 0.2,
+          "recall": 0.5,
+          "f1": 0.2857142857142857,
+          "tp": 1,
+          "fp": 4,
+          "fn": 1
+        },
+        "description_match": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "overall_satisfaction": {
+          "precision": 0.9,
+          "recall": 0.782608695652174,
+          "f1": 0.8372093023255814,
+          "tp": 54,
+          "fp": 6,
+          "fn": 15
+        }
+      },
+      "sentiment_accuracy_given_gold_aspect": 0.9117647058823529,
+      "sentiment_cells": 306,
+      "opinion": {
+        "precision": 0.8045602605863192,
+        "recall": 0.8071895424836601,
+        "f1": 0.8058727569331158,
+        "tp": 247,
+        "fp": 60,
+        "fn": 59
+      }
+    },
+    "after": {
+      "units": 398,
+      "aspect_micro": {
+        "precision": 0.8534201954397395,
+        "recall": 0.8562091503267973,
+        "f1": 0.8548123980424144,
+        "tp": 262,
+        "fp": 45,
+        "fn": 44
+      },
+      "aspect_macro_f1": 0.7241246542132236,
+      "per_aspect": {
+        "taste": {
+          "precision": 0.9069767441860465,
+          "recall": 0.8764044943820225,
+          "f1": 0.8914285714285715,
+          "tp": 78,
+          "fp": 8,
+          "fn": 11
+        },
+        "freshness": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315,
+          "tp": 9,
+          "fp": 1,
+          "fn": 0
+        },
+        "quality": {
+          "precision": 0.5789473684210527,
+          "recall": 0.7333333333333333,
+          "f1": 0.6470588235294118,
+          "tp": 11,
+          "fp": 8,
+          "fn": 4
+        },
+        "delivery": {
+          "precision": 0.9583333333333334,
+          "recall": 1.0,
+          "f1": 0.9787234042553191,
+          "tp": 23,
+          "fp": 1,
+          "fn": 0
+        },
+        "packaging": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8888888888888888,
+          "tp": 8,
+          "fp": 0,
+          "fn": 2
+        },
+        "price": {
+          "precision": 0.9,
+          "recall": 0.9642857142857143,
+          "f1": 0.9310344827586207,
+          "tp": 27,
+          "fp": 3,
+          "fn": 1
+        },
+        "quantity": {
+          "precision": 0.9090909090909091,
+          "recall": 0.8823529411764706,
+          "f1": 0.8955223880597015,
+          "tp": 30,
+          "fp": 3,
+          "fn": 4
+        },
+        "texture": {
+          "precision": 0.6923076923076923,
+          "recall": 0.9,
+          "f1": 0.782608695652174,
+          "tp": 9,
+          "fp": 4,
+          "fn": 1
+        },
+        "ingredient_composition": {
+          "precision": 0.42857142857142855,
+          "recall": 0.75,
+          "f1": 0.5454545454545454,
+          "tp": 3,
+          "fp": 4,
+          "fn": 1
+        },
+        "cooking_convenience": {
+          "precision": 0.75,
+          "recall": 0.8181818181818182,
+          "f1": 0.782608695652174,
+          "tp": 9,
+          "fp": 3,
+          "fn": 2
+        },
+        "cooking_result": {
+          "precision": 0.2,
+          "recall": 0.5,
+          "f1": 0.2857142857142857,
+          "tp": 1,
+          "fp": 4,
+          "fn": 1
+        },
+        "description_match": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "overall_satisfaction": {
+          "precision": 0.9,
+          "recall": 0.782608695652174,
+          "f1": 0.8372093023255814,
+          "tp": 54,
+          "fp": 6,
+          "fn": 15
+        }
+      },
+      "sentiment_accuracy_given_gold_aspect": 0.9117647058823529,
+      "sentiment_cells": 306,
+      "opinion": {
+        "precision": 0.8045602605863192,
+        "recall": 0.8071895424836601,
+        "f1": 0.8058727569331158,
+        "tp": 247,
+        "fp": 60,
+        "fn": 59
+      }
+    }
+  },
+  "general_changed_ids": [],
+  "raw_scores_unchanged": true,
+  "reference_sha256": {
+    "reference-draft.jsonl": "f832b754332b772a0fd604a08543ace2e64ded88c0738f30a382554cdbde0059",
+    "reference-review.jsonl": "81686f08b66058b4a9ab1c88f6122f274f0fa53e82dc381a3b3069b0cd82125e",
+    "protocol.json": "1f20ce357e194c6ec2756a663f47720329694dc15ec0c9b55edb1c905863a6f9"
+  },
+  "limits": [
+    "AI target labels are not human gold",
+    "Stratified expiry sample cannot estimate corpus error prevalence",
+    "Uncertain labels excluded explicitly",
+    "General reference was used previously",
+    "NONE is a rule decision, not a trained head confidence; raw scores remain unchanged"
+  ]
+}

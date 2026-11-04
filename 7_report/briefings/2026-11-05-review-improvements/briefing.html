@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>비비수산 리뷰 분석 개선 — 10분 브리핑</title>
+<style>
+:root{--ink:#172c3a;--teal:#006b68;--light:#e8f3f1;--blue:#315e86;--red:#b04431;--sand:#f7eee8;--muted:#52636b;--line:#cdd8da}
+*{box-sizing:border-box}body{margin:0;background:#dfe5e6;color:var(--ink);font-family:"Malgun Gothic","맑은 고딕",sans-serif;font-size:24px;line-height:1.5;font-weight:400}
+.toolbar{max-width:1122px;margin:22px auto;display:flex;justify-content:space-between;align-items:center;font-size:15px}.toolbar button{font:inherit;padding:10px 22px;background:var(--ink);color:white;border:0;border-radius:4px;cursor:pointer}
+.slide{width:1122px;height:793px;background:white;margin:24px auto;padding:44px 56px 54px;position:relative;overflow:hidden;break-after:page;page-break-after:always}
+.slide:last-of-type{break-after:auto;page-break-after:auto}.eyebrow{font-size:17px;font-weight:700;color:var(--teal);letter-spacing:.04em;margin:0 0 12px}.slide h1,.slide h2{font-size:43px;line-height:1.3;letter-spacing:-1.5px;margin:0 0 14px;font-weight:800}.slide h1{font-size:62px;line-height:1.2;letter-spacing:-2px}.lead{font-size:23px;color:var(--muted);margin:0 0 24px}.foot{position:absolute;left:56px;right:56px;bottom:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;font-size:13px;line-height:1.5;color:var(--muted)}.foot p{margin:0;max-width:925px}.page{font-size:16px;font-weight:700;color:var(--teal);white-space:nowrap}
+.cover{border-top:12px solid var(--teal)}.cover .eyebrow{margin:6px 0 25px}.cover .lead{margin-top:22px}.cover .hero-line{width:80px;height:6px;background:var(--teal);margin:32px 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.two{display:grid;grid-template-columns:1fr 1fr;gap:44px}.metric{border-top:2px solid var(--line);padding-top:16px}.metric .num{font-size:47px;line-height:1.3;font-weight:800;letter-spacing:-1.5px}.metric p{font-size:19px;margin:6px 0}.metric small{font-size:14px;color:var(--muted);display:block}.teal{color:var(--teal)}.red{color:var(--red)}.muted{color:var(--muted)}.small{font-size:18px}.big{font-size:64px;font-weight:800;letter-spacing:-2px}.rule{height:1px;background:var(--line);margin:22px 0}.band{background:var(--light);padding:16px 22px;font-size:23px;margin-top:22px;border-left:5px solid var(--teal)}
+blockquote{margin:20px 0 28px;border-left:6px solid var(--teal);padding:15px 24px;background:#f4f7f7;font-size:31px;font-weight:700;line-height:1.65;letter-spacing:-.5px}blockquote small{display:block;font-size:15px;color:var(--muted);margin-top:9px;font-weight:400}.quote-neg{color:var(--red);text-decoration:underline;text-decoration-color:#d9b0a5;text-underline-offset:6px}
+.lane{border-top:3px solid var(--teal);padding-top:18px}.lane .symbol{font-size:35px;font-weight:800;color:var(--teal)}.lane h3{font-size:27px;margin:8px 0}.lane p{font-size:21px;margin:0;color:var(--muted)}.lane.neg{border-color:var(--red)}.lane.neg .symbol{color:var(--red)}.label{font-size:17px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.bars{margin-top:22px}.bar-row{display:grid;grid-template-columns:155px 1fr 175px;align-items:center;gap:18px;margin:18px 0}.bar-label{font-size:21px;font-weight:700}.bar-track{height:54px;background:#f0f3f4;position:relative}.bar-fill{height:100%;background:var(--blue)}.bar-fill.new{background:var(--teal)}.bar-fill.bad{background:var(--red)}.bar-value{font-size:32px;line-height:1.25;font-weight:800;white-space:nowrap}.bar-value small{font-size:16px;font-weight:400;display:block;color:var(--muted)}.axis{margin-left:173px;margin-right:193px;display:flex;justify-content:space-between;font-size:15px;color:var(--muted)}
+.process{display:flex;gap:12px;align-items:center;margin-top:28px}.step{flex:1;text-align:center;padding:15px 0;border-bottom:3px solid var(--line);font-size:22px;font-weight:700}.arrow{font-size:28px;color:var(--muted)}.tiny{font-size:15px;color:var(--muted)}.pill{display:inline-block;background:var(--light);padding:4px 12px;font-size:18px;font-weight:700;color:var(--teal)}
+.comparison-head{font-size:25px;font-weight:800;margin:4px 0 18px}.tally{display:flex;gap:9px;align-items:center;margin-top:22px}.dot{width:21px;height:21px;background:var(--teal);border-radius:50%;display:inline-block}.dot.miss{background:white;border:2px solid var(--red)}.stat-note{font-size:22px;margin:16px 0}.stat-note strong{font-size:30px}.split-stats{display:flex;align-items:center;gap:36px;padding-top:14px}.split-stats .change{font-size:59px;font-weight:800;line-height:1.1}.split-stats p{margin:8px 0;font-size:20px}
+.topic-flow{display:grid;grid-template-columns:1fr 38px 1fr;gap:14px;align-items:center;font-size:23px}.topic-box{border-top:3px solid var(--line);padding:12px 0}.topic-box.new{border-color:var(--teal)}.topic-quote{font-size:22px;font-weight:700;margin:12px 0}.topic-note{font-size:16px;color:var(--muted);margin-top:8px}.topic-stack{margin-top:24px}.topic-stack article+article{margin-top:28px}
+.decision{border-collapse:collapse;width:100%;font-size:21px;margin-top:18px}.decision th{text-align:left;font-size:17px;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--ink)}.decision td{padding:20px 12px;border-bottom:1px solid var(--line);vertical-align:middle}.decision td:first-child{width:53%;font-weight:700}.decision td small{display:block;font-size:15px;font-weight:400;color:var(--muted);margin-top:6px}.decision .factual{background:var(--light)}.decision strong{font-size:23px}
+.result-grid{display:grid;grid-template-columns:1.08fr 1fr;gap:44px;margin-top:25px}.result-grid .bar-row{grid-template-columns:70px 1fr 75px;gap:13px;margin:22px 0}.result-grid .bar-value{font-size:38px}.result-grid .bar-track{height:54px}.result-grid .bar-label{font-size:21px}.result-grid .label{font-size:22px;color:var(--ink)}.retained{border-left:1px solid var(--line);padding-left:36px}.retained .big{font-size:57px}.retained p{margin:3px 0 12px;font-size:20px}.submetrics{display:flex;gap:32px;justify-content:space-between;border-top:1px solid var(--line);margin-top:22px;padding-top:18px;font-size:19px}.submetrics strong{font-size:24px;display:block}
+.count-trio{display:grid;grid-template-columns:repeat(3,1fr);margin:35px 0 27px}.count-trio div+div{border-left:1px solid var(--line);padding-left:34px}.count-trio .big{font-size:66px}.count-trio p{font-size:22px;margin:0}.count-trio small{font-size:15px;color:var(--muted)}.control-row{display:grid;grid-template-columns:1fr 1fr;gap:35px;border-top:2px solid var(--line);padding-top:20px}.control-row p{font-size:21px;margin:4px 0}.control-row strong{font-size:31px}
+.action{border-top:4px solid var(--teal);padding-top:16px}.action .n{font-size:44px;line-height:1;font-weight:800;color:var(--teal)}.action h3{font-size:27px;line-height:1.45;margin:16px 0 14px}.action p{font-size:21px;color:var(--muted);margin:0}.action-example{font-size:18px!important;color:var(--ink)!important;margin-top:17px!important}
+.speaker{max-width:1122px;margin:30px auto 50px;padding:25px 35px;background:white;font-size:18px}.speaker summary{font-size:21px;font-weight:700;cursor:pointer}.speaker li{margin:12px 0}.speaker a{color:var(--teal)}
+@page{size:A4 landscape;margin:0}@media print{html,body{background:white;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar,.speaker{display:none!important}.slide{width:297mm;height:210mm;margin:0;box-shadow:none}.slide:last-of-type{break-after:auto;page-break-after:auto}}
+@media screen and (max-width:1160px){.toolbar{margin:16px 20px}.slide{margin:24px 16px}.speaker{margin-left:16px;margin-right:16px}}
+</style>
+</head>
+<body>
+<div class="toolbar"><span>10분 브리핑 · 10장 · A4 가로 인쇄 · 원문 사례 포함</span><button onclick="window.print()">인쇄 / PDF로 저장</button></div>
+
+<section class="slide cover" aria-labelledby="s1">
+<p class="eyebrow">비비수산 · 고객 리뷰 분석 개선 · 2026.11.05</p>
+<h1 id="s1">리뷰 불만 분류를 다듬고,<br>날짜 안내 오탐을 보정했습니다</h1>
+<p class="lead">리뷰를 더 잘 분류하고, 실무에서 확인할 개선 후보를 찾기 위한 작업</p>
+<div class="hero-line"></div>
+<div class="three">
+ <div class="metric"><p>① 학습 사례 확장</p><div class="num teal">530 → 3,498</div><small>실제 학습에 사용한 분석 문장 수</small></div>
+ <div class="metric"><p>② 기존 대비 불만 오탐</p><div class="num teal">7 → 3개</div><small>고정 사람 판정 134개 · 기존 → 확장 모델</small></div>
+ <div class="metric"><p>③ 날짜 안내 보정</p><div class="num teal">84문장</div><small>전체 저장 예측 중 변경 · 사람 검수 전</small></div>
+</div>
+<div class="foot"><p>오탐 = 불만이 아닌 문장을 불만으로 분류한 경우. ②는 사람 판정 시험, ③은 전체 적용 건수입니다. 최종 날짜 보정의 새 시험에서는 점수가 같았으며 새 표현에 대한 개선 근거는 아직 부족합니다.</p><span class="page">01 / 10</span></div>
+</section>
+
+<section class="slide" aria-labelledby="s2">
+<p class="eyebrow">리뷰를 읽는 단위</p><h2 id="s2">좋은 리뷰 안에도 개선할 점이 숨어 있습니다</h2>
+<p class="lead">전체 만족도만 보면 놓치는 내용을, 평가 대상별로 나눠 봅니다.</p>
+<blockquote>“배송좋고 가성비 좋음<br><span class="quote-neg">다만 소분 살짝 번거로운건 있음</span> 그래도 굿”<small>실제 닭고기 리뷰 · 업무상 읽어야 할 평가를 아래처럼 구분</small></blockquote>
+<div class="three">
+ <div class="lane"><span class="symbol">＋</span><h3>배송은 만족</h3><p>빠르고 좋은 배송 경험</p></div>
+ <div class="lane"><span class="symbol">＋</span><h3>가성비도 만족</h3><p>가격 대비 가치</p></div>
+ <div class="lane neg"><span class="symbol">−</span><h3>소분은 불편</h3><p>사용·조리 편의 개선 후보</p></div>
+</div>
+<div class="band">실무 질문: “고객이 싫어한 부분은 어디이며, 무엇을 바꿀 수 있는가?”</div>
+<div class="foot"><p>선정 사례: 상품 12792105227, 리뷰 4880247559. 카드 3개는 문장 구분의 설명용 해석이며 전체 모델 정확도를 나타내지 않습니다.</p><span class="page">02 / 10</span></div>
+</section>
+
+<section class="slide" aria-labelledby="s3">
+<p class="eyebrow">개선 ① · 판단 사례 늘리기</p><h2 id="s3">학습에 쓴 문장을 약 6.6배 늘렸습니다</h2>
+<p class="lead">다양한 평가 표현을 학습하도록, 학습용 속성·감성 라벨을 보강했습니다.</p>
+<div class="bars" role="img" aria-label="기존 530개, 확장 3498개 학습 문장">
+ <div class="bar-row"><div class="bar-label">기존 모델</div><div class="bar-track"><div class="bar-fill" style="width:15.15%"></div></div><div class="bar-value">530<small>분석 문장</small></div></div>
+ <div class="bar-row"><div class="bar-label">확장 모델</div><div class="bar-track"><div class="bar-fill new" style="width:100%"></div></div><div class="bar-value teal">3,498<small>분석 문장</small></div></div>
+</div>
+<div class="process" aria-label="라벨 보강 과정"><div class="step">리뷰 원문</div><span class="arrow">→</span><div class="step">AI 초안</div><span class="arrow">→</span><div class="step">다른 AI 검토</div><span class="arrow">→</span><div class="step">학습·비교</div></div>
+<div class="band">추가된 2,968개는 AI 두 단계 검수 라벨입니다.<br>사람이 확인한 정답과 구분해 관리했습니다.</div>
+<div class="foot"><p>라벨 파일 전체 건수가 아닌, 실제 모델 학습에 사용한 문장 기준. 모델 구조와 학습 조건은 맞추고 같은 시험 문장으로 비교했습니다. AI끼리 같은 오류를 낼 가능성은 남습니다.</p><span class="page">03 / 10</span></div>
+</section>
+
+<section class="slide" aria-labelledby="s4">
+<p class="eyebrow">개선 ② · 기존 모델과 동일 조건 비교</p><h2 id="s4">불만 오탐은 줄고, 찾아낸 불만 수는 같았습니다</h2>
+<p class="lead">사람이 판정한 고정 134개 문장으로 기존 모델과 확장 모델을 비교했습니다.</p>
+<div class="two">
+ <div><div class="comparison-head">불만이 아닌데 불만으로 분류</div>
+  <div class="bar-row" style="grid-template-columns:80px 1fr 60px"><span class="bar-label">기존</span><div class="bar-track"><div class="bar-fill bad" style="width:100%"></div></div><strong class="bar-value red">7</strong></div>
+  <div class="bar-row" style="grid-template-columns:80px 1fr 60px"><span class="bar-label">확장</span><div class="bar-track"><div class="bar-fill new" style="width:42.857%"></div></div><strong class="bar-value teal">3</strong></div>
+  <p class="stat-note">오탐 <strong class="teal">4개 감소</strong></p>
+ </div>
+ <div><div class="comparison-head">실제 불만 11개 중 찾아낸 문장</div><div class="big teal">9 → 9개</div>
+  <div class="tally" aria-label="11개 중 9개 탐지, 2개 놓침"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot miss"></span><span class="dot miss"></span></div>
+  <p class="stat-note">놓친 불만도 <strong>2 → 2개</strong></p>
+ </div>
+</div>
+<div class="band">적게 잡는 것만으로 좋아졌다고 판단하지 않고,<br>오탐과 놓친 불만을 함께 확인했습니다.</div>
+<div class="foot"><p>사람 판정 134개 중 부정 정답은 11개뿐이며 무작위 전체 표본이 아닙니다. 부정 F1 66.7% → 78.3%. 별도 AI 보조 기준 398개에서 속성·감성 쌍 F1은 69.6% → 80.6%로, 사람 기준과 별개입니다.</p><span class="page">04 / 10</span></div>
+</section>
+
+<section class="slide" aria-labelledby="s5">
+<p class="eyebrow">같은 전체 리뷰를 다시 분석한 결과</p><h2 id="s5">불만으로 분류되는 구매 묶음이 달라졌습니다</h2>
+<p class="lead">539개 상품 · 리뷰 642,172건 · 구매 묶음 458,990개 · 분석 문장 1,373,045개</p>
+<div class="bars" role="img" aria-label="부정 포함 구매 비율 기존13.42%, 확장9.59%, 날짜보정9.58%">
+ <div class="bar-row"><span class="bar-label">기존 모델</span><div class="bar-track"><div class="bar-fill" style="width:89.493%"></div></div><div class="bar-value">13.42%<small>61,615개 구매 묶음</small></div></div>
+ <div class="bar-row"><span class="bar-label">확장 모델</span><div class="bar-track"><div class="bar-fill new" style="width:63.955%"></div></div><div class="bar-value teal">9.59%<small>44,033개 구매 묶음</small></div></div>
+ <div class="bar-row"><span class="bar-label">날짜 보정 후</span><div class="bar-track"><div class="bar-fill new" style="width:63.846%"></div></div><div class="bar-value teal">9.58%<small>43,957개 구매 묶음</small></div></div>
+ <div class="axis"><span>0%</span><span>5%</span><span>10%</span><span>15%</span></div>
+</div>
+<div class="band">동일한 리뷰에 대한 분류 변화입니다.<br>고객 불만이 실제로 감소했다는 뜻은 아닙니다.</div>
+<div class="foot"><p>부정(NEG) 판정이 하나라도 있는 구매 묶음 / 전체 구매 묶음. 원 리뷰와 한달사용 후기는 한 구매로 연결했습니다. 속성을 배정하지 못한 문장 비중도 기존 21.50% → 확장 26.56%로 늘었습니다. 날짜 보정은 이 비중을 바꾸지 않습니다.</p><span class="page">05 / 10</span></div>
+</section>
+
+<section class="slide" aria-labelledby="s6">
+<p class="eyebrow">개선 ③ · 불만 주제를 다시 묶기</p><h2 id="s6">불만의 양보다, 어디가 불편한지가 중요합니다</h2>
+<div style="display:grid;grid-template-columns:280px 1fr;gap:40px;margin-top:25px">
+ <div><p class="label">이름이 붙은 불만 주제 묶음</p><div class="big">1,095</div><div class="arrow" style="font-size:37px">↓</div><div class="big teal">598</div><p class="small muted">기존 → 확장 모델<br>539개 상품의 합계</p></div>
+ <div class="topic-stack">
+  <article><p class="topic-quote">“다만 치즈가 쭉 늘어나진 않았어요.”</p><div class="topic-flow"><div class="topic-box">원재료 구성 불만</div><span class="arrow">→</span><div class="topic-box new teal">식감 불만</div></div><div class="topic-note">대표 연결에서 실제 속성 재배정 115문장 · 108구매</div></article>
+  <article><p class="topic-quote">“다만 소분 살짝 번거로운건 있음”</p><div class="topic-flow"><div class="topic-box">포장·원재료 불만</div><span class="arrow">→</span><div class="topic-box new teal">조리 편의 불만</div></div><div class="topic-note">대표 연결에서 실제 속성 재배정 66문장 · 64구매</div></article>
+ </div>
+</div>
+<div class="band">주제 수 감소에는 분류 정리와 표본 부족이 함께 작용했습니다.<br>주제 개수만으로 분석 품질을 판단하지 않습니다.</div>
+<div class="foot"><p>기존 모델도 전체 상품의 군집을 재생성해 비교했습니다. 상품×속성별 군집 합계이며 사례는 선별 사례입니다. 표본 부족으로 군집을 만들지 못한 부정 속성 판정 비중은 23.20% → 33.48%. 이 장의 군집은 날짜 보정 전 확장 모델 결과입니다.</p><span class="page">06 / 10</span></div>
+</section>
+
+<section class="slide" aria-labelledby="s7">
+<p class="eyebrow">이번 보정 · 유통기한 날짜 오탐</p><h2 id="s7">날짜만 적힌 문장은 사실 안내로 처리합니다</h2>
+<p class="lead">날짜만 안내하는 경우에 한해, 제품 상태·신선도 불만 판정을 보정했습니다.</p>
+<table class="decision" aria-label="날짜 보정 적용과 보존 사례"><thead><tr><th>실제 리뷰 문장과 문맥</th><th>보정 전</th><th>보정 후</th></tr></thead><tbody>
+ <tr class="factual"><td>“유통기한 5월4일까지고요.”<small>이후 문맥: 맛있고 저렴하게 잘 먹겠다는 내용</small></td><td><strong class="red">상태 불만</strong></td><td><strong class="teal">날짜 안내</strong></td></tr>
+ <tr><td>“유통기한이 임박해 다소 아쉽네요”</td><td>상태 불만</td><td><strong class="red">불만 유지</strong></td></tr>
+ <tr><td>“12월 31일까지네요..ㅎㅎ”<small>기한이 충분한지 모르겠다는 문맥이 함께 있음</small></td><td>상태 불만</td><td><strong>기존 판정 유지</strong></td></tr>
+</tbody></table>
+<div class="band">짧다 · 임박했다 · 지났다 · 더 길었으면 좋겠다 → 보정 대상에서 제외</div>
+<div class="foot"><p>개발용 30개 사례로 규칙을 정한 뒤 별도 시험을 실시했습니다. 학습 가중치는 그대로이며 판단 규칙을 추가한 버전입니다. 기존 확률과 변경 이유를 보존합니다. 알려진 부담·대조 단서가 있으면 보정을 피합니다. 모든 모호한 문맥을 판별하는 규칙은 아닙니다.</p><span class="page">07 / 10</span></div>
+</section>
+
+<section class="slide" aria-labelledby="s8">
+<p class="eyebrow">이번 보정의 성능 비교 · 기존 사례와 새 사례 구분</p><h2 id="s8">기존 사례는 개선, 새 사례에서는 점수가 같았습니다</h2>
+<p class="lead">AI 두 단계 검수 기준입니다. 두 시험 모두 사람 정답은 아닙니다.</p>
+<div class="two" style="margin-top:24px">
+ <div><div class="comparison-head">기존 사례 재확인 · 136개</div><p class="small muted">이미 검토에 사용한 사례 · 새 검증 아님</p>
+  <div class="bar-row" style="grid-template-columns:55px 1fr 60px"><span class="bar-label">전</span><div class="bar-track"><div class="bar-fill bad" style="width:88.889%"></div></div><strong class="bar-value red">24</strong></div>
+  <div class="bar-row" style="grid-template-columns:55px 1fr 60px"><span class="bar-label">후</span><div class="bar-track"><div class="bar-fill new" style="width:74.074%"></div></div><strong class="bar-value teal">20</strong></div>
+  <p class="small">불만 오탐 4개 감소<br>실제 불만 탐지 40/56개 · 놓침 16개 유지</p>
+ </div>
+ <div><div class="comparison-head">새로 분리한 시험 · 133개</div><p class="small muted">150개 중 불확실 17개 제외</p>
+  <div class="bar-row" style="grid-template-columns:55px 1fr 60px"><span class="bar-label">전</span><div class="bar-track"><div class="bar-fill bad" style="width:100%"></div></div><strong class="bar-value red">27</strong></div>
+  <div class="bar-row" style="grid-template-columns:55px 1fr 60px"><span class="bar-label">후</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><strong class="bar-value">27</strong></div>
+  <p class="small">규칙 적용 0개 · 점수 동일<br>실제 불만 탐지 32/43개 · 놓침 11개 유지</p>
+ </div>
+</div>
+<div class="band">새로운 표현까지 개선된다는 근거는 아직 부족합니다.</div>
+<div class="foot"><p>막대는 불만이 아닌데 불만으로 분류한 문장 수, 같은 축(0–27개). 기존 재확인 F1 66.7→69.0%, 새 시험 F1 62.7→62.7%. 새 시험은 학습·기존 개발/시험·이미 검토한 변경 문장과 같은 표현/구매를 제외한 유통기한 층화 표본으로, 전체 오류율 추정에는 사용할 수 없습니다.</p><span class="page">08 / 10</span></div>
+</section>
+
+<section class="slide" aria-labelledby="s9">
+<p class="eyebrow">이번 보정의 전체 적용 범위</p><h2 id="s9">전체 문장 중 84개 판정이 바뀌었습니다</h2>
+<p class="lead">기존 분석 결과에 같은 규칙을 적용해, 달라지는 항목과 원문을 모두 기록했습니다.</p>
+<div class="count-trio"><div><span class="big teal">84</span><p>보정된 분석 문장</p><small>전체 1,373,045개 중</small></div><div><span class="big teal">78</span><p>불만 제외 리뷰</p><small>48,423 → 48,345개</small></div><div><span class="big teal">76</span><p>불만 제외 구매</p><small>44,033 → 43,957개</small></div></div>
+<div class="control-row"><div><p>기존 사람 판정 시험 134개</p><strong>예측 변경 0개</strong><p class="small muted">불만 오탐 3개 · 탐지 9/11개 유지</p></div><div><p>기존 AI 보조 시험 398개</p><strong>점수 동일</strong><p class="small muted">속성·감성 쌍 F1 80.6% 유지</p></div></div>
+<div class="band">84개 전체가 사람 검수로 확인된 오류는 아닙니다.<br>변경 기록을 남겨 추가 검수가 가능하게 했습니다.</div>
+<div class="foot"><p>전체 저장 예측에 대한 규칙 재적용 결과. 부정(NEG) 집계 기준. 기존 AI 시험 입력 400개 중 평가 가능한 기준 398개이며 입력 전체의 예측 변경은 0개입니다. 날짜 보정 뒤 주제 군집은 다시 만들지 않았습니다.</p><span class="page">09 / 10</span></div>
+</section>
+
+<section class="slide" aria-labelledby="s10">
+<p class="eyebrow">실무 활용과 다음 확인</p><h2 id="s10">불만 목록은 개선 후보를 고르는 데 쓰세요</h2>
+<p class="lead">분석 결과를 실제 업무로 연결하는 확인 순서</p>
+<div class="three" style="margin-top:30px">
+ <div class="action"><div class="n">01</div><h3>반복되는<br>불편을 고르기</h3><p>상품별 불만의 규모와 원문을 함께 확인합니다.</p><p class="action-example">예: 소분이 번거롭다는 표현이 반복되는 상품</p></div>
+ <div class="action"><div class="n">02</div><h3>상품·사용 맥락<br>확인하기</h3><p>단순 날짜, 다른 상품 비교, 조리 전후 표현을 확인합니다.</p><p class="action-example">예: 단순 날짜인가,<br>기한이 짧다는 불만인가?</p></div>
+ <div class="action"><div class="n">03</div><h3>개선 항목으로<br>연결하기</h3><p>포장·소분·상품 설명의 변경 후보를 담당자가 판단합니다.</p><p class="action-example">예: 소분 가이드나 포장 단위 개선 검토</p></div>
+</div>
+<div class="band">다음 확인: 보정된 84개 원문과 남은 오탐·놓침을 사람이 검수<br><span class="small">날짜 보정을 넓히기 전에, 새로운 별도 시험 사례를 확보합니다.</span></div>
+<div class="foot"><p>분석은 개선 후보 탐색을 돕는 도구입니다. 상세페이지·상품 정책의 실제 변경은 원문과 상품 정보를 확인한 뒤 판단합니다. 전체 근거와 파일은 같은 폴더의 README 및 sources.json에 연결되어 있습니다. 고객 리뷰 원문 포함 · 내부 보고용.</p><span class="page">10 / 10</span></div>
+</section>
+
+<details class="speaker"><summary>발표자 메모 · 총 10분 (인쇄에서는 제외)</summary><ol>
+<li><strong>0:00–0:40</strong> 오늘 핵심은 세 단계입니다. 학습 사례 확대, 불만 주제 재정리, 날짜만 적힌 문장의 오탐 보정입니다. 세 숫자의 시험 기준은 서로 다릅니다.</li>
+<li><strong>0:40–1:30</strong> 배송과 가격은 좋지만 소분은 불편할 수 있습니다. 전체 만족보다 개선할 부분을 찾는 것이 목적입니다.</li>
+<li><strong>1:30–2:20</strong> 실제 학습 문장은 530개에서 3,498개로 늘었습니다. 추가 라벨은 AI 두 단계 검수이며 사람 정답과 구분합니다.</li>
+<li><strong>2:20–3:20</strong> 같은 사람 판정 사례에서 오탐은 7개에서 3개로 줄었습니다. 찾아낸 실제 불만은 9개로 같았습니다. 불만 정답이 11개라 큰 결론은 어렵습니다.</li>
+<li><strong>3:20–4:20</strong> 전체 리뷰는 그대로입니다. 모델을 바꾸자 불만으로 분류한 구매 비율이 달라졌습니다. 실제 고객 불만 감소와 혼동하지 않아야 합니다. 미배정도 늘었습니다.</li>
+<li><strong>4:20–5:30</strong> 같은 리뷰의 불편을 식감이나 조리 편의로 더 알맞게 옮긴 사례입니다. 주제가 줄어든 이유에는 표본 부족도 있으므로 개수 감소 자체를 성과로 보지 않습니다.</li>
+<li><strong>5:30–6:30</strong> 날짜 안내만 적힌 문장을 상태 불만으로 잡은 사례를 좁게 보정했습니다. 임박·짧음·아쉬움이 있거나 알려진 부담·대조 단서가 있으면 보정을 피합니다. 재학습은 아닙니다.</li>
+<li><strong>6:30–7:40</strong> 기존 사례를 다시 보면 오탐 24개가 20개로 줄지만 새 검증은 아닙니다. 새 시험에서는 규칙이 적용된 문장이 없어 오탐 27개와 점수가 그대로였습니다. 넓은 효과는 아직 확인하지 못했습니다.</li>
+<li><strong>7:40–8:40</strong> 전체에서는 84개 문장을 보정했습니다. 모두 사람이 확인한 오류라는 뜻은 아닙니다. 기존 시험 결과는 같고, 변경 원문과 이유를 추적할 수 있습니다.</li>
+<li><strong>8:40–10:00</strong> 반복 불편을 고른 뒤 원문을 확인하고 업무 개선 후보로 연결합니다. 다음 단계는 남은 오탐·놓침과 보정 84개에 대한 사람 검수입니다. 질의응답으로 마무리합니다.</li>
+</ol><p>인쇄: A4 · 가로 · 배율 100% · 여백 없음 · 머리글/바닥글 끄기 · 배경 그래픽 켜기. 함께 제공한 PDF는 이 설정을 반영했습니다.</p></details>
+</body></html>

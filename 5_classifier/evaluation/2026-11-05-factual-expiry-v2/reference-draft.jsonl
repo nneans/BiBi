@@ -1,0 +1,150 @@
+{"id":"t001","label":"NEG","category":"expiry_complaint","reason":"기한이 짧아 할인해도 대량 구매가 어렵다는 불편을 표현한다.","human_verified":false}
+{"id":"t002","label":"NEG","category":"expiry_complaint","reason":"생각보다 짧은 기한을 명시적인 예외 단점으로 든다.","human_verified":false}
+{"id":"t003","label":"NEG","category":"expiry_complaint","reason":"맛과 가성비 만족에 앞서 예상보다 짧은 기한을 지적한다.","human_verified":false}
+{"id":"t004","label":"NEG","category":"expiry_complaint","reason":"예상보다 기한이 짧다고 직접 평가한다.","human_verified":false}
+{"id":"t005","label":"NEG","category":"expiry_complaint","reason":"짧은 기한이 아쉽다고 명시한다.","human_verified":false}
+{"id":"t006","label":"NEG","category":"expiry_complaint","reason":"짧은 상품을 보낸 행위와 신용 문제에 항의한다.","human_verified":false}
+{"id":"t007","label":"NOT_NEG","category":"context_dependent","reason":"임박 상품임을 알고 걱정 없이 구매했고 잘 소진하여 만족했다는 맥락이다.","human_verified":false}
+{"id":"t008","label":"NEG","category":"expiry_complaint","reason":"짧은 기한을 울음 표현과 함께 지적한다.","human_verified":false}
+{"id":"t009","label":"NEG","category":"expiry_complaint","reason":"짧은 기한을 흠이라고 직접 평가한다.","human_verified":false}
+{"id":"t010","label":"NOT_NEG","category":"context_dependent","reason":"임박 상품을 싸게 잘 먹었다는 만족이며 별도 불만은 없다.","human_verified":false}
+{"id":"t011","label":"NEG","category":"expiry_complaint","reason":"짧은 기한에 아쉬움과 울음 표현을 명시한다.","human_verified":false}
+{"id":"t012","label":"UNCERTAIN","category":"context_dependent","reason":"짧다는 말과 금방 소진한다는 수용이 함께 있어 불만인지 특성 설명인지 모호하다.","human_verified":false}
+{"id":"t013","label":"NOT_NEG","category":"context_dependent","reason":"짧다는 것은 구매 전 다른 제품의 리뷰 인용이며 현재 상품은 넉넉하다고 한다.","human_verified":false}
+{"id":"t014","label":"NEG","category":"expiry_complaint","reason":"너무 짧고 얼른 먹어야 한다는 울음 섞인 불만이다.","human_verified":false}
+{"id":"t015","label":"NEG","category":"expiry_complaint","reason":"다 먹을 수 있어도 이번 기한이 이전보다 짧아졌다는 단점을 지적한다.","human_verified":false}
+{"id":"t016","label":"NEG","category":"expiry_complaint","reason":"짧은 기한을 단점과 흠이라고 명시한다.","human_verified":false}
+{"id":"t017","label":"NEG","category":"expiry_complaint","reason":"임박한 날짜에 물음표와 울음 표현으로 당혹감과 불만을 나타낸다.","human_verified":false}
+{"id":"t018","label":"UNCERTAIN","category":"context_dependent","reason":"짧아서 냉동한다는 말만으로 불편인지 중립적인 보관 설명인지 구별하기 어렵다.","human_verified":false}
+{"id":"t019","label":"NEG","category":"expiry_complaint","reason":"임박 기한을 괜찮지 않은 예외 요소로 명시한다.","human_verified":false}
+{"id":"t020","label":"UNCERTAIN","category":"context_dependent","reason":"기한이 짧아 빨리 먹겠다는 말이 부담인지 단순 소진 계획인지 모호하다.","human_verified":false}
+{"id":"t021","label":"NEG","category":"expiry_complaint","reason":"기한이 짧은 것이 아쉽다고 직접 표현한다.","human_verified":false}
+{"id":"t022","label":"UNCERTAIN","category":"context_dependent","reason":"짧았다는 말은 있으나 결국 잘 소진한 설명인지 기한 불만인지 명확하지 않다.","human_verified":false}
+{"id":"t023","label":"NEG","category":"expiry_complaint","reason":"한 달도 남지 않은 기한이 아쉽다고 명시한다.","human_verified":false}
+{"id":"t024","label":"NOT_NEG","category":"context_dependent","reason":"남은 기한이 적어도 맛에 영향 없다고 수용하며 별도 불만을 표현하지 않는다.","human_verified":false}
+{"id":"t025","label":"UNCERTAIN","category":"context_dependent","reason":"얼마 남지 않았다는 양보 표현만으로 불만과 정보 안내를 구별하기 어렵다.","human_verified":false}
+{"id":"t026","label":"NEG","category":"expiry_complaint","reason":"임박한 기한 때문에 전량 먹지 못한 불편을 말한다.","human_verified":false}
+{"id":"t027","label":"NEG","category":"expiry_complaint","reason":"제품 특성인지 의문을 갖고 기한이 짧다고 느낀다는 단점을 지적한다.","human_verified":false}
+{"id":"t028","label":"NOT_NEG","category":"expiry_positive","reason":"짧지 않은 편이라고 부정형으로 긍정 평가한다.","human_verified":false}
+{"id":"t029","label":"UNCERTAIN","category":"context_dependent","reason":"원래 짧은 제품을 빨리 먹겠다는 말이 불만인지 당연한 특성 설명인지 모호하다.","human_verified":false}
+{"id":"t030","label":"NEG","category":"expiry_complaint","reason":"맛있긴 했는데라는 대조 뒤 임박해서 급히 먹은 부담을 표현한다.","human_verified":false}
+{"id":"t031","label":"NEG","category":"expiry_complaint","reason":"재구매 상품의 기한이 이전과 같아 임박인지 의문을 제기하는 비교 불만이다.","human_verified":false}
+{"id":"t032","label":"NEG","category":"expiry_complaint","reason":"짧은 기한이 아쉽다고 직접 평가한다.","human_verified":false}
+{"id":"t033","label":"NEG","category":"expiry_complaint","reason":"유통기한에 대한 아쉬움과 울음 표현이 명시되어 있다.","human_verified":false}
+{"id":"t034","label":"NEG","category":"expiry_complaint","reason":"열 개를 빨리 먹어야 하는 부담을 울음 표현과 함께 말한다.","human_verified":false}
+{"id":"t035","label":"NEG","category":"expiry_complaint","reason":"저렴하게 샀는데 기한이 짧다고 대조하며 짧은 기한에 의문을 제기한다.","human_verified":false}
+{"id":"t036","label":"UNCERTAIN","category":"context_dependent","reason":"임박 상품이라는 확인과 가성비 구매 사유만 있어 기한 자체의 불만은 확정하기 어렵다.","human_verified":false}
+{"id":"t037","label":"UNCERTAIN","category":"context_dependent","reason":"해당 단위는 짧아서 일부 냉동한다는 설명이며 명시적 불만은 다른 단위의 짠맛에 있다.","human_verified":false}
+{"id":"t038","label":"NEG","category":"expiry_complaint","reason":"양에 비해 기한이 짧아 다음 구매량을 줄이겠다는 불편을 표현한다.","human_verified":false}
+{"id":"t039","label":"NOT_NEG","category":"context_dependent","reason":"대가족이라 짧아도 소진 가능하다며 문제없음을 명시한다.","human_verified":false}
+{"id":"t040","label":"NEG","category":"expiry_complaint","reason":"배송의 장점과 대조해 기한이 짧다는 단점을 말한다.","human_verified":false}
+{"id":"t041","label":"UNCERTAIN","category":"context_dependent","reason":"임박했지만 맛은 괜찮다는 말에서 기한 불만과 단순 상태 설명이 구분되지 않는다.","human_verified":false}
+{"id":"t042","label":"UNCERTAIN","category":"context_dependent","reason":"임박인데 맛있다는 양보 문장만으로 기한에 대한 불만 의도를 확정하기 어렵다.","human_verified":false}
+{"id":"t043","label":"NEG","category":"expiry_complaint","reason":"전체적으로 만족해도 일부 상품의 짧은 기한을 단점으로 언급한다.","human_verified":false}
+{"id":"t044","label":"NOT_NEG","category":"context_dependent","reason":"임박할 것이라는 예상이 실제 넉넉한 기한으로 반전되어 해소된다.","human_verified":false}
+{"id":"t045","label":"NEG","category":"expiry_complaint","reason":"기한이 짧아 열 개씩 사기 부담스럽다는 불편을 명시한다.","human_verified":false}
+{"id":"t046","label":"NEG","category":"expiry_complaint","reason":"배송 수령과 별도로 기한이 아쉽다고 직접 평가한다.","human_verified":false}
+{"id":"t047","label":"NEG","category":"expiry_complaint","reason":"짧아서 다 못 먹은 결과가 아쉽다고 명시한다.","human_verified":false}
+{"id":"t048","label":"NEG","category":"expiry_complaint","reason":"임박 기한을 모르고 주문했다는 당혹감을 울음 표현으로 나타낸다.","human_verified":false}
+{"id":"t049","label":"NEG","category":"expiry_complaint","reason":"대용량이라 기한이 지나 못 먹는다는 구매와 소진의 불편을 말한다.","human_verified":false}
+{"id":"t050","label":"NEG","category":"expiry_complaint","reason":"짧은 기한이 아쉽다고 명시한다.","human_verified":false}
+{"id":"t051","label":"NOT_NEG","category":"factual_date","reason":"제조 날짜를 안내할 뿐 기한이나 제조 시점에 대한 불만은 없다.","human_verified":false}
+{"id":"t052","label":"NEG","category":"context_dependent","reason":"이번 기한이 지난번보다 열흘 줄었다는 비교 맥락에서 짧아진 점을 지적한다.","human_verified":false}
+{"id":"t053","label":"NEG","category":"expiry_complaint","reason":"일 년이 훌쩍 지난 재고를 보낸 것이 너무하다는 명시적 항의의 일부다.","human_verified":false}
+{"id":"t054","label":"NEG","category":"context_dependent","reason":"다만이라는 대조로 오래된 제조일과 유통 가능 기간에 대한 우려를 제기한다.","human_verified":false}
+{"id":"t055","label":"NOT_NEG","category":"factual_date","reason":"배송일과 기한 날짜를 안내한 사실 문장이다.","human_verified":false}
+{"id":"t056","label":"NOT_NEG","category":"factual_date","reason":"일 년 정도라는 기한만 알려주며 불만 평가는 없다.","human_verified":false}
+{"id":"t057","label":"NOT_NEG","category":"factual_date","reason":"해당 단위는 수령일과 기한 정보이며 아쉬움은 뒤의 제품 파손에 관한 것이다.","human_verified":false}
+{"id":"t058","label":"NEG","category":"context_dependent","reason":"기한은 남았는데 거품과 끈적임이 생긴 이유를 묻는 상태 불만의 근거 문장이다.","human_verified":false}
+{"id":"t059","label":"NOT_NEG","category":"factual_date","reason":"기한 날짜를 안내하고 냉동하면 상관없다고 수용한다.","human_verified":false}
+{"id":"t060","label":"NOT_NEG","category":"factual_date","reason":"남은 일수를 안내할 뿐 짧거나 아쉽다는 평가는 없다.","human_verified":false}
+{"id":"t061","label":"NOT_NEG","category":"factual_date","reason":"이번에는 기한이 남았다는 긍정 문맥에서 구체적인 날짜를 안내한다.","human_verified":false}
+{"id":"t062","label":"NOT_NEG","category":"factual_date","reason":"받은 상품의 만료 월을 정보로 제공하며 불만이 없다.","human_verified":false}
+{"id":"t063","label":"NOT_NEG","category":"other","reason":"재구매 이력을 설명하는 주문 월이며 후속 문맥도 만족이다.","human_verified":false}
+{"id":"t064","label":"NOT_NEG","category":"factual_date","reason":"소비 가능한 날짜를 안내하며 재구매 의사를 밝힌다.","human_verified":false}
+{"id":"t065","label":"NEG","category":"expiry_complaint","reason":"오래된 제조일을 고지했으면 안 샀을 수 있다며 판매 방식에 항의한다.","human_verified":false}
+{"id":"t066","label":"NOT_NEG","category":"factual_date","reason":"남은 이 년이라는 정보를 다른 만족 요소와 함께 설명한다.","human_verified":false}
+{"id":"t067","label":"NOT_NEG","category":"factual_date","reason":"남은 일수만 안내하고 짧다는 평가는 하지 않는다.","human_verified":false}
+{"id":"t068","label":"NOT_NEG","category":"context_dependent","reason":"해당 시점에 끝나도 그 전에 먹는다고 수용한다.","human_verified":false}
+{"id":"t069","label":"NOT_NEG","category":"factual_date","reason":"만료 시점을 안내하고 상품을 신뢰한다고 한다.","human_verified":false}
+{"id":"t070","label":"NOT_NEG","category":"context_dependent","reason":"기한이 지났어도 변함없이 잘 먹는다는 내용으로 불만은 표현하지 않는다.","human_verified":false}
+{"id":"t071","label":"NOT_NEG","category":"factual_date","reason":"택배 수령일과 유통기한을 참고 정보로 안내한다.","human_verified":false}
+{"id":"t072","label":"NEG","category":"context_dependent","reason":"이번 기한이 얼마 안 남아 다음 구매를 뒤로 미루겠다는 불편의 결과 문장이다.","human_verified":false}
+{"id":"t073","label":"UNCERTAIN","category":"context_dependent","reason":"한 달보다 덜 남은 것이 정상인지 묻지만 불만과 특성 확인의 의도가 모호하다.","human_verified":false}
+{"id":"t074","label":"UNCERTAIN","category":"context_dependent","reason":"저렴한 이유와 소진 계획을 말하지만 기한에 불만인지 할인 상품 수용인지 불분명하다.","human_verified":false}
+{"id":"t075","label":"NEG","category":"expiry_complaint","reason":"저렴해서 좋다는 평가와 별개로 해당 날짜까지밖에 안 된다는 한계를 지적한다.","human_verified":false}
+{"id":"t076","label":"UNCERTAIN","category":"context_dependent","reason":"날짜에 대한 양보 표현은 있으나 짧다는 평가나 불만은 명확하지 않다.","human_verified":false}
+{"id":"t077","label":"NOT_NEG","category":"factual_date","reason":"두 묶음의 기한 날짜만 구분하여 안내한다.","human_verified":false}
+{"id":"t078","label":"NOT_NEG","category":"factual_date","reason":"만료 날짜를 알려주며 구매 만족을 말한다.","human_verified":false}
+{"id":"t079","label":"NOT_NEG","category":"factual_date","reason":"기한 날짜와 맛있다는 평가이며 기한 불만은 없다.","human_verified":false}
+{"id":"t080","label":"NOT_NEG","category":"factual_date","reason":"해당 단위는 남은 일 년 이상의 정보이고 불만은 다른 단위의 과다 포장에 있다.","human_verified":false}
+{"id":"t081","label":"NOT_NEG","category":"factual_date","reason":"포장일을 안내하며 후속 문맥에서는 소비기한이 넉넉하다고 한다.","human_verified":false}
+{"id":"t082","label":"NOT_NEG","category":"factual_date","reason":"날짜를 말하며 더 많이 주문할 걸 그랬다는 만족 맥락이다.","human_verified":false}
+{"id":"t083","label":"NOT_NEG","category":"factual_date","reason":"기한과 제품 선택 사유를 설명하며 기한 불만은 없다.","human_verified":false}
+{"id":"t084","label":"NOT_NEG","category":"factual_date","reason":"수령일과 기한 날짜만 제시한다.","human_verified":false}
+{"id":"t085","label":"NOT_NEG","category":"factual_date","reason":"제조·유통 연도를 안내하며 뒤의 경미한 파손과 구별되는 사실 문장이다.","human_verified":false}
+{"id":"t086","label":"NOT_NEG","category":"factual_date","reason":"남은 일수를 말할 뿐 짧다는 평가가 없고 얼어온 상태는 별도 단위다.","human_verified":false}
+{"id":"t087","label":"NOT_NEG","category":"factual_date","reason":"남은 일 년이라는 정보만 안내한다.","human_verified":false}
+{"id":"t088","label":"NOT_NEG","category":"context_dependent","reason":"밀가루 냄새와 퍼짐 걱정은 후속 문맥에서 기우였다고 명확히 해소된다.","human_verified":false}
+{"id":"t089","label":"UNCERTAIN","category":"context_dependent","reason":"기한이 많이 남은지 모르겠다는 의문으로 기한 불만을 확정하기 어렵다.","human_verified":false}
+{"id":"t090","label":"NOT_NEG","category":"factual_date","reason":"크기와 맛의 만족에 기한 날짜를 덧붙인 정보다.","human_verified":false}
+{"id":"t091","label":"NOT_NEG","category":"factual_date","reason":"수령일과 기한 날짜를 안내하며 활용에 만족한다.","human_verified":false}
+{"id":"t092","label":"NOT_NEG","category":"factual_date","reason":"기한이 언제까지인지 알려주며 배송과 맛에 만족한다.","human_verified":false}
+{"id":"t093","label":"NOT_NEG","category":"factual_date","reason":"날짜와 한 달 정도 남았다는 사실을 설명한다.","human_verified":false}
+{"id":"t094","label":"NOT_NEG","category":"factual_date","reason":"기한 날짜와 내용물 양을 알려주며 별도 불만은 없다.","human_verified":false}
+{"id":"t095","label":"NOT_NEG","category":"expiry_positive","reason":"삼십 일 남아 천천히 먹어도 된다고 기한을 긍정 평가한다.","human_verified":false}
+{"id":"t096","label":"NOT_NEG","category":"factual_date","reason":"오늘 날짜를 제시하며 임박 걱정은 충분한 기한으로 해소되어 만족한다.","human_verified":false}
+{"id":"t097","label":"NEG","category":"context_dependent","reason":"더 최근 연도 제품이면 괜찮았을 것이라는 바람으로 오래된 제조일의 아쉬움을 표현한다.","human_verified":false}
+{"id":"t098","label":"NOT_NEG","category":"expiry_positive","reason":"해당 날짜가 사용에 충분했다고 긍정적으로 평가한다.","human_verified":false}
+{"id":"t099","label":"NOT_NEG","category":"expiry_positive","reason":"한 달보다 조금 적어도 적당히 남은 제품이라고 만족한다.","human_verified":false}
+{"id":"t100","label":"NOT_NEG","category":"factual_date","reason":"소비기한 날짜와 짜지 않다는 평가이며 해당 단위에 불만은 없다.","human_verified":false}
+{"id":"t101","label":"NOT_NEG","category":"factual_date","reason":"소비기한이 한 달 정도 남았다는 사실만 제시한다.","human_verified":false}
+{"id":"t102","label":"NOT_NEG","category":"expiry_positive","reason":"넉넉한 기한 덕분에 잘 먹고 있다는 만족이다.","human_verified":false}
+{"id":"t103","label":"NOT_NEG","category":"expiry_positive","reason":"기한이 넉넉해 더 좋았다고 직접 평가한다.","human_verified":false}
+{"id":"t104","label":"NOT_NEG","category":"expiry_positive","reason":"기한이 넉넉하니 좋다고 평가한다.","human_verified":false}
+{"id":"t105","label":"NOT_NEG","category":"context_dependent","reason":"통상적인 기간이라 납득한다며 명시적으로 수용한다.","human_verified":false}
+{"id":"t106","label":"NOT_NEG","category":"expiry_positive","reason":"잘 먹었다는 만족과 함께 긴 기한을 장점으로 든다.","human_verified":false}
+{"id":"t107","label":"NOT_NEG","category":"expiry_positive","reason":"한 달의 기한이 넉넉하다고 긍정 평가한다.","human_verified":false}
+{"id":"t108","label":"NOT_NEG","category":"expiry_positive","reason":"기한에 여유가 있고 만족한다고 말한다.","human_verified":false}
+{"id":"t109","label":"NOT_NEG","category":"expiry_positive","reason":"기한이 넉넉하다고 긍정 평가한다.","human_verified":false}
+{"id":"t110","label":"NOT_NEG","category":"expiry_positive","reason":"기한이 많이 남아서 좋다고 직접 평가한다.","human_verified":false}
+{"id":"t111","label":"NOT_NEG","category":"expiry_positive","reason":"기한 안에 소진 가능하다며 구매에 만족한다.","human_verified":false}
+{"id":"t112","label":"NOT_NEG","category":"expiry_positive","reason":"구체적 날짜와 함께 기한이 넉넉하다고 평가한다.","human_verified":false}
+{"id":"t113","label":"NOT_NEG","category":"factual_date","reason":"약 한 달 남았다는 정보이며 후속 문맥에서 충분히 소진 가능하다고 한다.","human_verified":false}
+{"id":"t114","label":"NOT_NEG","category":"expiry_positive","reason":"넉넉한 기한의 상품을 보냈다고 긍정적으로 말한다.","human_verified":false}
+{"id":"t115","label":"NOT_NEG","category":"context_dependent","reason":"냉동 후 해동하면 기한이 지나도 좋다는 이용 팁과 만족이다.","human_verified":false}
+{"id":"t116","label":"UNCERTAIN","category":"context_dependent","reason":"기한이 길지 않다는 말이 단순 안내인지 단점 지적인지 불명확하다.","human_verified":false}
+{"id":"t117","label":"NOT_NEG","category":"expiry_positive","reason":"기한이 길어 많이 보관해도 좋다는 장점을 말한다.","human_verified":false}
+{"id":"t118","label":"NOT_NEG","category":"expiry_positive","reason":"이십칠 년까지라 기한이 길다고 긍정 평가한다.","human_verified":false}
+{"id":"t119","label":"NOT_NEG","category":"expiry_positive","reason":"긴 기한이 좋다고 직접 평가한다.","human_verified":false}
+{"id":"t120","label":"NEG","category":"expiry_complaint","reason":"기한이 그다지 넉넉하지 않다는 단점을 구매 시 주의하라고 알린다.","human_verified":false}
+{"id":"t121","label":"NOT_NEG","category":"expiry_positive","reason":"기한이 넉넉하게 왔다고 긍정적으로 말한다.","human_verified":false}
+{"id":"t122","label":"NOT_NEG","category":"expiry_positive","reason":"한 달 기한이라 열 개 구매도 부담 없다고 평가한다.","human_verified":false}
+{"id":"t123","label":"NOT_NEG","category":"expiry_positive","reason":"생각보다 긴 소비기한 덕분에 잘 먹었다고 만족한다.","human_verified":false}
+{"id":"t124","label":"NOT_NEG","category":"context_dependent","reason":"남은 기한이 적은 것을 저렴하게 구매한 이유로 설명하며 불만은 없다.","human_verified":false}
+{"id":"t125","label":"NOT_NEG","category":"factual_date","reason":"한 달보다 조금 적게 남았다는 정보를 말하고 구매에 만족한다.","human_verified":false}
+{"id":"t126","label":"NOT_NEG","category":"expiry_positive","reason":"기한이 넉넉해 충분히 먹을 수 있다고 직접 평가한다.","human_verified":false}
+{"id":"t127","label":"NOT_NEG","category":"expiry_positive","reason":"기한이 꽤 넉넉해 잘 먹었다고 만족한다.","human_verified":false}
+{"id":"t128","label":"NOT_NEG","category":"factual_date","reason":"한 달 정도 된다는 기간 정보와 잘 먹겠다는 말이다.","human_verified":false}
+{"id":"t129","label":"NOT_NEG","category":"expiry_positive","reason":"유통기한에 여유가 있다고 긍정 평가한다.","human_verified":false}
+{"id":"t130","label":"NOT_NEG","category":"expiry_positive","reason":"내년 시점까지라 좋다고 기한에 만족한다.","human_verified":false}
+{"id":"t131","label":"NOT_NEG","category":"expiry_positive","reason":"기한이 길어서 더 좋다고 평가한다.","human_verified":false}
+{"id":"t132","label":"NOT_NEG","category":"expiry_positive","reason":"기한이 넉넉해 좋다고 평가한다.","human_verified":false}
+{"id":"t133","label":"NOT_NEG","category":"expiry_positive","reason":"해당 날짜까지로 길고 좋다고 긍정 평가한다.","human_verified":false}
+{"id":"t134","label":"NOT_NEG","category":"expiry_positive","reason":"기한이 길고 괜찮다고 평가한다.","human_verified":false}
+{"id":"t135","label":"NOT_NEG","category":"expiry_positive","reason":"기한이 넉넉하다는 장점을 말한다.","human_verified":false}
+{"id":"t136","label":"NOT_NEG","category":"context_dependent","reason":"길지 않지만 충분하다고 명시적으로 수용한다.","human_verified":false}
+{"id":"t137","label":"NOT_NEG","category":"expiry_positive","reason":"긴 소비기한 덕분에 여러 방식으로 잘 먹었다고 한다.","human_verified":false}
+{"id":"t138","label":"NEG","category":"expiry_complaint","reason":"구성이 좋다는 평가와 별개로 소비기한이 빠듯하다는 제약을 명시한다.","human_verified":false}
+{"id":"t139","label":"UNCERTAIN","category":"context_dependent","reason":"다만 기한이 다르다고 하지만 어떤 기대와 다른지 없어 불만의 정도와 의도가 불분명하다.","human_verified":false}
+{"id":"t140","label":"NOT_NEG","category":"factual_date","reason":"한 달이라는 기간을 안내하며 적정량 구매 시 좋은 선택이라고 한다.","human_verified":false}
+{"id":"t141","label":"NOT_NEG","category":"expiry_positive","reason":"기한이 넉넉해 맛있게 잘 먹었다고 만족한다.","human_verified":false}
+{"id":"t142","label":"NOT_NEG","category":"context_dependent","reason":"못 먹을 경우 냉동하라는 일반 보관 방법이며 현재 제품의 불만은 없다.","human_verified":false}
+{"id":"t143","label":"NOT_NEG","category":"factual_date","reason":"한 달 정도라는 기한을 안내하며 더 주문할 걸 그랬다는 만족 맥락이다.","human_verified":false}
+{"id":"t144","label":"NOT_NEG","category":"context_dependent","reason":"만두 특성상 길지 않다고 안내하며 불만이나 아쉬움을 표현하지 않는다.","human_verified":false}
+{"id":"t145","label":"NOT_NEG","category":"expiry_positive","reason":"오타가 있지만 기한이 넉넉하다는 긍정 평가다.","human_verified":false}
+{"id":"t146","label":"NOT_NEG","category":"expiry_positive","reason":"기한이 많이 남았고 하루 하나면 소진된다고 만족한다.","human_verified":false}
+{"id":"t147","label":"NOT_NEG","category":"other","reason":"기한 안에 다양하게 활용해 잘 먹었다는 이용 경험이다.","human_verified":false}
+{"id":"t148","label":"NOT_NEG","category":"expiry_positive","reason":"기한이 넉넉하다고 감사하며 긍정적으로 평가한다.","human_verified":false}
+{"id":"t149","label":"NOT_NEG","category":"expiry_positive","reason":"지난번과 달리 현재 상품은 기한이 넉넉해 좋다고 평가한다.","human_verified":false}
+{"id":"t150","label":"NOT_NEG","category":"factual_date","reason":"한 달 정도 남은 상품이었다는 사실만 제시한다.","human_verified":false}

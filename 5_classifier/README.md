@@ -1,6 +1,6 @@
 # 5단계 · 속성·감성 분류 (5_classifier)
 
-구조 그림의 ② Kiwi 분절과 ③ 속성·감성 분류 모델을 만들고 점수를 잽니다. 6단계와 분류 명령은 공용 `paths.JOINT_MODEL`이 가리키는 `models/expanded-3498-e60-20261104/`를 기본으로 불러 씁니다. 기존 `model/`은 비교용 530단위 학습본입니다.
+구조 그림의 ② Kiwi 분절과 ③ 속성·감성 분류 모델을 만들고 점수를 잽니다. 기본값은 공용 `paths.JOINT_MODEL`의 `models/expanded-3498-factual-expiry-v2-20261105/`입니다. 3,498단위 학습 가중치에 날짜 사실 문장 보정 규칙을 추가한 릴리스로, 신경망 재학습은 아닙니다. 기존 `model/`은 비교용 530단위 학습본입니다.
 
 ```text
 분석문 → ② Kiwi 분절(src/bibi_reviews/units.py) → KcELECTRA 토크나이저
@@ -18,7 +18,8 @@
 | `data/gold-units.jsonl` | 학습 데이터 530단위. `gold-units.audit.json`: 속성별 있음/없음 수, 제외 내역 |
 | `results/cv/` | 교차검증 결과 |
 | `results/segmentation/kiwi-units.json` | 분절 평가: 정답 의견의 84.2%를 단위 하나로 찾음 |
-| `models/expanded-3498-e60-20261104/` | 기본 모델: 3,498단위로 학습한 공통 LoRA(`adapter_*`) + 두 Head(`heads.pt`) + 설정·학습 수(`joint.json`) |
+| `models/expanded-3498-factual-expiry-v2-20261105/` | 현재 기본 릴리스. 기존 가중치와 확률은 그대로, 날짜 안내와 간접 기한 부담을 구분하는 좁은 보정 |
+| `models/expanded-3498-e60-20261104/` | 보정 전 3,498단위 학습 모델. 전체 군집 비교의 기준 |
 | `model/` | 기존 530단위 학습 모델, 비교·복구용으로 보존 |
 
 ## 속성과 감성
@@ -47,7 +48,7 @@ python 5_classifier/train.py prepare --assume-complete --output 5_classifier/dat
 
 사람이 확인한 행은 `--supplement checked.jsonl`로 더합니다.
 
-2026-11-04 추가 자료: [AI 라벨 확장](../4_gold/expansion/README.md)으로 2,968단위를 더한 `data/gold-units-expanded-20261104.jsonl`(합계 3,498단위)이 있습니다. 초안과 다른 모델의 독립 검토를 거쳤으며 사람 검수 자료는 아닙니다. 합본으로 학습한 버전이 현재 기본 모델입니다. 다음 재학습도 데이터와 출력 폴더를 새 버전으로 지정합니다.
+2026-11-04 추가 자료: [AI 라벨 확장](../4_gold/expansion/README.md)으로 2,968단위를 더한 `data/gold-units-expanded-20261104.jsonl`(합계 3,498단위)이 있습니다. 초안과 독립 AI 검토를 거쳤으며 사람 검수 자료는 아닙니다. 현재 기본 릴리스도 이 학습 가중치를 사용합니다. 다음 재학습도 데이터와 출력 폴더를 새 버전으로 지정합니다.
 
 ```json
 {"unit":"가격이 비싸네요","review_id":"R001","product_id":"P001","aspects":["price"],"known_aspects":["price","freshness","packaging"],"aspect_sentiments":{"price":"NEG"},"aspect_source":"human","aspect_confirmed":true}
