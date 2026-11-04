@@ -1,0 +1,48 @@
+{
+  "complete": true,
+  "products": 539,
+  "reviews": 642172,
+  "units": 1373045,
+  "purchase_denominator": 458990,
+  "product_aspect_rows": 7007,
+  "expanded_counts_reconciled": true,
+  "transition_marginals_verified": true,
+  "purchase_change_churn_identities_verified": true,
+  "historical_baseline_replay_changed_assignments": 35,
+  "runner_sha256": "c547a4f2c354b57fc886f294e658b8be0af8eb7d524c4eb26b3f2cedc891bc5b",
+  "runner_git_commit": "8a8fd8be7eac1f055fb313bb4c72bedaa39a44cf",
+  "historical_batching_note": {
+    "annotation_change_commit": "b3cc352",
+    "historical_inputs": 26555,
+    "unique_text_inputs": 17703,
+    "repeated_text_types": 1817,
+    "repeated_types_with_aspect_score_variation": 482,
+    "repeated_types_with_sentiment_score_variation": 488,
+    "historical_max_same_text_aspect_probability_difference": 0.0345463,
+    "historical_max_same_text_sentiment_probability_difference": 0.0439379,
+    "cause_of_replay_label_differences_isolated": false
+  },
+  "tests": {
+    "command": "python -m pytest tests 3_kcelectra/test_rtd_core.py -q",
+    "passed": 95,
+    "warnings": 1
+  },
+  "independent_code_review": "No remaining Critical or Important findings after cache-provenance fix",
+  "human_gold_evaluation_on_full_corpus": false,
+  "full_baseline_clusters_refit": false,
+  "independent_artifact_review": "No Critical or Important findings; aggregates, all7007 expanded comparisons, marginals, churn, rankings, cases and topics independently verified",
+  "plot_visually_checked": true,
+  "checked_at": "2026-11-04T23:26:29.885781+09:00",
+  "output_sha256": {
+    "aspect-negative-comparison.png": "610a9fdbe4b10f293917de29f0e3e62c88d50c26faf96d234b32e22f0629b876",
+    "aspects.csv": "3b8e16366b19a4d940de1188beb6a95f9e43512d3ea359bc65b29d48300c5d98",
+    "changed-examples.jsonl": "f53094b0be156b7e2560b45d1d2e94ebe68511fe79a3123bc203abcf3d5fc87e",
+    "product-aspects.csv": "b3b34791de9f1410401a7ee49e23f0de9d39f5637ade1f604c8d0d4b02d54d8e",
+    "products.csv": "192fa687d284f0bd935f85c648efcee352c7064e42cff163b0e3d0425123536c",
+    "qualitative-cases.jsonl": "32039628f0b6c20f55c3216bc2913505a37577471a13e3f3d46752f8fcd16fa0",
+    "README.md": "75c03721ec759480c0410e520a008605cd89ef911b7d8e26104e6223674f7c93",
+    "summary.json": "fbd4b277d5a7276c55998e916f8e73e0c3f214f0e6c74ff0f60faa5e3d5c1c79",
+    "transitions.csv": "1d149d21586c4d9eb2c2db685fabba874fecbe05d6177929ae257ea73355dcf1"
+  },
+  "report_links_verified": true
+}
