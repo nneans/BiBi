@@ -35,6 +35,27 @@ def test_insufficient_data_and_noise_have_distinct_status(product_module):
     assert product_module.clustering_state(50, 2) == 'clustered'
 
 
+def test_topics_explicitly_use_supplied_sentence_transformer_backend(product_module, monkeypatch):
+    module = product_module
+    backend = object()
+    class Embedder:
+        def encode(self, docs, **kwargs):
+            return np.zeros((len(docs), 1024), dtype=np.float32)
+    embedder = Embedder()
+    def wrap(model):
+        assert model is embedder
+        return backend
+    class Topics:
+        def __init__(self, **kwargs):
+            assert kwargs['embedding_model'] is backend
+        def fit_transform(self, docs, embeddings):
+            return [0] * len(docs), None
+    monkeypatch.setattr(module, 'SentenceTransformerBackend', wrap, raising=False)
+    monkeypatch.setattr(module, 'BERTopic', Topics)
+    docs, labels, _, _, _ = module.topics_for({f'text{i}': 1 for i in range(50)}, embedder)
+    assert len(docs) == len(labels) == 50
+
+
 def test_product_report_uses_each_aspects_own_sentiment(product_module, monkeypatch, tmp_path):
     module = product_module
     monkeypatch.setattr(module, 'RESULTS_ROOT', tmp_path)

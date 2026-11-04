@@ -1,0 +1,24 @@
+{
+  "reference": "CPU float32 KURE, pinned revision",
+  "candidate": "CUDA float16 same KURE",
+  "sample_units": 32,
+  "minimum_embedding_cosine": 0.9999971389770508,
+  "mean_embedding_cosine": 0.9999985694885254,
+  "dimension": 1024,
+  "longest_source_review_characters": 5000,
+  "worst_case_tokens": 3334,
+  "selected_batch_size": 4,
+  "cuda_memory_fraction_cap": 0.14,
+  "trials": [
+    {
+      "batch_size": 8,
+      "passed": false
+    },
+    {
+      "batch_size": 4,
+      "passed": true,
+      "peak_allocated_MiB": 1377.876953125,
+      "peak_reserved_MiB": 1638.0
+    }
+  ]
+}

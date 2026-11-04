@@ -40,6 +40,7 @@ import pyarrow.compute as pc  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
 import torch  # noqa: E402
 from bertopic import BERTopic  # noqa: E402
+from bertopic.backend._sentencetransformers import SentenceTransformerBackend  # noqa: E402
 from hdbscan import HDBSCAN  # noqa: E402
 from kiwipiepy import Kiwi  # noqa: E402
 from sentence_transformers import SentenceTransformer  # noqa: E402
@@ -153,7 +154,7 @@ def topics_for(texts_with_counts, embedder):
     emb = embedder.encode(docs, batch_size=128, normalize_embeddings=True, show_progress_bar=False)
     size = max(15, round(0.01 * len(docs)))
     model = BERTopic(
-        embedding_model=embedder,
+        embedding_model=SentenceTransformerBackend(embedder),
         umap_model=UMAP(n_neighbors=15, n_components=5, min_dist=0.0, metric='cosine', random_state=SEED),
         hdbscan_model=HDBSCAN(min_cluster_size=size, metric='euclidean', cluster_selection_method='eom', prediction_data=True),
         vectorizer_model=CountVectorizer(tokenizer=kiwi_tokens, lowercase=False, min_df=1, token_pattern=None),
