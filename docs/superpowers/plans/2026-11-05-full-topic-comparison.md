@@ -10,7 +10,7 @@
 - [x] Run full baseline clustering persistently with the same capped shared GPU and pinned embedding revision; leave other jobs running.
 - [x] Validate all539 outputs, source spans/purchase IDs and exact paired unit alignment; reconcile classification counts with the previous baseline replay.
 - [x] Test topic overlap accounting, then compare named groups/noise/insufficient data and cross-aspect complaint movement with source examples.
-- [ ] Review artifacts and interpretation, publish full results and comparison to GitHub, verify remote files and LFS availability.
+- [x] Review artifacts and interpretation, publish full results and comparison to GitHub, verify remote files and LFS availability.
 
 Comparison constraints: NEG only for complaint themes; also regenerate POS buckets through the unchanged full pipeline. Do not interpret an unmatched cluster as a genuinely new customer issue. Cluster count depends on bucket size and density; use explicit shared-unit/purchase counts and representative wording. Multi-aspect edge counts overlap; do not sum them as unique reviews. Thresholds remain uncalibrated; no human full-corpus ground truth exists.
 
@@ -25,3 +25,5 @@ Full baseline finished01:46:27KST exit0:539 products/642172 reviews/1373045 unit
 Preuploader handed off to bulk git-lfs pushes after inference; all539 objects5259377785bytes were checked against paired source SHA256 and confirmed available from authenticated LFS download-batch metadata at01:53KST. No signed URLs/credentials are saved. Final fresh artifact review and normal remote branch publication remain.
 
 Final independent artifact review found no Critical/Important issues: totals/percentages,7007 zero deltas,10188 unique reassignment units,8257 nodes,24 full-context cases and both diagrams verified. Git index byte audit passes558 regular frozen files and539 LFS pointers. Repo remains private with push permission. Payload is ready for normal main publication.
+
+Publication complete: payload7c57bce084684d71f88f286c6d9016a57d02a025 reached remote main. Authenticated GitHub tree/content verification at02:14KST confirms539 old reports+539 old unit pointers, preserved539 expanded reports, topic summary1095→598 and10188 unique reassigned units, and expanded active default. Committed558 regular frozen files and539 LFS pointers exactly match validated working bytes. All539 LFS download objects were verified available. No required task remains.
