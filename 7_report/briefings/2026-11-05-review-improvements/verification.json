@@ -100,6 +100,11 @@
     "local_markdown_links_verified": 57,
     "fresh_test_scores_recomputed": true,
     "reused_test_scores_recomputed": true,
-    "remote_publication": "pending"
+    "remote_publication": "verified"
+  },
+  "publication": {
+    "payload_commit": "88a0c7cb84add459f4e877e67ed588daa67de89d",
+    "remote_tree_paths_verified": 68,
+    "html_pdf_download_bytes_match": true
   }
 }
