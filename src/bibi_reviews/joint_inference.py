@@ -28,9 +28,11 @@ def annotate_units(rows, model):
     """Per unit: the aspects it mentions and each one's own sentiment (REVIEW when unsure or untrained)."""
     if not rows:
         return []
-    scores = model.predict([r['unit'] for r in rows])
+    # The classifier only sees unit text; repeated text shares scores, never review identity.
+    text_index = {text: i for i, text in enumerate(dict.fromkeys(r['unit'] for r in rows))}
+    scores = model.predict(list(text_index))
     labels, states = model.info['aspect_labels'], model.info['sentiment_labels']
-    expected = {'aspect': (len(rows), len(labels)), 'sentiment': (len(rows), len(labels), len(states))}
+    expected = {'aspect': (len(text_index), len(labels)), 'sentiment': (len(text_index), len(labels), len(states))}
     for key, shape in expected.items():
         values = scores[key]
         if values.shape != shape or not np.isfinite(values).all() or (values < 0).any() or (values > 1).any():
@@ -48,7 +50,9 @@ def annotate_units(rows, model):
     if not 0 <= threshold <= 1 or not 0 <= polarity_threshold <= 1:
         raise ValueError('Invalid prediction thresholds')
     result = []
-    for row, a, s in zip(rows, scores['aspect'], scores['sentiment']):
+    for row in rows:
+        i = text_index[row['unit']]
+        a, s = scores['aspect'][i], scores['sentiment'][i]
         selected = [j for j, value in enumerate(a) if supported[j] and value >= threshold]
         sentiments, details = {}, []
         for j in selected:

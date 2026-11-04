@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "count_basis": "purchases_with_review_in_each_period",
+  "generated_at": "2026-11-04T16:49:37.679745+09:00",
+  "analysed_products": 1,
+  "source_products": 539,
+  "source_reviews": 642172,
+  "prediction_reviews": 12954,
+  "sources": [
+    {
+      "report": "6_analysis\\results\\8b1321147cb9\\296889036\\report.json",
+      "report_version": 3,
+      "checkpoint_id": "8b1321147cb923d74711ed614e87ba8d1b542832d24ff6441187611095b246e4",
+      "units": 26555,
+      "unassigned_units": 5283,
+      "units_sha256": "7b33aa91bc19262950c573bdbb260de6c6d27f103bcb0dccb88ecc50d2240294",
+      "report_sha256": "b00e9daebdc53a5037f3d7ac779dc4ac529b8e91d5db71a3a262179ea7a9ffd8"
+    }
+  ],
+  "reviews_sha256": "0509f0429f8f7813f1c6ca41b9540a6e85d8dec7afe0441c8b2b628fe010aa99",
+  "links_sha256": "0eb7c68381cf192fa93dfe1651c99312aac016317a139880c73489c7ec19307e",
+  "exporter_sha256": "613ff348be7b468f45adebb1d712168781950a9019dde1952d6100e662b36d74",
+  "human_test": {
+    "saved_rows": 240,
+    "distinct_answered": 134,
+    "total": 400,
+    "remaining": 266,
+    "sentiments": {
+      "POS": 93,
+      "NEG": 11,
+      "NONE": 30
+    }
+  },
+  "limitations": [
+    "Model predictions and topics are not human-verified; scores are uncalibrated.",
+    "Recent window is the last three calendar months ending at each product observation end; last month may be partial.",
+    "Cross-period purchase overlap prevents independent significance testing. Changes remain descriptive.",
+    "Purchase IDs are derived review groups, including exact-text copy merging; they are not verified orders.",
+    "Missing predictions are not zero complaints; absent follow-up mention is not a sentiment judgment.",
+    "CSV formula-like text is prefixed with an apostrophe for safe spreadsheet opening."
+  ]
+}

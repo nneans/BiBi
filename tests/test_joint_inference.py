@@ -31,6 +31,21 @@ def test_one_unit_can_be_positive_freshness_and_negative_price():
     assert all(r['units'] == 2 and r['reviews'] == 1 and r['purchases'] == 1 for r in totals)
 
 
+def test_repeated_text_is_inferred_once_without_merging_reviews():
+    class CountingModel(AspectModel):
+        def predict(self, texts):
+            assert texts == ['first', 'second']
+            scores = super().predict(texts)
+            scores['aspect'][0, 0] = .1
+            return scores
+    rows = [{'unit': text, 'review_id': str(i), 'product_id': 'p'}
+            for i, text in enumerate(['first', 'second', 'first'])]
+    result = annotate_units(rows, CountingModel())
+    assert [r['review_id'] for r in result] == ['0', '1', '2']
+    assert result[0]['aspect_sentiments'] == result[2]['aspect_sentiments'] == {'price': 'NEG'}
+    assert result[1]['aspect_sentiments'] == {'freshness': 'POS', 'price': 'NEG'}
+
+
 def test_low_scores_and_untrained_states_are_review_not_none():
     model = AspectModel()
     model.info = {**model.info, 'sentiment_threshold': .99}

@@ -32,7 +32,7 @@ def folds_by_review(rows, k, seed):
 def prf(tp, fp, fn):
     p = tp / (tp + fp) if tp + fp else None
     r = tp / (tp + fn) if tp + fn else None
-    f = 2 * p * r / (p + r) if p and r else (0. if p is not None and r is not None else None)
+    f = 2 * tp / (2 * tp + fp + fn) if 2 * tp + fp + fn else None
     return {'precision': p, 'recall': r, 'f1': f, 'tp': tp, 'fp': fp, 'fn': fn}
 
 

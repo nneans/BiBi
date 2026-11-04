@@ -18,12 +18,12 @@
         "fp": 2,
         "fn": 482
       },
-      "aspect_macro_f1": 0.02484472049689441,
+      "aspect_macro_f1": 0.0019111323459149545,
       "aspect": {
         "taste": {
           "precision": 0.5,
           "recall": 0.012738853503184714,
-          "f1": 0.02484472049689441,
+          "f1": 0.024844720496894408,
           "tp": 2,
           "fp": 2,
           "fn": 155
@@ -31,7 +31,7 @@
         "freshness": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 12
@@ -39,7 +39,7 @@
         "quality": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 37
@@ -47,7 +47,7 @@
         "delivery": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 20
@@ -55,7 +55,7 @@
         "packaging": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 24
@@ -63,7 +63,7 @@
         "price": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 37
@@ -71,7 +71,7 @@
         "quantity": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 38
@@ -79,7 +79,7 @@
         "texture": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 27
@@ -87,7 +87,7 @@
         "ingredient_composition": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 16
@@ -95,7 +95,7 @@
         "cooking_convenience": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 11
@@ -103,7 +103,7 @@
         "cooking_result": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 4
@@ -111,7 +111,7 @@
         "description_match": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 10
@@ -119,7 +119,7 @@
         "overall_satisfaction": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 91
@@ -145,7 +145,7 @@
         "fp": 14,
         "fn": 435
       },
-      "aspect_macro_f1": 0.44545454545454544,
+      "aspect_macro_f1": 0.03426573426573427,
       "aspect": {
         "taste": {
           "precision": 0.7777777777777778,
@@ -158,7 +158,7 @@
         "freshness": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 12
@@ -166,7 +166,7 @@
         "quality": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 37
@@ -174,7 +174,7 @@
         "delivery": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 20
@@ -182,7 +182,7 @@
         "packaging": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 24
@@ -190,7 +190,7 @@
         "price": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 37
@@ -198,7 +198,7 @@
         "quantity": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 38
@@ -206,7 +206,7 @@
         "texture": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 27
@@ -214,7 +214,7 @@
         "ingredient_composition": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 16
@@ -222,7 +222,7 @@
         "cooking_convenience": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 11
@@ -230,7 +230,7 @@
         "cooking_result": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 4
@@ -238,7 +238,7 @@
         "description_match": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 10
@@ -246,7 +246,7 @@
         "overall_satisfaction": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 91
@@ -272,12 +272,12 @@
         "fp": 22,
         "fn": 371
       },
-      "aspect_macro_f1": 0.2370651163166789,
+      "aspect_macro_f1": 0.09117889089103036,
       "aspect": {
         "taste": {
           "precision": 0.8253968253968254,
           "recall": 0.6624203821656051,
-          "f1": 0.7349823321554769,
+          "f1": 0.734982332155477,
           "tp": 104,
           "fp": 22,
           "fn": 53
@@ -285,7 +285,7 @@
         "freshness": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 12
@@ -293,7 +293,7 @@
         "quality": {
           "precision": 1.0,
           "recall": 0.02702702702702703,
-          "f1": 0.052631578947368425,
+          "f1": 0.05263157894736842,
           "tp": 1,
           "fp": 0,
           "fn": 36
@@ -309,7 +309,7 @@
         "packaging": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 24
@@ -317,7 +317,7 @@
         "price": {
           "precision": 1.0,
           "recall": 0.02702702702702703,
-          "f1": 0.052631578947368425,
+          "f1": 0.05263157894736842,
           "tp": 1,
           "fp": 0,
           "fn": 36
@@ -325,7 +325,7 @@
         "quantity": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 38
@@ -333,7 +333,7 @@
         "texture": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 27
@@ -341,7 +341,7 @@
         "ingredient_composition": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 16
@@ -349,7 +349,7 @@
         "cooking_convenience": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 11
@@ -357,7 +357,7 @@
         "cooking_result": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 4
@@ -365,7 +365,7 @@
         "description_match": {
           "precision": null,
           "recall": 0.0,
-          "f1": null,
+          "f1": 0.0,
           "tp": 0,
           "fp": 0,
           "fn": 10
@@ -390,5 +390,7 @@
         "fn": 371
       }
     }
-  }
+  },
+  "score_version": 2,
+  "score_correction": "F1 recomputed from saved TP/FP/FN on 2026-11-04; no model retraining"
 }

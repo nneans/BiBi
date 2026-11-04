@@ -1,0 +1,516 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>BiBi 불만 현황</title>
+<style>body{font:15px/1.6 system-ui;margin:32px;color:#172936}table{border-collapse:collapse;font-size:13px}
+td,th{padding:8px;border:1px solid #d5dfe6;text-align:left}th{background:#eaf2f6}.scroll{overflow:auto}
+.note{padding:16px;background:#fff4dc}a{color:#176084}h1{margin-bottom:8px}</style>
+<h1>상품·속성별 불만 현황</h1><p>텍스트 분석 1 / 539개 상품.
+예측이 없는 상품은 불만 0건으로 해석하지 않습니다.</p>
+<p class="note">자동 분류 결과이며 원문 검수가 필요합니다. 분모는 해당 기간에 리뷰를 남긴 구매 묶음입니다.
+최근은 상품의 마지막 관측 월까지 3개 달력 월이며 마지막 월은 부분 기간일 수 있습니다.
+같은 구매가 이전·최근에 모두 있으면 독립 검정을 보류합니다. 아래 증감은 원인을 입증하지 않습니다.
+0건도 모델의 미검출이며 불만 없음의 증거가 아닙니다. 특히 조리 편의는 부정 학습 정답이 0개입니다.</p>
+<p><a href="aspects.csv">aspects</a> · <a href="monthly.csv">monthly</a> · <a href="evidence.csv">evidence</a> · <a href="followup_transitions.csv">followup_transitions</a> · <a href="coverage.csv">coverage</a> · <a href="summary.json">집계 기준·출처·검수 진척</a></p>
+<div class="scroll"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>상품</th>
+      <th>속성</th>
+      <th>전체 구매 묶음</th>
+      <th>부정 구매 묶음</th>
+      <th>전체 대비 부정 %</th>
+      <th>이전 부정</th>
+      <th>이전 분모</th>
+      <th>최근 부정</th>
+      <th>최근 분모</th>
+      <th>증감 %p</th>
+      <th>4~5점 내 부정</th>
+      <th>검정 상태</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>모짜렐라 맘스터치 치즈스틱 1kg 간편한 에어프라이어요리</td>
+      <td>맛·냄새</td>
+      <td>9307</td>
+      <td>743</td>
+      <td>7.98</td>
+      <td>722</td>
+      <td>8937</td>
+      <td>22</td>
+      <td>456</td>
+      <td>-3.25</td>
+      <td>549</td>
+      <td>overlapping_purchases</td>
+    </tr>
+    <tr>
+      <td>모짜렐라 맘스터치 치즈스틱 1kg 간편한 에어프라이어요리</td>
+      <td>종합 만족</td>
+      <td>9307</td>
+      <td>501</td>
+      <td>5.38</td>
+      <td>480</td>
+      <td>8937</td>
+      <td>21</td>
+      <td>456</td>
+      <td>-0.77</td>
+      <td>363</td>
+      <td>overlapping_purchases</td>
+    </tr>
+    <tr>
+      <td>모짜렐라 맘스터치 치즈스틱 1kg 간편한 에어프라이어요리</td>
+      <td>재료 구성·비율</td>
+      <td>9307</td>
+      <td>483</td>
+      <td>5.19</td>
+      <td>463</td>
+      <td>8937</td>
+      <td>20</td>
+      <td>456</td>
+      <td>-0.79</td>
+      <td>381</td>
+      <td>overlapping_purchases</td>
+    </tr>
+    <tr>
+      <td>모짜렐라 맘스터치 치즈스틱 1kg 간편한 에어프라이어요리</td>
+      <td>식감·물성</td>
+      <td>9307</td>
+      <td>355</td>
+      <td>3.81</td>
+      <td>345</td>
+      <td>8937</td>
+      <td>10</td>
+      <td>456</td>
+      <td>-1.67</td>
+      <td>284</td>
+      <td>overlapping_purchases</td>
+    </tr>
+    <tr>
+      <td>모짜렐라 맘스터치 치즈스틱 1kg 간편한 에어프라이어요리</td>
+      <td>제품 상태·하자</td>
+      <td>9307</td>
+      <td>187</td>
+      <td>2.01</td>
+      <td>183</td>
+      <td>8937</td>
+      <td>4</td>
+      <td>456</td>
+      <td>-1.17</td>
+      <td>159</td>
+      <td>overlapping_purchases</td>
+    </tr>
+    <tr>
+      <td>모짜렐라 맘스터치 치즈스틱 1kg 간편한 에어프라이어요리</td>
+      <td>포장</td>
+      <td>9307</td>
+      <td>120</td>
+      <td>1.29</td>
+      <td>115</td>
+      <td>8937</td>
+      <td>5</td>
+      <td>456</td>
+      <td>-0.19</td>
+      <td>104</td>
+      <td>overlapping_purchases</td>
+    </tr>
+    <tr>
+      <td>모짜렐라 맘스터치 치즈스틱 1kg 간편한 에어프라이어요리</td>
+      <td>가격·가성비</td>
+      <td>9307</td>
+      <td>105</td>
+      <td>1.13</td>
+      <td>97</td>
+      <td>8937</td>
+      <td>8</td>
+      <td>456</td>
+      <td>0.67</td>
+      <td>95</td>
+      <td>overlapping_purchases</td>
+    </tr>
+    <tr>
+      <td>모짜렐라 맘스터치 치즈스틱 1kg 간편한 에어프라이어요리</td>
+      <td>설명과 실제의 일치</td>
+      <td>9307</td>
+      <td>102</td>
+      <td>1.10</td>
+      <td>98</td>
+      <td>8937</td>
+      <td>4</td>
+      <td>456</td>
+      <td>-0.22</td>
+      <td>78</td>
+      <td>overlapping_purchases</td>
+    </tr>
+    <tr>
+      <td>모짜렐라 맘스터치 치즈스틱 1kg 간편한 에어프라이어요리</td>
+      <td>총량·크기</td>
+      <td>9307</td>
+      <td>94</td>
+      <td>1.01</td>
+      <td>88</td>
+      <td>8937</td>
+      <td>6</td>
+      <td>456</td>
+      <td>0.33</td>
+      <td>83</td>
+      <td>overlapping_purchases</td>
+    </tr>
+    <tr>
+      <td>모짜렐라 맘스터치 치즈스틱 1kg 간편한 에어프라이어요리</td>
+      <td>조리 결과·적합성</td>
+      <td>9307</td>
+      <td>10</td>
+      <td>0.11</td>
+      <td>10</td>
+      <td>8937</td>
+      <td>0</td>
+      <td>456</td>
+      <td>-0.11</td>
+      <td>5</td>
+      <td>overlapping_purchases</td>
+    </tr>
+    <tr>
+      <td>모짜렐라 맘스터치 치즈스틱 1kg 간편한 에어프라이어요리</td>
+      <td>배송</td>
+      <td>9307</td>
+      <td>9</td>
+      <td>0.10</td>
+      <td>7</td>
+      <td>8937</td>
+      <td>2</td>
+      <td>456</td>
+      <td>0.36</td>
+      <td>9</td>
+      <td>overlapping_purchases</td>
+    </tr>
+    <tr>
+      <td>모짜렐라 맘스터치 치즈스틱 1kg 간편한 에어프라이어요리</td>
+      <td>신선도</td>
+      <td>9307</td>
+      <td>4</td>
+      <td>0.04</td>
+      <td>4</td>
+      <td>8937</td>
+      <td>0</td>
+      <td>456</td>
+      <td>-0.04</td>
+      <td>2</td>
+      <td>overlapping_purchases</td>
+    </tr>
+    <tr>
+      <td>모짜렐라 맘스터치 치즈스틱 1kg 간편한 에어프라이어요리</td>
+      <td>조리 편의</td>
+      <td>9307</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>8937</td>
+      <td>0</td>
+      <td>456</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>overlapping_purchases</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>검수할 원문 예시</h2><p>속성별 문장 ID 순으로 최대 3개. 전체 부정 예측과 원 리뷰는 evidence.csv에 있습니다.</p>
+<div class="scroll"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>aspect_name</th>
+      <th>rating</th>
+      <th>month</th>
+      <th>unit</th>
+      <th>review_id</th>
+      <th>verification</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>맛·냄새</td>
+      <td>5</td>
+      <td>2025-04</td>
+      <td>눅눅한 느낌이라 에어프라이기나 후라이팬에 데워 먹어야 더 맛있을것같아요.</td>
+      <td>4694830672</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>식감·물성</td>
+      <td>5</td>
+      <td>2025-04</td>
+      <td>눅눅한 느낌이라 에어프라이기나 후라이팬에 데워 먹어야 더 맛있을것같아요.</td>
+      <td>4694830672</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>종합 만족</td>
+      <td>5</td>
+      <td>2025-10</td>
+      <td>치즈볼은. 순삭이라 사진을못찍음ㅡ</td>
+      <td>4817637584</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>맛·냄새</td>
+      <td>4</td>
+      <td>2026-03</td>
+      <td>찝찝해요</td>
+      <td>4932550916</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>맛·냄새</td>
+      <td>3</td>
+      <td>2025-09</td>
+      <td>이건정말 맛없어요</td>
+      <td>4799530055</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>재료 구성·비율</td>
+      <td>4</td>
+      <td>2026-02</td>
+      <td>이거 기름 많이 두르고</td>
+      <td>4912697933</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>식감·물성</td>
+      <td>5</td>
+      <td>2025-12</td>
+      <td>간이 약간 싱거움정도 있지만</td>
+      <td>4858716586</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>가격·가성비</td>
+      <td>5</td>
+      <td>2026-01</td>
+      <td>맘스터치가서 먹이다가 돈과 시간을 아끼기위해 구매했습니다.</td>
+      <td>4884861276</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>재료 구성·비율</td>
+      <td>4</td>
+      <td>2026-02</td>
+      <td>치즈가 많지 않아서..</td>
+      <td>4908158228</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>종합 만족</td>
+      <td>5</td>
+      <td>2025-10</td>
+      <td>왜 금방 업어지는지ㅜㅜ</td>
+      <td>4823089365</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>종합 만족</td>
+      <td>5</td>
+      <td>2026-02</td>
+      <td>, 생각보다 만족스럽지는 않았어요.</td>
+      <td>4912990384</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>식감·물성</td>
+      <td>5</td>
+      <td>2026-03</td>
+      <td>기름에 튀기면 더 바삭하긴 한데</td>
+      <td>4920550522</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>포장</td>
+      <td>4</td>
+      <td>2026-02</td>
+      <td>공기가 부풀어서 봉지가 빵빵해요.</td>
+      <td>4912965479</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>재료 구성·비율</td>
+      <td>5</td>
+      <td>2026-01</td>
+      <td>치즈가 안늘어나지만</td>
+      <td>4884534104</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>포장</td>
+      <td>5</td>
+      <td>2026-03</td>
+      <td>녹아서왔어요ㅠㅠ</td>
+      <td>4932339085</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>제품 상태·하자</td>
+      <td>5</td>
+      <td>2026-03</td>
+      <td>녹아서왔어요ㅠㅠ</td>
+      <td>4932339085</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>포장</td>
+      <td>4</td>
+      <td>2026-01</td>
+      <td>살짝 녹아오긴 했는데</td>
+      <td>4881920786</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>제품 상태·하자</td>
+      <td>4</td>
+      <td>2026-01</td>
+      <td>살짝 녹아오긴 했는데</td>
+      <td>4881920786</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>설명과 실제의 일치</td>
+      <td>5</td>
+      <td>2026-03</td>
+      <td>맛있는게 에프에는 안되는지 사용설명서에 에프조리법은 안나와있어서 궁금해요.</td>
+      <td>4940491265</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>총량·크기</td>
+      <td>4</td>
+      <td>2026-03</td>
+      <td>햄버거 가게에 파는 것보다 얇아서 치즈가 적게 씹히고</td>
+      <td>4938010963</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>제품 상태·하자</td>
+      <td>5</td>
+      <td>2025-06</td>
+      <td>치즈도 터지구 살짝 딱딱?</td>
+      <td>4735216547</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>가격·가성비</td>
+      <td>5</td>
+      <td>2026-05</td>
+      <td>비싸서 많이 못먹는데</td>
+      <td>4979968535</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>가격·가성비</td>
+      <td>5</td>
+      <td>2026-02</td>
+      <td>가격은 저렴하나 개인적으로 밀가루맛이 좀 많이나는거 같아요</td>
+      <td>4911402804</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>총량·크기</td>
+      <td>5</td>
+      <td>2026-03</td>
+      <td>한 번 튀기기 시작하면 생각보다 금방 줄어들어요</td>
+      <td>4920550752</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>총량·크기</td>
+      <td>5</td>
+      <td>2026-03</td>
+      <td>한 번 튀기기 시작하면 생각보다 금방 줄어들어요</td>
+      <td>4920550522</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>설명과 실제의 일치</td>
+      <td>3</td>
+      <td>2026-08</td>
+      <td>맘스터치라고 써있는 이유는??</td>
+      <td>5045009659</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>설명과 실제의 일치</td>
+      <td>4</td>
+      <td>2026-01</td>
+      <td>슈스트링 사려다가 소금간 되있는 레귤러로 사봤어요.</td>
+      <td>4885048530</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>신선도</td>
+      <td>1</td>
+      <td>2026-03</td>
+      <td>주문,\n에프\n된다해서 주문\n에프 돌리니 맛이 없음</td>
+      <td>4920654034</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>조리 결과·적합성</td>
+      <td>1</td>
+      <td>2026-03</td>
+      <td>주문,\n에프\n된다해서 주문\n에프 돌리니 맛이 없음</td>
+      <td>4920654034</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>조리 결과·적합성</td>
+      <td>3</td>
+      <td>2026-01</td>
+      <td>에프에돌리면맛없구 기름으로튀겨야지맛있어요</td>
+      <td>4886617561</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>조리 결과·적합성</td>
+      <td>3</td>
+      <td>2026-03</td>
+      <td>뭔가 부족한 느낌 기름에 튀겨야 하나봐여.</td>
+      <td>4923677409</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>배송</td>
+      <td>5</td>
+      <td>2026-01</td>
+      <td>배송은 어제주문해서 오늘받았어요.</td>
+      <td>4896157439</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>신선도</td>
+      <td>3</td>
+      <td>2026-04</td>
+      <td>,, 그때마다 확인한 치즈 상태가 씹었을 때 끊기기만 하지 늘어나진 않네요..</td>
+      <td>4954215208</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>배송</td>
+      <td>5</td>
+      <td>2026-09</td>
+      <td>택배가 늦게 도착했는데</td>
+      <td>5067020568</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>신선도</td>
+      <td>5</td>
+      <td>2025-07</td>
+      <td>오븐에구워서실패ㅋ에어프라이에해야할듯</td>
+      <td>4760267151</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+    <tr>
+      <td>배송</td>
+      <td>5</td>
+      <td>2026-02</td>
+      <td>, 1시간도 아니 30분도 안돼서 배송이 시작되더니 다음 날 오전에 택배를 받았어요.</td>
+      <td>4917061841</td>
+      <td>model_prediction_not_human_verified</td>
+    </tr>
+  </tbody>
+</table></div></html>
