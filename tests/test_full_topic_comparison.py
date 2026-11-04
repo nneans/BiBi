@@ -58,6 +58,7 @@ def test_topics_match_by_units_with_cross_aspect_and_noise_preserved(topic_compa
     edges = [r for r in result['edges'] if r['old_node']!='NO_NEG' and r['new_node']!='NO_NEG']
     ingredient = next(r for r in edges if r['old_aspect']=='ingredient')
     assert ingredient['shared_units']==2 and ingredient['shared_unit_purchases']==1
+    assert ingredient['reassigned_units']==2
     assert ingredient['unit_jaccard']==ingredient['purchase_jaccard']==1
     taste_to_texture = next(r for r in edges if r['old_aspect']=='taste' and r['new_aspect']=='texture')
     assert taste_to_texture['unit_jaccard']==pytest.approx(1/3)
@@ -89,3 +90,31 @@ def test_positive_group_validation_does_not_turn_no_neg_into_unassigned(topic_co
     a['buckets']['taste|POS']['groups'][0]['voices']=2
     with pytest.raises(ValueError,match='membership'):
         topic_comparison.compare_product(a,b,old,new,['ingredient','taste','texture','cooking'])
+
+
+@pytest.mark.parametrize('after_aspects,target,expected', [
+    (['ingredient','taste'],'taste','both_aspects_retained_units'),
+    (['taste'],'taste','source_removed_target_retained_units'),
+    (['ingredient','texture'],'texture','source_retained_target_added_units'),
+    (['texture'],'texture','reassigned_units'),
+])
+def test_cross_aspect_links_distinguish_retained_removed_added_and_reassigned(topic_comparison,after_aspects,target,expected):
+    a,b,old,_ = fixture_pair()
+    before=old[1]
+    after={**before,'checkpoint_id':'new','aspect_sentiments':dict.fromkeys(after_aspects,'NEG'),
+           'groups':{aspect:9+i for i,aspect in enumerate(after_aspects)},'group_status':dict.fromkeys(after_aspects,'clustered')}
+    def report(checkpoint,groups):
+        return {'product_id':'p','product_name':'product','reviews':1,'voices':1,'units':1,
+                'joint_model':{'checkpoint_id':checkpoint},'buckets':{
+                    aspect+'|NEG':{'aspect':aspect,'label':'NEG','clustering_status':'clustered',
+                        'groups':[{'topic':topic,'units':1,'voices':1,'unique_texts':1,
+                                   'keywords':[],'representative':[],'top_texts':[]}]}
+                    for aspect,topic in groups.items()}}
+    result=topic_comparison.compare_product(report('old',before['groups']),report('new',after['groups']),
+                                              [before],[after],['ingredient','taste','texture'])
+    selected=next(e for e in result['edges'] if e['old_aspect']=='ingredient' and e['new_aspect']==target)
+    assert selected[expected]==1
+    cross=[e for e in result['edges'] if e['old_aspect']!=e['new_aspect']]
+    if expected=='both_aspects_retained_units':
+        assert all(e['reassigned_units']==0 and e['both_aspects_retained_units']==1 for e in cross)
+        assert result['metrics']['units_with_negative_aspect_reassignment']==0

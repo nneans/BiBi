@@ -12,6 +12,8 @@ from bibi_reviews import paths
 from compare_full_predictions import sha, write_csv, write_json
 
 NO_NEG = 'NO_NEG'
+EDGE_TRANSITIONS = ['same_aspect_units', 'reassigned_units', 'source_removed_target_retained_units',
+                    'source_retained_target_added_units', 'both_aspects_retained_units', 'no_negative_endpoint_units']
 
 
 def topic_nodes(report, side, label='NEG'):
@@ -52,7 +54,8 @@ def compare_product(old_report, new_report, old_rows, new_rows, labels):
     negative_ids = {s: set() for s in nodes}
     negative_voices = {s: set() for s in nodes}
     negative_reviews = {s: set() for s in nodes}
-    metrics = Counter(reviews=old_report['reviews'], purchases=old_report['voices'], units=0, changed_units=0)
+    metrics = Counter(reviews=old_report['reviews'], purchases=old_report['voices'], units=0, changed_units=0,
+                      units_with_negative_aspect_reassignment=0)
     identity_fields = ['unit_id', 'product_id', 'review_id', 'voice', 'month', 'unit', 'start', 'end',
                        'analysis_text', 'review_text', 'offset_basis']
     for line_number, pair in enumerate(zip_longest(old_rows, new_rows), 1):
@@ -104,16 +107,36 @@ def compare_product(old_report, new_report, old_rows, new_rows, labels):
                 negative_reviews[side].add(row['review_id'])
         if not selected['old'] and not selected['new']:
             continue
+        reassigned = False
         for old_id in selected['old'] or [NO_NEG]:
             for new_id in selected['new'] or [NO_NEG]:
                 key = (old_id, new_id)
-                edge = edges.setdefault(key, {'shared_units': 0, '_voices': set(),
-                    '_example': {'product_id': product, 'old_node': old_id, 'new_node': new_id,
-                                 'unit_line': line_number, 'unit_id': before['unit_id'],
-                                 'review_id': before['review_id'], 'voice': before['voice'], 'unit': before['unit'],
-                                 'old_opinions': before['aspect_sentiments'], 'new_opinions': after['aspect_sentiments']}})
+                example = {'product_id': product, 'old_node': old_id, 'new_node': new_id,
+                           'unit_line': line_number, 'unit_id': before['unit_id'], 'review_id': before['review_id'],
+                           'voice': before['voice'], 'unit': before['unit'],
+                           'old_opinions': before['aspect_sentiments'], 'new_opinions': after['aspect_sentiments']}
+                edge = edges.setdefault(key, {'shared_units': 0, '_voices': set(), '_example': example,
+                    '_transitions': dict.fromkeys(EDGE_TRANSITIONS, 0), '_reassigned_voices': set(), '_reassigned_example': None})
                 edge['shared_units'] += 1
                 edge['_voices'].add(before['voice'])
+                a, b = by_id.get(old_id), by_id.get(new_id)
+                if not a or not b:
+                    transition = 'no_negative_endpoint_units'
+                elif a['aspect'] == b['aspect']:
+                    transition = 'same_aspect_units'
+                else:
+                    removed = after['aspect_sentiments'].get(a['aspect']) != 'NEG'
+                    added = before['aspect_sentiments'].get(b['aspect']) != 'NEG'
+                    transition = ('reassigned_units' if removed and added
+                                  else 'source_removed_target_retained_units' if removed
+                                  else 'source_retained_target_added_units' if added else 'both_aspects_retained_units')
+                edge['_transitions'][transition] += 1
+                if transition == 'reassigned_units':
+                    reassigned = True
+                    edge['_reassigned_voices'].add(before['voice'])
+                    if edge['_reassigned_example'] is None:
+                        edge['_reassigned_example'] = example
+        metrics['units_with_negative_aspect_reassignment'] += reassigned
     if metrics['units'] != old_report['units']:
         raise ValueError('Paired unit coverage mismatch')
     public_nodes = []
@@ -129,10 +152,11 @@ def compare_product(old_report, new_report, old_rows, new_rows, labels):
         assert node['peer_fully_unassigned_units'] <= node['peer_no_negative_units']
         public_nodes.append({**{k: v for k, v in node.items() if not k.startswith('_')},
                              'units': actual[0], 'purchases': actual[1], 'reviews': len(node['_reviews']), 'unique_texts': actual[2]})
-    public_edges, examples = [], []
+    public_edges, examples, reassignment_examples = [], [], []
     for (old_id, new_id), edge in sorted(edges.items()):
         a, b = by_id.get(old_id), by_id.get(new_id)
         shared = edge['shared_units']
+        assert sum(edge['_transitions'].values()) == shared
         if a and b:
             assert shared == len(a['_units'] & b['_units'])
             purchase_intersection = len(a['_voices'] & b['_voices'])
@@ -148,6 +172,7 @@ def compare_product(old_report, new_report, old_rows, new_rows, labels):
             'old_status': a['group_status'] if a else NO_NEG, 'new_status': b['group_status'] if b else NO_NEG,
             'old_topic': a['topic'] if a else None, 'new_topic': b['topic'] if b else None,
             'shared_units': shared, 'shared_unit_purchases': len(edge['_voices']),
+            **edge['_transitions'], 'reassigned_purchases': len(edge['_reassigned_voices']),
             'old_group_units': len(a['_units']) if a else None, 'new_group_units': len(b['_units']) if b else None,
             'old_group_purchases': len(a['_voices']) if a else None, 'new_group_purchases': len(b['_voices']) if b else None,
             'old_unit_coverage': shared / len(a['_units']) if a else None,
@@ -156,6 +181,8 @@ def compare_product(old_report, new_report, old_rows, new_rows, labels):
             'example_unit_id': edge['_example']['unit_id'], 'example_review_id': edge['_example']['review_id'],
         })
         examples.append(edge['_example'])
+        if edge['_reassigned_example'] is not None:
+            reassignment_examples.append(edge['_reassigned_example'])
     aspect_rows = []
     for aspect in labels:
         row = {'product_id': product, 'product_name': old_report['product_name'], 'aspect': aspect, 'purchases': old_report['voices']}
@@ -178,7 +205,7 @@ def compare_product(old_report, new_report, old_rows, new_rows, labels):
             subset = [n for n in public_nodes if n['side'] == side and n['group_status'] == status]
             metrics[f'{side}_{status}_negative_groups'] = len(subset)
             metrics[f'{side}_{status}_negative_units'] = sum(n['units'] for n in subset)
-    return {'nodes': public_nodes, 'edges': public_edges, 'examples': examples,
+    return {'nodes': public_nodes, 'edges': public_edges, 'examples': examples, 'reassignment_examples': reassignment_examples,
             'product_aspects': aspect_rows, 'metrics': dict(metrics)}
 
 
@@ -213,6 +240,7 @@ def main(old_root, new_root, output):
     previous = {(r['product_id'], r['aspect']): r for r in table(paths.REPORT / 'complaints/results/2026-11-04-model-comparison/product-aspects.csv')}
     labels = [a['code'] for a in json.loads((paths.ROOT / 'configs/aspects.json').read_text(encoding='utf-8'))['aspects']]
     all_nodes, all_edges, all_examples, all_aspects, products, provenance, replay_deltas = [], [], [], [], [], [], []
+    all_reassignment_examples = []
     totals, all_named = Counter(), Counter()
     old_reports = {p.parent.name: p for p in old_root.glob('*/report.json')}
     new_reports = {p.parent.name: p for p in new_root.glob('*/report.json')}
@@ -244,6 +272,7 @@ def main(old_root, new_root, output):
             for bucket in report['buckets'].values():
                 all_named[f"{side}_{bucket['label']}"] += sum(g['topic'] >= 0 for g in bucket['groups'])
         all_nodes.extend(result['nodes']); all_edges.extend(result['edges']); all_examples.extend(result['examples'])
+        all_reassignment_examples.extend(result['reassignment_examples'])
         all_aspects.extend(result['product_aspects'])
         products.append({'product_id': product, 'product_name': a['product_name'], **result['metrics']})
         totals.update(result['metrics'])
@@ -258,6 +287,7 @@ def main(old_root, new_root, output):
     write_csv(output / 'products.csv', products)
     write_csv(output / 'baseline-replay-deltas.csv', replay_deltas)
     (output / 'edge-examples.jsonl').write_bytes((''.join(json.dumps(r, ensure_ascii=False)+'\n' for r in all_examples)).encode())
+    (output / 'reassignment-examples.jsonl').write_bytes((''.join(json.dumps(r, ensure_ascii=False)+'\n' for r in all_reassignment_examples)).encode())
     write_json(output / 'summary.json', {
         'generated_at': datetime.now().astimezone().isoformat(), 'products': len(products), 'totals': dict(totals),
         'all_named_groups': dict(all_named), 'topic_nodes': len(all_nodes), 'overlap_edges': len(all_edges),
@@ -270,6 +300,7 @@ def main(old_root, new_root, output):
         'limitations': ['Topics are per product/aspect/NEG; topic IDs are local to each fit.',
                         'Edges require an identical unit in both endpoint nodes; semantic equivalence is not inferred.',
                         'Multi-aspect Cartesian links overlap and cannot be summed as unique reviews.',
+                        'A cross-aspect link is not necessarily a move. Reassigned units require source NEG removal and target NEG addition; retained co-mentions and one-sided changes are separate.',
                         'Shared-unit purchases differ from full group purchase intersection/Jaccard.',
                         'NO_NEG means no strict NEG in that unit; it includes POS/NEUTRAL/NONE/MIXED/REVIEW and unassigned, not a positive judgment.',
                         'Noise and insufficient-data buckets are not named topics.',
