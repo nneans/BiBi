@@ -1,20 +1,20 @@
 {
-  "verified_at": "2026-11-05T03:15:35.8220693+09:00",
+  "remote_main_verified": true,
   "downloaded_artifacts_verified": [
     {
-      "bytes": 27523,
-      "file": "briefing.html",
-      "sha256": "f1e62ef102c6d623f567b8683a170c7b9e1801fc4efde0400ef5dd9c5124fc34"
+      "bytes": 22654,
+      "sha256": "07002857f841eab1ddff3654369ec2ec1c2e1449ab7ffcd1512ed8e25ef88dab",
+      "file": "briefing.html"
     },
     {
-      "bytes": 165711,
-      "file": "briefing.pdf",
-      "sha256": "e5a7051ee62988ae940c982aabf639db73131edc37f9321fd3c53a2766dd2ca6"
+      "bytes": 125835,
+      "sha256": "c1a0615cd9b24b177a91ea79ef3bd453a22c8ff448d85cdebe93df4f11211002",
+      "file": "briefing.pdf"
     }
   ],
+  "old_models_and_results": "Untouched in presentation-only revision; priorPPTX originals also unchanged",
   "remote": "https://github.com/nneans/BiBi",
-  "old_models_and_results": "Preserved; payload changes only new dated outputs, defaults, integration, tests and documentation",
-  "payload_commit": "88a0c7cb84add459f4e877e67ed588daa67de89d",
-  "remote_main_verified": true,
-  "changed_paths_verified": 68
+  "payload_commit": "98a87e258f3d12502d5f186c6aae7bc0c80ca00e",
+  "verified_at": "2026-11-05T09:20:00.0875627+09:00",
+  "changed_paths_verified": 6
 }

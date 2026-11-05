@@ -50,7 +50,12 @@
   "analytic_model_code_changed": false,
   "model_tests": "Not rerun; presentation-only revision. Previous code release passed119tests.",
   "visual_review": "All4full-resolutionPDFpages inspected by author and independent reviewer; noCritical/Important findings; no clipping/crowding",
-  "remote_publication": "pending",
+  "remote_publication": {
+    "status": "verified",
+    "payload_commit": "98a87e258f3d12502d5f186c6aae7bc0c80ca00e",
+    "remote_paths_verified": 6,
+    "html_pdf_download_bytes_match": true
+  },
   "independent_review": {
     "ready": true,
     "prior_deck_slides_checked": 13,
