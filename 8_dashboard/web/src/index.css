@@ -1,6 +1,29 @@
-/* Pretendard bundled whole: the dynamic subset fetched a new slice whenever unseen syllables appeared,
-   and each slice re-laid out the page. */
-@import "pretendard/dist/web/variable/pretendardvariable.css";
+/* 에이투지체 (A2Z, SIL OFL: public/fonts/a2z/OFL.txt), the four weights the page uses, each file whole
+   (all 11,172 Hangul syllables): a subset would fetch new slices for unseen syllables and re-lay out the page. */
+@font-face {
+  font-family: "A2Z";
+  src: url("/fonts/a2z/a2z-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "A2Z";
+  src: url("/fonts/a2z/a2z-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "A2Z";
+  src: url("/fonts/a2z/a2z-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "A2Z";
+  src: url("/fonts/a2z/a2z-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -11,7 +34,7 @@
 @theme {
   --font-*: initial;
   --font-sans:
-    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "A2Z", -apple-system, BlinkMacSystemFont,
     system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
   --breakpoint-*: initial;

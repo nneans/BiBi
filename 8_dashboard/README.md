@@ -189,4 +189,4 @@ python -m uvicorn api:app --app-dir 8_dashboard --port 8000
 | `web/src/components/layout/app-layout/` | 헤더(상품 검색)·사이드바 |
 | `web/src/lib/bibi.ts`, `lib/palette.ts`, `index.css`, `messages/ko.json` | API 타입·훅, 차트 색, 색 토큰, 화면 문구(한국어만) |
 
-색: 돌색 회색 바탕, 강조 청록 `#0E716B`, 칭찬 = 청록, 불만 = 주홍 `#E07444`(글자 `#B0461D`), 그라데이션·발광 없음. 글꼴 Pretendard Variable(빌드에 포함). 로고는 bbsusan.com 머리 로고의 비비 마크(`web/public/images/logo/bbsusan-*.svg`). 아직 없는 것: 로그인과 계정(직원에게 열기 전에 필요).
+색: 돌색 회색 바탕, 강조 청록 `#0E716B`, 칭찬 = 청록, 불만 = 주홍 `#E07444`(글자 `#B0461D`), 그라데이션·발광 없음. 글꼴 에이투지체(A2Z, SIL OFL, `web/public/fonts/a2z/`에 400·500·600·700 네 굵기, [눈누](https://noonnu.cc/font_page/1778)). 로고의 글자는 에이투지체 윤곽선으로 그려 넣음. 로고는 bbsusan.com 머리 로고의 비비 마크(`web/public/images/logo/bbsusan-*.svg`). 아직 없는 것: 로그인과 계정(직원에게 열기 전에 필요).

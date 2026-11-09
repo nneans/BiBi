@@ -5,7 +5,7 @@ import { useTheme } from "@/contexts";
 
 /** Korean-first stack; pass to `chart.fontFamily` and to canvas `ctx.font`. */
 export const FONT_FAMILY =
-  '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  '"A2Z", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
 
 export interface Palette {
   /** UI accent: deep sea teal. Not a data colour except where it means praise. */

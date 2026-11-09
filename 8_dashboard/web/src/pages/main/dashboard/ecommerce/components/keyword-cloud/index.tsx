@@ -270,13 +270,13 @@ function useLayout(
 
     let alive = true;
     let layout: Cloud<Input> | null = null;
-    // d3-cloud measures glyphs on a canvas: wait for the Pretendard pieces these words need, or it
+    // d3-cloud measures glyphs on a canvas: wait for the A2Z weight these words need, or it
     // measures a fallback font and the words overlap.
     const sample = input.map((w) => w.text).join("");
     void Promise.all(
       ["500", "700"].map((weight) =>
         document.fonts
-          .load(`${weight} 20px "Pretendard Variable"`, sample)
+          .load(`${weight} 20px "A2Z"`, sample)
           .catch(() => []),
       ),
     ).then(() => {
