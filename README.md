@@ -22,6 +22,7 @@
 | 5 | [5_classifier](5_classifier/README.md) | ②③ 공통 LoRA + 두 Head 학습·교차검증, 학습된 모델 `model/` |
 | 6 | [6_analysis](6_analysis/README.md) | ③~⑥ 상품별 실행: 분류 → KURE → 속성·감성별 BERTopic |
 | 7 | [7_report](7_report/README.md) | 구조 그림, 기초 통계 |
+| 8 | [8_dashboard](8_dashboard/README.md) | 직원용 대시보드(상품별 불만·속성별 비교·분석 과정 애니메이션·리뷰 추가)와 읽기 전용 공개판(Cloudflare Pages) |
 
 공용 코드 `src/bibi_reviews/`(폴더 위치는 [paths.py](src/bibi_reviews/paths.py) 한 곳에서 관리), 설정 `configs/`(`database.json` DB 주소, `aspects.json` 속성 13개), 환경 준비 `scripts/`, 테스트 `tests/`.
 
@@ -70,6 +71,7 @@ python 1_ingest/ingest.py add <새.csv>                           # 새 리뷰 C
 python 2_preprocessing/preprocess.py                              # DB에서 전처리 다시 만들기 (--from-raw: DB 없이 원본 CSV에서)
 powershell -File scripts/postgres_server.ps1 start                # PC를 켠 뒤 DB 서버 켜기
 python 6_analysis/analyze_product.py <상품ID>                     # 상품 하나 분석 (--all: 전체)
+python -m uvicorn api:app --app-dir 8_dashboard --port 8000      # 대시보드 → http://localhost:8000 (화면 빌드는 8_dashboard/README.md)
 python -m pytest tests 3_kcelectra/test_rtd_core.py
 ```
 

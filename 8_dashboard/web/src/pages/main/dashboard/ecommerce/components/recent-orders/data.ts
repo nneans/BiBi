@@ -1,0 +1,35 @@
+import type { Product as ApiProduct } from "@/lib/bibi";
+import { shownDelta } from "../tone";
+import type { Product, SortKey } from "./types";
+
+export const recentOrdersData = (products: ApiProduct[]): Product[] =>
+  products.map((p, i) => {
+    const rate = p.complaint_rate ?? null;
+    const recent = p.complaint_recent ?? null;
+    const earlier = p.complaint_earlier ?? null;
+    return {
+      id: p.product_id,
+      rank: i + 1,
+      name: p.name,
+      reviews: p.reviews,
+      rate,
+      delta:
+        recent != null && earlier != null ? shownDelta(recent, earlier) : null,
+      rising: !!p.complaints_rising,
+      baseline: p.baseline,
+      baselineMonths: p.baseline_months,
+      noLastYear: !!p.baseline && p.baseline !== "last_year",
+      image: p.image ?? null,
+    };
+  });
+
+/** Largest first; for 최근 변화 the products with a tested rise come first, so the column never opens on "—". */
+export function sortRows(rows: Product[], key: SortKey): Product[] {
+  const value = (r: Product) =>
+    key === "reviews"
+      ? r.reviews
+      : key === "rate"
+        ? (r.rate ?? -1)
+        : (r.rising ? 10 : 0) + (r.delta ?? -1);
+  return [...rows].sort((a, b) => value(b) - value(a) || a.rank - b.rank);
+}

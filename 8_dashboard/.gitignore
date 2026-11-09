@@ -1,0 +1,5 @@
+# upload state, logs and CSVs waiting to be applied (the applied ones are kept in 1_ingest/raw/)
+uploads/
+# the published copy, rebuilt by deploy/export.py, and wrangler's local state
+deploy/site/
+deploy/.wrangler/

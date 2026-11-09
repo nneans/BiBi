@@ -1,0 +1,207 @@
+/* Pretendard bundled whole: the dynamic subset fetched a new slice whenever unseen syllables appeared,
+   and each slice re-laid out the page. */
+@import "pretendard/dist/web/variable/pretendardvariable.css";
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/forms";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-*: initial;
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  --breakpoint-*: initial;
+  --breakpoint-2xsm: 375px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 30px;
+
+  --color-current: currentColor;
+  --color-transparent: transparent;
+  --color-white: #ffffff;
+  --color-black: #171614;
+
+  /* Same values as src/lib/palette.ts (charts and canvas). Warm stone greys, one deep sea teal for the UI
+     and praise, vermilion for complaints (lighter than the teal, so the pair also differs in lightness). */
+
+  /* brand: 500 carries white text (5.9:1); 400 is the dark-mode text/accent */
+  --color-brand-50: #eef6f5;
+  --color-brand-100: #d4eae7;
+  --color-brand-200: #a8d2cd;
+  --color-brand-300: #73b4ad;
+  --color-brand-400: #46a198;
+  --color-brand-500: #0e716b;
+  --color-brand-600: #0b5d58;
+  --color-brand-700: #0a4b47;
+  --color-brand-800: #0a3d3a;
+  --color-brand-900: #09312f;
+  --color-brand-950: #051e1d;
+
+  /* gray: 500 is the lowest step for body text on white and gray-50 (>= 4.5:1) */
+  --color-gray-50: #f7f6f3;
+  --color-gray-100: #efede8;
+  --color-gray-200: #e4e1da;
+  --color-gray-300: #d0ccc3;
+  --color-gray-400: #a7a298;
+  --color-gray-500: #6e6961;
+  --color-gray-600: #57534c;
+  --color-gray-700: #423f3a;
+  --color-gray-800: #2d2b28;
+  --color-gray-900: #1d1c1a;
+  --color-gray-950: #141312;
+
+  /* green = praise, the brand teal */
+  --color-green-50: #eef6f5;
+  --color-green-100: #d4eae7;
+  --color-green-200: #a8d2cd;
+  --color-green-300: #86c3bb;
+  --color-green-400: #5fb3a9;
+  --color-green-500: #46a198;
+  --color-green-600: #0e716b;
+  --color-green-700: #0b5d58;
+  --color-green-800: #0a4b47;
+  --color-green-900: #09312f;
+  --color-green-950: #051e1d;
+
+  /* red = complaint, vermilion: 600 is the light-mode text step, 500 the fill step
+     (>= 3:1 on white) and the dark-mode text step (>= 4.5:1 on dark cards) */
+  --color-red-50: #fcf1ec;
+  --color-red-100: #f8ded2;
+  --color-red-200: #f1bda5;
+  --color-red-300: #ec9e7b;
+  --color-red-400: #e8875d;
+  --color-red-500: #e07444;
+  --color-red-600: #b0461d;
+  --color-red-700: #8c3a1a;
+  --color-red-800: #6e2e17;
+  --color-red-900: #542414;
+  --color-red-950: #2f130a;
+
+  --shadow-theme-md:
+    0px 4px 8px -2px rgba(29, 28, 26, 0.08),
+    0px 2px 4px -2px rgba(29, 28, 26, 0.05);
+  --shadow-theme-lg:
+    0px 12px 16px -4px rgba(29, 28, 26, 0.07),
+    0px 4px 6px -2px rgba(29, 28, 26, 0.03);
+  --shadow-theme-sm:
+    0px 1px 3px 0px rgba(29, 28, 26, 0.08),
+    0px 1px 2px 0px rgba(29, 28, 26, 0.05);
+  --shadow-theme-xs: 0px 1px 2px 0px rgba(29, 28, 26, 0.05);
+}
+
+@layer base {
+  /* Tailwind v4's default border colour is currentColor */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  body {
+    @apply relative z-1 bg-gray-50 font-sans font-normal antialiased;
+    font-variant-numeric: tabular-nums;
+    /* Korean wraps between words, not inside them */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+}
+
+@utility menu-item {
+  @apply relative flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium;
+}
+
+@utility menu-item-active {
+  @apply bg-brand-50 text-brand-500 dark:bg-brand-500/12 dark:text-brand-400;
+}
+
+@utility menu-item-inactive {
+  @apply text-gray-700 group-hover:text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-gray-300;
+}
+
+@utility menu-item-icon-active {
+  @apply text-brand-500 dark:text-brand-400;
+}
+
+@utility menu-item-icon-inactive {
+  @apply text-gray-500 group-hover:text-gray-700 dark:text-gray-400 dark:group-hover:text-gray-300;
+}
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  scrollbar-width: none;
+}
+
+.apexcharts-text {
+  @apply fill-gray-500! dark:fill-gray-400!;
+}
+
+.apexcharts-tooltip.apexcharts-theme-light,
+.apexcharts-tooltip {
+  --apx-tt-border: var(--color-gray-200);
+  @apply gap-1 rounded-lg! border-gray-200! bg-white! p-3 shadow-theme-sm! dark:border-gray-800! dark:bg-gray-900!;
+}
+
+.dark .apexcharts-tooltip {
+  --apx-tt-bg: var(--color-gray-900);
+  --apx-tt-arrow-bg: var(--color-gray-900);
+  --apx-tt-border: var(--color-gray-800);
+}
+
+.apexcharts-tooltip-arrow {
+  @apply border-gray-200! bg-white! dark:border-gray-800! dark:bg-gray-900!;
+}
+
+.apexcharts-gridline {
+  @apply stroke-gray-100! dark:stroke-gray-800!;
+}
+
+/* 인쇄: only the product's analysis goes on paper. The app frame is hidden here; the dashboard hides its
+   own overview and buttons. */
+@media print {
+  [data-slot="sidebar"],
+  [data-slot="sidebar-gap"],
+  [data-slot="sidebar-container"],
+  [data-slot="sidebar-inset"] > header {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    /* fits A4: 14 px body text prints at about 9.5 pt */
+    zoom: 0.9;
+  }
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  /* the complaint map at a fixed height (canvas scaled, not cut) and its first 8 groups: one page */
+  #complaint-map .grid > div:first-child > div:first-child {
+    height: 420px !important;
+    min-height: 0 !important;
+  }
+  #complaint-map canvas {
+    width: 100% !important;
+    height: 420px !important;
+    object-fit: contain;
+  }
+  #complaint-map ol > li:nth-child(n + 9) {
+    display: none;
+  }
+}
