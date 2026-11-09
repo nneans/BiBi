@@ -1,6 +1,6 @@
 export interface Product {
   id: string;
-  /** place by review count in the chosen period */
+  /** place in the shown order (period, then sort) */
   rank: number;
   name: string;
   /** reviews in the chosen period */

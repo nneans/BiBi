@@ -27,3 +27,6 @@ archive/
 
 # build_keywords.py word-count cache: rebuilt from units.jsonl when missing
 6_analysis/results/**/keyword_counts.json
+
+# Naver search API key for fetch_images.py --naver
+8_dashboard/naver-api.env

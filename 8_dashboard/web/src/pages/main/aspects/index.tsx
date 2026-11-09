@@ -324,7 +324,14 @@ function RankCard({
           {t("emptyList", { min: detail?.min_opinions ?? 30 })}
         </p>
       ) : (
-        <ol className="divide-y divide-gray-100 dark:divide-gray-800">
+        <ol
+          className={cn(
+            "divide-y divide-gray-100 dark:divide-gray-800",
+            // the whole ranking: a box with its own scroll, so the other card and the page stay in view
+            showAll &&
+              "max-h-[min(70vh,44rem)] overflow-y-auto overscroll-contain pe-2",
+          )}
+        >
           {(showAll ? rows : rows.slice(0, SHORT_LIST)).map((row, i) => (
             <RankRow
               key={row.product_id}

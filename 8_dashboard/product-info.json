@@ -172,5 +172,558 @@
   "price": 7500,
   "url": "https://bbsusan.com/product/detail.html?product_no=983",
   "same_item": true
+ },
+ "8450752509": {
+  "name": "맘스터치 시그니처 치킨텐더 1kg",
+  "price": 9500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2021",
+  "same_item": false,
+  "matched": "name 0.92"
+ },
+ "140197629": {
+  "name": "(볶음밥용)혼합야채 1kg",
+  "price": 3200,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2319",
+  "same_item": false,
+  "matched": "name 0.87"
+ },
+ "8435946014": {
+  "name": "맘스터치 시그니처 순살치킨1kg",
+  "price": 8900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1991",
+  "same_item": false,
+  "matched": "name 1.00"
+ },
+ "5456050012": {
+  "name": "냉동과일 블루베리 1kg",
+  "price": 8300,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1404",
+  "same_item": false,
+  "matched": "name 1.00"
+ },
+ "4566430716": {
+  "name": "튀김용 왕특대 노바시새우 20미",
+  "price": 9500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=921",
+  "same_item": false,
+  "matched": "name 0.80"
+ },
+ "8177495158": {
+  "name": "사세 치킨가라아게 500g",
+  "price": 8900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1302",
+  "same_item": false,
+  "matched": "name 0.90"
+ },
+ "11177755183": {
+  "name": "●슈스트링 감자튀김 1kg",
+  "price": 4100,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2570",
+  "same_item": false,
+  "matched": "name 0.80"
+ },
+ "9424186424": {
+  "name": "꼭지제거 국내산 냉동 다진마늘 1kg",
+  "price": 8200,
+  "url": "https://bbsusan.com/product/detail.html?product_no=129",
+  "same_item": false,
+  "matched": "name 0.84"
+ },
+ "141236915": {
+  "name": "한성기업 생선까스 1.2kg(60gX20개)",
+  "price": 10500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=154",
+  "same_item": false,
+  "matched": "name 1.00"
+ },
+ "11744626430": {
+  "name": "냉동과일 블루베리 1kg",
+  "price": 8300,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1404",
+  "same_item": false,
+  "matched": "name 0.80"
+ },
+ "6395081776": {
+  "name": "훈제오리 슬라이스 800g",
+  "price": 8500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2339",
+  "same_item": false,
+  "matched": "name 0.84"
+ },
+ "11847540838": {
+  "name": "꽁치 1kg (9-12미)",
+  "price": 9300,
+  "url": "https://bbsusan.com/product/detail.html?product_no=25",
+  "same_item": false,
+  "matched": "name 0.87"
+ },
+ "3798131896": {
+  "name": "냉동 대파 1kg",
+  "price": 2800,
+  "url": "https://bbsusan.com/product/detail.html?product_no=865",
+  "same_item": false,
+  "matched": "name 0.87"
+ },
+ "140472887": {
+  "name": "브래드 왕새우튀김(튀김새우) 300g(30gX10개)",
+  "price": 3900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=151",
+  "same_item": false,
+  "matched": "name 0.90"
+ },
+ "4943125632": {
+  "name": "부침명장 한입 땡초 부추전 300g",
+  "price": 4100,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1203",
+  "same_item": false,
+  "matched": "name 0.89"
+ },
+ "5656433373": {
+  "name": "상급(A급) 대구알500g",
+  "price": 5500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=211",
+  "same_item": false,
+  "matched": "name 0.84"
+ },
+ "8340419245": {
+  "name": "통통 야채튀김 1.5kg",
+  "price": 9900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1999",
+  "same_item": false,
+  "matched": "name 0.80"
+ },
+ "6740299750": {
+  "name": "한성 명란 떡갈비500g",
+  "price": 7500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1503",
+  "same_item": false,
+  "matched": "name 1.00"
+ },
+ "8177427231": {
+  "name": "맘스터치 치즈스틱 1kg",
+  "price": 9100,
+  "url": "https://bbsusan.com/product/detail.html?product_no=167",
+  "same_item": false,
+  "matched": "name 0.90"
+ },
+ "10513259164": {
+  "name": "오징어튀김 1kg",
+  "price": 17900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2252",
+  "same_item": false,
+  "matched": "name 0.87"
+ },
+ "13161390407": {
+  "name": "국내산 냉장 생 닭정육 1kg",
+  "price": 13900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2525",
+  "same_item": false,
+  "matched": "name 0.80"
+ },
+ "140201079": {
+  "name": "꽁치 1kg (9-12미)",
+  "price": 9300,
+  "url": "https://bbsusan.com/product/detail.html?product_no=25",
+  "same_item": false,
+  "matched": "name 0.87"
+ },
+ "6566415210": {
+  "name": "훈제오리 슬라이스 800g",
+  "price": 8500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2339",
+  "same_item": false,
+  "matched": "name 0.84"
+ },
+ "12121401608": {
+  "name": "바다의 푸아그라 안키모 아귀간 소세지 200g",
+  "price": 4700,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2437",
+  "same_item": false,
+  "matched": "name 1.00"
+ },
+ "5865954884": {
+  "name": "사세 리얼후라이드 순살치킨1kg",
+  "price": 9900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1507",
+  "same_item": false,
+  "matched": "name 0.80"
+ },
+ "4552738159": {
+  "name": "패션후르츠 퓨레 1kg (병포장)",
+  "price": 7500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=983",
+  "same_item": false,
+  "matched": "name 0.84"
+ },
+ "7709198384": {
+  "name": "맘스터치 버터플라이 쉬림프 새우튀김 1kg(왕새우튀김 50gX20개)",
+  "price": 12900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1875",
+  "same_item": false,
+  "matched": "name 1.00"
+ },
+ "3102463813": {
+  "name": "피바지락 자숙 바지락 500g",
+  "price": 3500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=780",
+  "same_item": false,
+  "matched": "name 0.90"
+ },
+ "4792468569": {
+  "name": "제주 간 고등어 자반고등어 10마리 (5손) 중대사이즈",
+  "price": 17500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=798",
+  "same_item": false,
+  "matched": "name 1.00"
+ },
+ "5834104330": {
+  "name": "한성 명란 떡갈비500g",
+  "price": 7500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1503",
+  "same_item": false,
+  "matched": "name 1.00"
+ },
+ "4578608337": {
+  "name": "튀김용 노바시새우 40미",
+  "price": 5800,
+  "url": "https://bbsusan.com/product/detail.html?product_no=234",
+  "same_item": false,
+  "matched": "name 0.80"
+ },
+ "13407876751": {
+  "name": "국내산 냉장 생 닭가슴살 1kg",
+  "price": 6500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2523",
+  "same_item": false,
+  "matched": "name 1.00"
+ },
+ "5336594323": {
+  "name": "냉동 청양고추 슬라이스 1kg",
+  "price": 3500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=867",
+  "same_item": false,
+  "matched": "name 0.84"
+ },
+ "4555632516": {
+  "name": "열대과일 람부탄 1kg",
+  "price": 4200,
+  "url": "https://bbsusan.com/product/detail.html?product_no=160",
+  "same_item": false,
+  "matched": "name 0.90"
+ },
+ "3127143898": {
+  "name": "국내산 홍합살 500g(원물1.5kg이상)",
+  "price": 9900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1021",
+  "same_item": false,
+  "matched": "name 0.80"
+ },
+ "11744567472": {
+  "name": "흰다리새우 2kg 페루새우 대하구이",
+  "price": 22900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2386",
+  "same_item": false,
+  "matched": "name 0.92"
+ },
+ "4499231328": {
+  "name": "프리미엄급 메로 몸살 몸통살 손질후 500g",
+  "price": 21900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=977",
+  "same_item": false,
+  "matched": "name 0.94"
+ },
+ "321973103": {
+  "name": "오징어튀김 1kg",
+  "price": 17900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2252",
+  "same_item": false,
+  "matched": "name 0.80"
+ },
+ "4579914195": {
+  "name": "국내산 홍합살 500g(원물1.5kg이상)",
+  "price": 9900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1021",
+  "same_item": false,
+  "matched": "name 0.87"
+ },
+ "11834807293": {
+  "name": "냉동 대파 1kg",
+  "price": 2800,
+  "url": "https://bbsusan.com/product/detail.html?product_no=865",
+  "same_item": false,
+  "matched": "name 0.80"
+ },
+ "141241680": {
+  "name": "그린홍합800g",
+  "price": 13900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=65",
+  "same_item": false,
+  "matched": "name 0.80"
+ },
+ "6654738546": {
+  "name": "사옹원 옛날 꿀호떡 400g",
+  "price": 4700,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1221",
+  "same_item": false,
+  "matched": "name 0.87"
+ },
+ "4530386711": {
+  "name": "가마솥 생바지락 시락국 500g",
+  "price": 3500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=923",
+  "same_item": false,
+  "matched": "name 0.83"
+ },
+ "11834807294": {
+  "name": "냉동 대파 1kg",
+  "price": 2800,
+  "url": "https://bbsusan.com/product/detail.html?product_no=865",
+  "same_item": false,
+  "matched": "name 0.80"
+ },
+ "11483619546": {
+  "name": "킹타이거새우 킹 블랙타이거새우 500g 8미",
+  "price": 14500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=898",
+  "same_item": false,
+  "matched": "name 0.80"
+ },
+ "4969608253": {
+  "name": "사옹원 옛날 꿀호떡 400g",
+  "price": 4700,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1221",
+  "same_item": false,
+  "matched": "name 0.92"
+ },
+ "13111000193": {
+  "name": "칵테일새우 16/20 (왕특대 30-39미)",
+  "price": 17400,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1059",
+  "same_item": false,
+  "matched": "name 0.90"
+ },
+ "12971508630": {
+  "name": "브레디드 오징어튀김 500g",
+  "price": 7300,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2505",
+  "same_item": false,
+  "matched": "name 0.90"
+ },
+ "13161410028": {
+  "name": "국내산 냉장 생 닭가슴살 1kg",
+  "price": 6500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2523",
+  "same_item": false,
+  "matched": "name 1.00"
+ },
+ "13110886150": {
+  "name": "칵테일새우 21/25 (특대 40-49미)",
+  "price": 16400,
+  "url": "https://bbsusan.com/product/detail.html?product_no=945",
+  "same_item": false,
+  "matched": "name 0.90"
+ },
+ "11333419376": {
+  "name": "훈제오리 가슴살 200g",
+  "price": 2900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2337",
+  "same_item": false,
+  "matched": "name 0.84"
+ },
+ "10732213845": {
+  "name": "산지직송 살아있는 완도 활전복 1kg 선물세트",
+  "price": 39500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2392",
+  "same_item": false,
+  "matched": "name 0.93"
+ },
+ "13110971515": {
+  "name": "칵테일새우 41/50 (소 80-99미)",
+  "price": 14900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1063",
+  "same_item": false,
+  "matched": "name 0.90"
+ },
+ "13580830892": {
+  "name": "사세 매콤달콤 닭강정 440g",
+  "price": 5900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1709",
+  "same_item": false,
+  "matched": "name 1.00"
+ },
+ "11835619268": {
+  "name": "냉동 청양고추 슬라이스 1kg",
+  "price": 3500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=867",
+  "same_item": false,
+  "matched": "name 0.90"
+ },
+ "8382181179": {
+  "name": "맘스터치 치킨가라아게 1kg",
+  "price": 9700,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1871",
+  "same_item": false,
+  "matched": "name 1.00"
+ },
+ "11847540839": {
+  "name": "꽁치 1kg (9-12미)",
+  "price": 9300,
+  "url": "https://bbsusan.com/product/detail.html?product_no=25",
+  "same_item": false,
+  "matched": "name 0.87"
+ },
+ "13111017225": {
+  "name": "칵테일새우 26/30 (대 50-59미)",
+  "price": 15900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1061",
+  "same_item": false,
+  "matched": "name 0.90"
+ },
+ "10650858459": {
+  "name": "산지 직송 황태채200g",
+  "price": 10000,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2282",
+  "same_item": false,
+  "matched": "name 0.80"
+ },
+ "6601808287": {
+  "name": "산지직송 국내산  풍천 자포니카 민물장어 1kg",
+  "price": 29900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2434",
+  "same_item": false,
+  "matched": "name 0.83"
+ },
+ "12971548373": {
+  "name": "카다이프 새우튀김 250g",
+  "price": 6500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2503",
+  "same_item": false,
+  "matched": "name 0.90"
+ },
+ "13110265120": {
+  "name": "블랙타이거새우 15미",
+  "price": 11900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=238",
+  "same_item": false,
+  "matched": "name 0.87"
+ },
+ "13268759220": {
+  "name": "카다이프 새우튀김 250g",
+  "price": 6500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2503",
+  "same_item": false,
+  "matched": "name 0.84"
+ },
+ "4468272006": {
+  "name": "미니 초생강 80g",
+  "price": 2300,
+  "url": "https://bbsusan.com/product/detail.html?product_no=252",
+  "same_item": false,
+  "matched": "name 0.84"
+ },
+ "13161428296": {
+  "name": "국내산 냉장 생 닭가슴살 1kg",
+  "price": 6500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2523",
+  "same_item": false,
+  "matched": "name 0.90"
+ },
+ "13585280031": {
+  "name": "사세 매콤달콤 닭강정 440g",
+  "price": 5900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1709",
+  "same_item": false,
+  "matched": "name 1.00"
+ },
+ "13513276044": {
+  "name": "뼈없는 순살 닭다리살 시에라 닭정육 2kg",
+  "price": 10200,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2495",
+  "same_item": false,
+  "matched": "name 0.93"
+ },
+ "11848244105": {
+  "name": "그린홍합800g",
+  "price": 13900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=65",
+  "same_item": false,
+  "matched": "name 0.80"
+ },
+ "12833680477": {
+  "name": "튀김용 노바시새우 30미",
+  "price": 6100,
+  "url": "https://bbsusan.com/product/detail.html?product_no=59",
+  "same_item": false,
+  "matched": "name 0.87"
+ },
+ "13686497679": {
+  "name": "뼈없는 순살 닭다리살 시에라 닭정육 2kg",
+  "price": 10200,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2495",
+  "same_item": false,
+  "matched": "name 0.93"
+ },
+ "3826854141": {
+  "name": "미니 락교 100g",
+  "price": 2500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=251",
+  "same_item": false,
+  "matched": "name 0.80"
+ },
+ "11835619267": {
+  "name": "냉동 청양고추 슬라이스 1kg",
+  "price": 3500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=867",
+  "same_item": false,
+  "matched": "name 0.84"
+ },
+ "13585207829": {
+  "name": "브레디드 오징어튀김 500g",
+  "price": 7300,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2505",
+  "same_item": false,
+  "matched": "name 0.84"
+ },
+ "13637253540": {
+  "name": "국내산 냉장 생 닭가슴살 1kg",
+  "price": 6500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2523",
+  "same_item": false,
+  "matched": "name 0.90"
+ },
+ "13110483224": {
+  "name": "킹타이거새우 킹 블랙타이거새우 500g 8미",
+  "price": 14500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=898",
+  "same_item": false,
+  "matched": "name 0.90"
+ },
+ "13637724904": {
+  "name": "한성기업 생선까스 1.2kg(60gX20개)",
+  "price": 10500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=154",
+  "same_item": false,
+  "matched": "name 0.90"
+ },
+ "11848244106": {
+  "name": "그린홍합800g",
+  "price": 13900,
+  "url": "https://bbsusan.com/product/detail.html?product_no=65",
+  "same_item": false,
+  "matched": "name 0.80"
+ },
+ "13686500901": {
+  "name": "한성 명란 떡갈비500g",
+  "price": 7500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=1503",
+  "same_item": false,
+  "matched": "name 0.92"
+ },
+ "13161420043": {
+  "name": "국내산 냉장 생 닭가슴살 1kg",
+  "price": 6500,
+  "url": "https://bbsusan.com/product/detail.html?product_no=2523",
+  "same_item": false,
+  "matched": "name 0.90"
  }
 }

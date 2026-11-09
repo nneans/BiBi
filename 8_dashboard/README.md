@@ -115,6 +115,8 @@ python 8_dashboard/build_graph.py 296889036 [다른 상품 ID ...]   # 6단계 �
 python 8_dashboard/build_graph.py --all-analysed --missing      # 지도가 없는 상품 전부 (539개 처음 만들 때)
 python 8_dashboard/build_keywords.py --all-analysed               # 워드클라우드: 분석된 상품 전부 (비교 대상이라 매번 전부, CPU)
 python 8_dashboard/fetch_images.py --homepage                     # 상품 사진: bbsusan.com에서 (아래 "상품 사진")
+python 8_dashboard/fetch_images.py --homepage-match               # 사진 없는 상품: 이름이 거의 같은 홈페이지 상품
+python 8_dashboard/fetch_images.py --reviews                      # 그래도 없는 상품: 리뷰의 구매자 사진
 python 8_dashboard/update.py preview <새.csv>                      # 새 CSV가 무엇을 더하는지 (읽기만)
 python 8_dashboard/update.py run <새.csv>                          # 백업 → DB 반영 → 전처리 → 바뀐 상품 분석 → 지도 → 키워드
 python 8_dashboard/update.py refresh                               # 중간에 멈춘 반영의 나머지 단계
@@ -124,7 +126,11 @@ python -m uvicorn api:app --app-dir 8_dashboard --port 8000
 
 브라우저에서 `http://localhost:8000`. 화면 개발은 `cd 8_dashboard/web; npx vite --port 5173`(`/api`는 8000으로 넘어감), 검사는 `npx tsc -p tsconfig.app.json --noEmit`, `npx eslint src`. API는 결과 파일을 요청 때마다 읽으므로(수정 시각으로 캐시) 데이터를 다시 만들어도 서버를 재시작할 필요가 없습니다. 무거운 Python은 `bibi_reviews.cpu.pin_to_efficiency_cores()`로 E코어에 묶습니다.
 
-**상품 사진.** 블록의 사진은 `8_dashboard/product-images/<상품번호>.jpg`(.png, .webp도 됨)를 씁니다. 파일을 넣거나 바꾸면 새로고침만 하면 보입니다(서버 재시작 불필요). 사진은 회사 홈페이지 [bbsusan.com](https://bbsusan.com/)의 상품 대표 이미지에서 받습니다: 리뷰 데이터의 상품(스마트스토어 상품번호)과 홈페이지 상품의 짝은 `homepage-products.csv`에 있고(이름으로 맞춤, `match` 열에 같은 상품인지 비슷한 상품인지), `fetch_images.py --homepage`가 그 상품 페이지의 대표 이미지를 한 변 480px로 줄여 저장합니다. 같은 상품이 홈페이지에 없으면 이름만 보입니다. 저염 명란젓(10164738467)은 홈페이지에 없어 리뷰 데이터의 구매자 사진 중 포장 라벨이 보이는 것을 손으로 골라 넣었습니다(`--homepage`는 이 파일을 건드리지 않음). 짝이 틀렸으면 CSV의 `homepage_product_no`를 고치고 `--homepage --force`. 다른 경로: `--urls images.csv`(`상품번호,사진주소`), `--naver`(Naver 쇼핑 검색 공식 API 키 필요). Naver 스토어 페이지는 자동 접속을 막아 쓰지 않습니다.
+**상품 사진.** 블록의 사진은 `8_dashboard/product-images/<상품번호>.jpg`(.png, .webp도 됨)를 씁니다. 파일을 넣거나 바꾸면 새로고침만 하면 보입니다(서버 재시작 불필요). 539개 중 525개에 사진이 있고, 어디서 왔는지는 `product-images/sources.csv`에 있습니다.
+- **리뷰 많은 30개** (`--homepage`): 회사 홈페이지 [bbsusan.com](https://bbsusan.com/)의 대표 이미지. 스마트스토어 상품과 홈페이지 상품의 짝은 사람이 맞춘 `homepage-products.csv`(`match` 열에 같은 상품인지 비슷한 상품인지). 저염 명란젓(10164738467)은 홈페이지에 없어 구매자 사진을 손으로 골랐습니다.
+- **이름이 거의 같은 홈페이지 상품 79개** (`--homepage-match`): 카테고리 목록에서 이름 점수가 0.8 이상(`MIN_NAME_MATCH`)인 상품의 대표 이미지. 상품 머리의 홈페이지 링크는 "비슷한 상품"으로 표시합니다. 그 아래 점수는 다른 상품이 섞여서 쓰지 않습니다.
+- **나머지 416개** (`--reviews`): 리뷰의 구매자 사진 중 5점(없으면 4점), 도움 수, 글 길이 순 첫 사진. 상품이 안 보이는 사진(반려동물, 사람, 택배 상자, 흐린 사진 등)은 눈으로 걸러 `--skip <상품번호>:<N>`으로 N+1번째 후보로 바꿨고, 쓸 만한 후보가 없던 3개는 사진을 뺐습니다.
+- 사진이 없는 상품은 이름만 보입니다. 바꾸려면 `--urls images.csv`(`상품번호,사진주소`)나 파일을 직접 넣습니다. `--naver`(네이버 쇼핑 검색 API, `naver-api.env`)는 상품번호가 같은 스마트스토어 이미지만 받습니다. 네이버 스토어 페이지는 자동 접속을 막아 쓰지 않습니다.
 
 ### API (`api.py`)
 

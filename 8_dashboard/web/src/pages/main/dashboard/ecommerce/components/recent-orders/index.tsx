@@ -27,8 +27,11 @@ export default function RecentOrders() {
   const [period, setPeriod] = useState<Period>("recent");
   const [showAll, setShowAll] = useState(false);
   const all = recentOrdersData(products ?? [], period);
-  // the top 30 of the period, sorted by the chosen key; or every product
-  const rows = sortRows(showAll ? all : all.slice(0, TILES), sort);
+  // the top 30 of the period, sorted by the chosen key; or every product. The number on a tile is its place in
+  // this order, so it follows the sort.
+  const rows = sortRows(showAll ? all : all.slice(0, TILES), sort).map(
+    (p, i) => ({ ...p, rank: i + 1 }),
+  );
   const { avg } = complaintStanding(products, null);
   const grid = useRef<HTMLDivElement>(null);
   // ← → one tile, ↑ ↓ one row (the column count is read from the grid, it changes with the width)
