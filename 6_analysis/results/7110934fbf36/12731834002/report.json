@@ -1,0 +1,1209 @@
+{
+ "product_id": "12731834002",
+ "product_name": "홍야 삼선누룽지탕 2인분 630g",
+ "category": "-",
+ "reviews": 94,
+ "voices": 67,
+ "voices_by_month": {
+  "2025-11": 1,
+  "2025-12": 14,
+  "2026-01": 12,
+  "2026-02": 3,
+  "2026-03": 8,
+  "2026-04": 11,
+  "2026-05": 9,
+  "2026-06": 14,
+  "2026-07": 8,
+  "2026-08": 4,
+  "2026-09": 0,
+  "2026-10": 6
+ },
+ "period_count_basis": "purchases_with_review_in_each_period",
+ "period_anchor": "product_last_observed_review_month_may_be_partial",
+ "units": 214,
+ "sentiment_labels": {
+  "POS": 135,
+  "REVIEW": 65,
+  "NEG": 24,
+  "NONE": 10,
+  "NEUTRAL": 2
+ },
+ "sentiment_count_basis": "aspect_opinions",
+ "schema": {
+  "id": "bibi-review-aspects",
+  "config_sha256": "90c38dd5165685f79948965cbe045cfdb36d90959707cb2b7ffa4e84f982c1c2",
+  "aspects": [
+   {
+    "code": "taste",
+    "name": "맛·냄새",
+    "definition": "먹거나 냄새 맡을 때의 풍미·간·이취 평가",
+    "include": "맛있음, 밀가루 맛, 치즈 풍미, 짠맛·싱거움",
+    "exclude": "늘어남·질김·바삭함 같은 물성은 texture 후보; 냄새로 변질을 추정하지 않음",
+    "confused_with": [
+     "texture",
+     "freshness"
+    ],
+    "examples": [
+     {
+      "review_id": "4731268928",
+      "text": "고소한치즈맛이아니라실망이네요"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "freshness",
+    "name": "신선도",
+    "definition": "명시적인 신선함·변질·부패 평가",
+    "include": "신선하다, 상했다 등 직접 표현",
+    "exclude": "녹았다는 사실만으로 부패로 판정하지 않음",
+    "confused_with": [
+     "taste",
+     "quality",
+     "packaging"
+    ],
+    "examples": [],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "quality",
+    "name": "제품 상태·하자",
+    "definition": "제품 자체의 손상·해동 상태·하자 평가",
+    "include": "내용물 파손, 녹은 상태에 대한 평가",
+    "exclude": "포장재 손상은 packaging; 식감과 조리 결과는 별도 후보로 검토",
+    "confused_with": [
+     "packaging",
+     "texture",
+     "cooking_result"
+    ],
+    "examples": [
+     {
+      "review_id": "4748326331",
+      "text": "상품은 어느정도 녹아있었네요"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "delivery",
+    "name": "배송",
+    "definition": "도착 속도·지연·배송 경험의 평가",
+    "include": "빠르다, 늦다, 배송에 만족",
+    "exclude": "단순 수령 사실을 자동 긍정으로 만들지 않음; 보냉 원인을 추정해 중복 부여하지 않음",
+    "confused_with": [
+     "packaging",
+     "quality"
+    ],
+    "examples": [
+     {
+      "review_id": "4885033119",
+      "text": "빠른 배송에 만족도 최상입니다"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "packaging",
+    "name": "포장",
+    "definition": "봉지·상자·밀봉·누수·보냉 구성 평가",
+    "include": "꼼꼼한 포장, 아이스팩·드라이아이스 구성 불만",
+    "exclude": "음식 자체 상태는 quality; 배송 지연은 delivery",
+    "confused_with": [
+     "quality",
+     "delivery"
+    ],
+    "examples": [
+     {
+      "review_id": "4748326331",
+      "text": "포장에좀더 신경쓰셨으면.."
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "price",
+    "name": "가격·가성비",
+    "definition": "가격 수준과 가격 대비 가치 평가",
+    "include": "저렴함, 돈 아까움, 가격 대비 만족",
+    "exclude": "할인 구매 사실·가격 숫자만으로 평가를 추정하지 않음",
+    "confused_with": [
+     "quantity"
+    ],
+    "examples": [
+     {
+      "review_id": "4890912569",
+      "text": "싸게 산 거에 만족하고"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "quantity",
+    "name": "총량·크기",
+    "definition": "상품 전체의 양·무게·개수·크기·두께 평가",
+    "include": "전체 양이 많다, 크기가 작다",
+    "exclude": "1kg 구매는 사실일 수 있음; 치즈/튀김옷 비율은 ingredient_composition 후보와 경계 검토",
+    "confused_with": [
+     "ingredient_composition",
+     "price"
+    ],
+    "examples": [
+     {
+      "review_id": "4890912569",
+      "text": "치즈스틱 사이즈는 여자 어른 손가락 굵기 정도네요"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "texture",
+    "name": "식감·물성",
+    "definition": "입안의 촉감과 늘어남·질김·바삭함 등 물성 평가",
+    "include": "치즈가 안 늘어남, 쫀득함, 흐물거림, 딱딱함",
+    "exclude": "풍미는 taste, 재료 비율은 ingredient_composition; 조리 실패 자체는 cooking_result",
+    "confused_with": [
+     "taste",
+     "quality",
+     "cooking_result"
+    ],
+    "examples": [
+     {
+      "review_id": "4914483688",
+      "text": "치즈가 아예 안늘어나요"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "ingredient_composition",
+    "name": "재료 구성·비율",
+    "definition": "특정 재료 함량이나 내용물과 외피의 구성 비율 평가",
+    "include": "치즈가 적다, 튀김옷 비중이 크다",
+    "exclude": "상품 전체 크기·무게는 quantity; 성분 숫자만 언급하면 fact 가능",
+    "confused_with": [
+     "quantity",
+     "taste",
+     "quality"
+    ],
+    "examples": [
+     {
+      "review_id": "4853719449",
+      "text": "안에 치즈는 적고 튀김옷은 두꺼운 느낌이에요"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "cooking_convenience",
+    "name": "조리 편의",
+    "definition": "조리에 필요한 수고·시간·도구의 편리함 평가",
+    "include": "번거로움, 기름 사용 부담, 간편함",
+    "exclude": "온도·시간 설명만 있으면 fact; 맛 평가만 있으면 taste",
+    "confused_with": [
+     "cooking_result",
+     "description_match"
+    ],
+    "examples": [
+     {
+      "review_id": "4792191458",
+      "text": "기름도 아깝고 번거롭기도 해서"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "cooking_result",
+    "name": "조리 결과·적합성",
+    "definition": "조리 방법에 따른 완성·실패·적합성에 대한 평가",
+    "include": "특정 방법으로 조리가 되지 않음, 익힘 실패",
+    "exclude": "바삭함·풍미만 직접 평가하면 texture/taste; 방법·온도 정보만이면 fact",
+    "confused_with": [
+     "texture",
+     "taste",
+     "cooking_convenience",
+     "description_match"
+    ],
+    "examples": [
+     {
+      "review_id": "4905384952",
+      "text": "제대로 된 조리가 불가능 합니다."
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "description_match",
+    "name": "설명과 실제의 일치",
+    "definition": "표기·안내·기대된 제공 내용과 실제의 차이에 대한 고객 평가",
+    "include": "상품명에는 에어프라이어인데 제품 안내에는 없음",
+    "exclude": "단순 타사 비교나 맛 취향 차이만으로 설명 불일치를 추정하지 않음. 고객 주장과 검증된 사실을 구분",
+    "confused_with": [
+     "cooking_result",
+     "quality"
+    ],
+    "examples": [
+     {
+      "review_id": "4763579632",
+      "text": "제목(?)엔 에어프라이어 요리라고 써있는데 제품엔 어디에도 에어프라이어 사용법이 없어요;;;"
+     }
+    ],
+    "aggregation": "attribute"
+   },
+   {
+    "code": "overall_satisfaction",
+    "name": "종합 만족",
+    "definition": "특정 속성을 지목하지 않은 전반적 만족·불만. 용도·상황 만족과 원료 불신·애매한 불만도 여기에 둔다(2026-10-19 정책)",
+    "include": "좋아요, 별로예요, 만족, 실망 / 맥주 안주로 좋네요, 아이들 간식으로 딱이에요(용도 만족) / 가짜 치즈 같아요, 치즈가 싸구려인가?(원료 불신·애매한 불만)",
+    "exclude": "맛있어요처럼 속성이 드러나면 해당 속성. 구매 동기만 말한 문장(\"간식으로 샀어요\")은 사실",
+    "confused_with": [
+     "taste"
+    ],
+    "aggregation": "non_attribute"
+   }
+  ],
+  "sentiment_labels": [
+   "POS",
+   "NEG",
+   "NEUTRAL",
+   "NONE",
+   "MIXED"
+  ]
+ },
+ "period": [
+  "2025-11",
+  "2026-10"
+ ],
+ "recent_months": [
+  "2026-08",
+  "2026-09",
+  "2026-10"
+ ],
+ "recent_voices": 10,
+ "earlier_voices": 58,
+ "overlapping_period_voices": 1,
+ "thresholds": {
+  "aspect": 0.5,
+  "sentiment": 0.5,
+  "status": "uncalibrated",
+  "rising_fdr": 0.05
+ },
+ "joint_model": {
+  "checkpoint_id": "7110934fbf36d081335781b26025ab0d1d8498ec51c677aa8568700aac3fbd85",
+  "status": "unvalidated",
+  "training": {
+   "data_sha256": "678d4a99a3bb0a883d8bd7155619117bfeb47d89e8cc8f18133446a142488483",
+   "epochs": 60,
+   "units": 3498,
+   "aspect_positive_counts": [
+    622,
+    171,
+    244,
+    212,
+    266,
+    279,
+    243,
+    285,
+    110,
+    299,
+    60,
+    48,
+    406
+   ],
+   "aspect_negative_counts": [
+    2855,
+    3273,
+    3200,
+    3264,
+    3207,
+    3198,
+    3233,
+    3193,
+    3366,
+    3173,
+    3416,
+    3426,
+    3071
+   ]
+  }
+ },
+ "aspects": [
+  {
+   "aspect": "taste",
+   "voices": 44,
+   "voices_share": 0.6567,
+   "units": 67,
+   "labels": {
+    "POS": 43,
+    "NEUTRAL": 1,
+    "NEG": 3
+   },
+   "pos_share": 0.935,
+   "neg_share": 0.065,
+   "months": {
+    "POS": {
+     "2025-12": 6,
+     "2026-01": 7,
+     "2026-02": 2,
+     "2026-03": 4,
+     "2026-04": 7,
+     "2026-05": 5,
+     "2026-06": 11,
+     "2026-07": 6,
+     "2026-08": 4,
+     "2026-10": 1
+    },
+    "NEG": {
+     "2025-12": 1,
+     "2026-05": 1,
+     "2026-08": 1
+    },
+    "NEUTRAL": {
+     "2026-07": 1
+    }
+   }
+  },
+  {
+   "aspect": "overall_satisfaction",
+   "voices": 23,
+   "voices_share": 0.3433,
+   "units": 30,
+   "labels": {
+    "POS": 22,
+    "NEG": 2
+   },
+   "pos_share": 0.917,
+   "neg_share": 0.083,
+   "months": {
+    "POS": {
+     "2025-12": 4,
+     "2026-01": 4,
+     "2026-02": 2,
+     "2026-03": 4,
+     "2026-04": 2,
+     "2026-05": 3,
+     "2026-07": 3,
+     "2026-08": 1,
+     "2026-10": 2
+    },
+    "NEG": {
+     "2026-01": 1,
+     "2026-06": 1
+    }
+   }
+  },
+  {
+   "aspect": "quantity",
+   "voices": 16,
+   "voices_share": 0.2388,
+   "units": 21,
+   "labels": {
+    "NONE": 6,
+    "NEG": 7,
+    "POS": 5,
+    "NEUTRAL": 1
+   },
+   "pos_share": 0.417,
+   "neg_share": 0.583,
+   "months": {
+    "NONE": {
+     "2025-12": 2,
+     "2026-06": 2,
+     "2026-07": 2
+    },
+    "NEUTRAL": {
+     "2026-01": 1
+    },
+    "NEG": {
+     "2026-01": 3,
+     "2026-02": 1,
+     "2026-06": 2,
+     "2026-07": 2
+    },
+    "POS": {
+     "2026-01": 1,
+     "2026-08": 3,
+     "2026-10": 1
+    }
+   }
+  },
+  {
+   "aspect": "cooking_convenience",
+   "voices": 14,
+   "voices_share": 0.209,
+   "units": 16,
+   "labels": {
+    "POS": 12,
+    "NEG": 2
+   },
+   "pos_share": 0.857,
+   "neg_share": 0.143,
+   "months": {
+    "POS": {
+     "2025-12": 2,
+     "2026-01": 4,
+     "2026-03": 2,
+     "2026-06": 1,
+     "2026-07": 2,
+     "2026-10": 1
+    },
+    "NEG": {
+     "2025-12": 2
+    }
+   }
+  },
+  {
+   "aspect": "delivery",
+   "voices": 9,
+   "voices_share": 0.1343,
+   "units": 9,
+   "labels": {
+    "POS": 9
+   },
+   "pos_share": 1.0,
+   "neg_share": 0.0,
+   "months": {
+    "POS": {
+     "2025-11": 1,
+     "2025-12": 2,
+     "2026-05": 1,
+     "2026-06": 1,
+     "2026-08": 1,
+     "2026-10": 3
+    }
+   }
+  },
+  {
+   "aspect": "ingredient_composition",
+   "voices": 9,
+   "voices_share": 0.1343,
+   "units": 10,
+   "labels": {
+    "NONE": 2,
+    "NEG": 2,
+    "POS": 6
+   },
+   "pos_share": 0.75,
+   "neg_share": 0.25,
+   "months": {
+    "NEG": {
+     "2026-08": 1,
+     "2026-10": 1
+    },
+    "POS": {
+     "2025-12": 1,
+     "2026-02": 1,
+     "2026-07": 1,
+     "2026-08": 3
+    },
+    "NONE": {
+     "2026-05": 1,
+     "2026-10": 1
+    }
+   }
+  },
+  {
+   "aspect": "price",
+   "voices": 5,
+   "voices_share": 0.0746,
+   "units": 6,
+   "labels": {
+    "NEG": 1,
+    "POS": 4
+   },
+   "pos_share": 0.8,
+   "neg_share": 0.2,
+   "months": {
+    "POS": {
+     "2025-12": 1,
+     "2026-04": 1,
+     "2026-07": 1,
+     "2026-10": 1
+    },
+    "NEG": {
+     "2026-02": 1
+    }
+   }
+  },
+  {
+   "aspect": "quality",
+   "voices": 4,
+   "voices_share": 0.0597,
+   "units": 4,
+   "labels": {
+    "POS": 2,
+    "NEG": 2
+   },
+   "pos_share": 0.5,
+   "neg_share": 0.5,
+   "months": {
+    "NEG": {
+     "2026-04": 1,
+     "2026-10": 1
+    },
+    "POS": {
+     "2026-06": 1,
+     "2026-07": 1
+    }
+   }
+  },
+  {
+   "aspect": "packaging",
+   "voices": 3,
+   "voices_share": 0.0448,
+   "units": 4,
+   "labels": {
+    "NONE": 2,
+    "NEG": 1
+   },
+   "pos_share": 0.0,
+   "neg_share": 1.0,
+   "months": {
+    "NONE": {
+     "2025-12": 2
+    },
+    "NEG": {
+     "2026-01": 1
+    }
+   }
+  },
+  {
+   "aspect": "texture",
+   "voices": 2,
+   "voices_share": 0.0299,
+   "units": 2,
+   "labels": {
+    "POS": 2
+   },
+   "pos_share": 1.0,
+   "neg_share": 0.0,
+   "months": {
+    "POS": {
+     "2026-08": 1,
+     "2026-10": 1
+    }
+   }
+  },
+  {
+   "aspect": "description_match",
+   "voices": 1,
+   "voices_share": 0.0149,
+   "units": 2,
+   "labels": {
+    "POS": 1
+   },
+   "pos_share": 1.0,
+   "neg_share": 0.0,
+   "months": {
+    "POS": {
+     "2026-04": 1,
+     "2026-05": 1
+    }
+   }
+  },
+  {
+   "aspect": "(속성 없음)",
+   "voices": 42,
+   "voices_share": 0.6269,
+   "units": 65,
+   "labels": {
+    "REVIEW": 42
+   },
+   "pos_share": null,
+   "neg_share": null,
+   "months": {
+    "REVIEW": {
+     "2025-12": 9,
+     "2026-01": 9,
+     "2026-02": 1,
+     "2026-03": 6,
+     "2026-04": 7,
+     "2026-05": 4,
+     "2026-06": 8,
+     "2026-10": 4
+    }
+   }
+  }
+ ],
+ "buckets": {
+  "delivery|POS": {
+   "aspect": "delivery",
+   "label": "POS",
+   "units": 9,
+   "voices": 9,
+   "min_cluster_size": 0,
+   "unique_texts": 7,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 9,
+     "share": 1.0,
+     "unique_texts": 7,
+     "keywords": [],
+     "top_texts": [
+      "배송 빠르고 (2)",
+      "빠른배송 감사합니다 (2)",
+      "빠른 배송감사합니다 (1)",
+      "빠른배송 좋았고 (1)",
+      "배달보다나음 (1)"
+     ],
+     "representative": [],
+     "voices": 9,
+     "recent_voices": 4,
+     "earlier_voices": 5,
+     "per_100_voices_recent": 40.0,
+     "per_100_voices_earlier": 8.620689655172415,
+     "change_pp": 31.379310344827587,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "cooking_convenience|NEG": {
+   "aspect": "cooking_convenience",
+   "label": "NEG",
+   "units": 2,
+   "voices": 2,
+   "min_cluster_size": 0,
+   "unique_texts": 2,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 2,
+     "share": 1.0,
+     "unique_texts": 2,
+     "keywords": [],
+     "top_texts": [
+      "2인분이면 1인분씩 각 포장 되어있으면 좋았을텐데 (1)",
+      "2인분이면 1인분씩 각포장되어 있으면 좋았을텐데 (1)"
+     ],
+     "representative": [],
+     "voices": 2,
+     "recent_voices": 0,
+     "earlier_voices": 2,
+     "per_100_voices_recent": 0.0,
+     "per_100_voices_earlier": 3.4482758620689653,
+     "change_pp": -3.4482758620689653,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "cooking_convenience|POS": {
+   "aspect": "cooking_convenience",
+   "label": "POS",
+   "units": 14,
+   "voices": 12,
+   "min_cluster_size": 0,
+   "unique_texts": 13,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 14,
+     "share": 1.0,
+     "unique_texts": 13,
+     "keywords": [],
+     "top_texts": [
+      "편하고 (2)",
+      "간편하게 만들어먹기 쉽고 (1)",
+      "맛있게 간편히 먹을 수 있어 좋아요 (1)",
+      "간단히 해먹기 좋아요. (1)",
+      "밀키트라 간편해서 귀찮을 때 해드시기 편하다고 하시네요 ㅎㅎ (1)"
+     ],
+     "representative": [],
+     "voices": 12,
+     "recent_voices": 1,
+     "earlier_voices": 11,
+     "per_100_voices_recent": 10.0,
+     "per_100_voices_earlier": 18.96551724137931,
+     "change_pp": -8.96551724137931,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "taste|NEG": {
+   "aspect": "taste",
+   "label": "NEG",
+   "units": 3,
+   "voices": 3,
+   "min_cluster_size": 0,
+   "unique_texts": 3,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 3,
+     "share": 1.0,
+     "unique_texts": 3,
+     "keywords": [],
+     "top_texts": [
+      "이번 상품은 간이 조금 짜네요 (1)",
+      "끌리는맛은 아니지만 (1)",
+      "국물 대박 (1)"
+     ],
+     "representative": [],
+     "voices": 3,
+     "recent_voices": 1,
+     "earlier_voices": 2,
+     "per_100_voices_recent": 10.0,
+     "per_100_voices_earlier": 3.4482758620689653,
+     "change_pp": 6.551724137931035,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "taste|POS": {
+   "aspect": "taste",
+   "label": "POS",
+   "units": 63,
+   "voices": 43,
+   "min_cluster_size": 15,
+   "unique_texts": 52,
+   "clustering_status": "no_clusters",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 63,
+     "share": 1.0,
+     "unique_texts": 52,
+     "keywords": [],
+     "top_texts": [
+      "맛있어요 (6)",
+      "맛있습니다 (4)",
+      "맛도 좋고 (2)",
+      "맛있네요. (2)",
+      "맛있어요. (2)"
+     ],
+     "representative": [],
+     "voices": 43,
+     "recent_voices": 5,
+     "earlier_voices": 39,
+     "per_100_voices_recent": 50.0,
+     "per_100_voices_earlier": 67.24137931034483,
+     "change_pp": -17.241379310344826,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "price|NEG": {
+   "aspect": "price",
+   "label": "NEG",
+   "units": 2,
+   "voices": 1,
+   "min_cluster_size": 0,
+   "unique_texts": 2,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 2,
+     "share": 1.0,
+     "unique_texts": 2,
+     "keywords": [],
+     "top_texts": [
+      "다만 가격이 아쉽습니다. (1)",
+      "너무 비싸요 (1)"
+     ],
+     "representative": [],
+     "voices": 1,
+     "recent_voices": 0,
+     "earlier_voices": 1,
+     "per_100_voices_recent": 0.0,
+     "per_100_voices_earlier": 1.7241379310344827,
+     "change_pp": -1.7241379310344827,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "price|POS": {
+   "aspect": "price",
+   "label": "POS",
+   "units": 4,
+   "voices": 4,
+   "min_cluster_size": 0,
+   "unique_texts": 4,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 4,
+     "share": 1.0,
+     "unique_texts": 4,
+     "keywords": [],
+     "top_texts": [
+      "다소 비싼 가격 빼고는 만족스럽습니다 (1)",
+      "일단 가격이 깡패라 기대 중. (1)",
+      "적당한 가격에 냉장고에 놓고 (1)",
+      "빠른배송에 가격도 좋아요 (1)"
+     ],
+     "representative": [],
+     "voices": 4,
+     "recent_voices": 1,
+     "earlier_voices": 3,
+     "per_100_voices_recent": 10.0,
+     "per_100_voices_earlier": 5.172413793103448,
+     "change_pp": 4.827586206896552,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "ingredient_composition|NEG": {
+   "aspect": "ingredient_composition",
+   "label": "NEG",
+   "units": 2,
+   "voices": 2,
+   "min_cluster_size": 0,
+   "unique_texts": 2,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 2,
+     "share": 1.0,
+     "unique_texts": 2,
+     "keywords": [],
+     "top_texts": [
+      "국물 대박 (1)",
+      "내용물이 조금 아쉽긴 하지만 (1)"
+     ],
+     "representative": [],
+     "voices": 2,
+     "recent_voices": 2,
+     "earlier_voices": 0,
+     "per_100_voices_recent": 20.0,
+     "per_100_voices_earlier": 0.0,
+     "change_pp": 20.0,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "ingredient_composition|POS": {
+   "aspect": "ingredient_composition",
+   "label": "POS",
+   "units": 6,
+   "voices": 6,
+   "min_cluster_size": 0,
+   "unique_texts": 4,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 6,
+     "share": 1.0,
+     "unique_texts": 4,
+     "keywords": [],
+     "top_texts": [
+      "해물도 넉넉하고 (3)",
+      "구성도 좋고 (1)",
+      "해물도 적당히 있고 (1)",
+      "해산물도 많고 (1)"
+     ],
+     "representative": [],
+     "voices": 6,
+     "recent_voices": 3,
+     "earlier_voices": 3,
+     "per_100_voices_recent": 30.0,
+     "per_100_voices_earlier": 5.172413793103448,
+     "change_pp": 24.82758620689655,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "overall_satisfaction|NEG": {
+   "aspect": "overall_satisfaction",
+   "label": "NEG",
+   "units": 2,
+   "voices": 2,
+   "min_cluster_size": 0,
+   "unique_texts": 2,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 2,
+     "share": 1.0,
+     "unique_texts": 2,
+     "keywords": [],
+     "top_texts": [
+      "2인분은 딱 그 정도.. (1)",
+      "남성 혼자먹기에는 턱없이 부족 (1)"
+     ],
+     "representative": [],
+     "voices": 2,
+     "recent_voices": 0,
+     "earlier_voices": 2,
+     "per_100_voices_recent": 0.0,
+     "per_100_voices_earlier": 3.4482758620689653,
+     "change_pp": -3.4482758620689653,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "overall_satisfaction|POS": {
+   "aspect": "overall_satisfaction",
+   "label": "POS",
+   "units": 28,
+   "voices": 22,
+   "min_cluster_size": 0,
+   "unique_texts": 25,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 28,
+     "share": 1.0,
+     "unique_texts": 25,
+     "keywords": [],
+     "top_texts": [
+      "좋아요 (3)",
+      "잘 먹었습니다. (2)",
+      "아침으로 먹기 좋다고 하십니다. (1)",
+      "한끼 식사로 딱 좋았어요. (1)",
+      "부모님이 잘 드시고 계십니다. (1)"
+     ],
+     "representative": [],
+     "voices": 22,
+     "recent_voices": 3,
+     "earlier_voices": 20,
+     "per_100_voices_recent": 30.0,
+     "per_100_voices_earlier": 34.48275862068966,
+     "change_pp": -4.482758620689658,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "packaging|NEG": {
+   "aspect": "packaging",
+   "label": "NEG",
+   "units": 2,
+   "voices": 1,
+   "min_cluster_size": 0,
+   "unique_texts": 2,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 2,
+     "share": 1.0,
+     "unique_texts": 2,
+     "keywords": [],
+     "top_texts": [
+      "이번에도 누룽지 포장지가 살짝 뜯겨져 있네요. (1)",
+      "전체 포장뜯을때 조심해야겠어요. (1)"
+     ],
+     "representative": [],
+     "voices": 1,
+     "recent_voices": 0,
+     "earlier_voices": 1,
+     "per_100_voices_recent": 0.0,
+     "per_100_voices_earlier": 1.7241379310344827,
+     "change_pp": -1.7241379310344827,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "quantity|NEG": {
+   "aspect": "quantity",
+   "label": "NEG",
+   "units": 9,
+   "voices": 7,
+   "min_cluster_size": 0,
+   "unique_texts": 9,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 9,
+     "share": 1.0,
+     "unique_texts": 9,
+     "keywords": [],
+     "top_texts": [
+      "구성이나 양이 좀 아쉽네요. (1)",
+      "양은.. (1)",
+      "양이 많진않지만 (1)",
+      "…성인남성 기준 2인분은 안됩니다. ~ (1)",
+      "근데 양이 2인분은 아닌거 같아요 (1)"
+     ],
+     "representative": [],
+     "voices": 7,
+     "recent_voices": 0,
+     "earlier_voices": 7,
+     "per_100_voices_recent": 0.0,
+     "per_100_voices_earlier": 12.068965517241379,
+     "change_pp": -12.068965517241379,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "quantity|POS": {
+   "aspect": "quantity",
+   "label": "POS",
+   "units": 5,
+   "voices": 5,
+   "min_cluster_size": 0,
+   "unique_texts": 3,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 5,
+     "share": 1.0,
+     "unique_texts": 3,
+     "keywords": [],
+     "top_texts": [
+      "해물도 넉넉하고 (3)",
+      "양도 넉넉하고 (1)",
+      "혼자 배불리 먹을 양이에요. (1)"
+     ],
+     "representative": [],
+     "voices": 5,
+     "recent_voices": 4,
+     "earlier_voices": 1,
+     "per_100_voices_recent": 40.0,
+     "per_100_voices_earlier": 1.7241379310344827,
+     "change_pp": 38.275862068965516,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "description_match|POS": {
+   "aspect": "description_match",
+   "label": "POS",
+   "units": 2,
+   "voices": 1,
+   "min_cluster_size": 0,
+   "unique_texts": 1,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 2,
+     "share": 1.0,
+     "unique_texts": 1,
+     "keywords": [],
+     "top_texts": [
+      "상품설명대로 입니다 (2)"
+     ],
+     "representative": [],
+     "voices": 1,
+     "recent_voices": 0,
+     "earlier_voices": 1,
+     "per_100_voices_recent": 0.0,
+     "per_100_voices_earlier": 1.7241379310344827,
+     "change_pp": -1.7241379310344827,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "quality|NEG": {
+   "aspect": "quality",
+   "label": "NEG",
+   "units": 2,
+   "voices": 2,
+   "min_cluster_size": 0,
+   "unique_texts": 2,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 2,
+     "share": 1.0,
+     "unique_texts": 2,
+     "keywords": [],
+     "top_texts": [
+      "누룽지가 다 터져있었어요 (1)",
+      "내용물이 조금 아쉽긴 하지만 (1)"
+     ],
+     "representative": [],
+     "voices": 2,
+     "recent_voices": 1,
+     "earlier_voices": 1,
+     "per_100_voices_recent": 10.0,
+     "per_100_voices_earlier": 1.7241379310344827,
+     "change_pp": 8.275862068965518,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "quality|POS": {
+   "aspect": "quality",
+   "label": "POS",
+   "units": 2,
+   "voices": 2,
+   "min_cluster_size": 0,
+   "unique_texts": 2,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 2,
+     "share": 1.0,
+     "unique_texts": 2,
+     "keywords": [],
+     "top_texts": [
+      "해동 않되구 잘 도착했어요!! (1)",
+      "우선 그릇에 담았을때 이뿌구요 (1)"
+     ],
+     "representative": [],
+     "voices": 2,
+     "recent_voices": 0,
+     "earlier_voices": 2,
+     "per_100_voices_recent": 0.0,
+     "per_100_voices_earlier": 3.4482758620689653,
+     "change_pp": -3.4482758620689653,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  },
+  "texture|POS": {
+   "aspect": "texture",
+   "label": "POS",
+   "units": 2,
+   "voices": 2,
+   "min_cluster_size": 0,
+   "unique_texts": 2,
+   "clustering_status": "insufficient_data",
+   "groups": [
+    {
+     "topic": -1,
+     "units": 2,
+     "share": 1.0,
+     "unique_texts": 2,
+     "keywords": [],
+     "top_texts": [
+      "뜨끈해서 좋네요 (1)",
+      ", 국물양도 넉넉해서 맛있게 잘 먹었습니다. (1)"
+     ],
+     "representative": [],
+     "voices": 2,
+     "recent_voices": 2,
+     "earlier_voices": 0,
+     "per_100_voices_recent": 20.0,
+     "per_100_voices_earlier": 0.0,
+     "change_pp": 20.0,
+     "p_rising": null,
+     "test_status": "overlapping_purchases"
+    }
+   ]
+  }
+ },
+ "report_version": 4,
+ "seconds": 2.3832782999961637
+}

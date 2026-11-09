@@ -19,7 +19,7 @@
 | 2 | [2_preprocessing](2_preprocessing/README.md) | 리뷰 DB → 정상 리뷰, 상품 ID별 대표 이름, 분석용 텍스트, 구매 번호(원 리뷰 + 한달사용 후기 = 한 구매) |
 | 3 | [3_kcelectra](3_kcelectra/README.md) | KcELECTRA를 우리 리뷰 49.5만 건으로 사후학습(그림의 점선). `frozen-encoder/`를 뒤 단계가 고정해서 씀 |
 | 4 | [4_gold](4_gold/README.md) | 정답: 학습용 300리뷰·666의견, ③ 채점용 사람 시험지, ⑥ 채점용 같은 뜻 판정 |
-| 5 | [5_classifier](5_classifier/README.md) | ②③ 공통 LoRA + 두 Head 학습·교차검증, 학습된 모델 `model/` |
+| 5 | [5_classifier](5_classifier/README.md) | ②③ 공통 LoRA + 두 Head 학습·교차검증, 기본 릴리스 `models/expanded-3498-factual-expiry-v2-20261105/` |
 | 6 | [6_analysis](6_analysis/README.md) | ③~⑥ 상품별 실행: 분류 → KURE → 속성·감성별 BERTopic |
 | 7 | [7_report](7_report/README.md) | 구조 그림, 기초 통계 |
 | 8 | [8_dashboard](8_dashboard/README.md) | 직원용 대시보드(상품별 불만·속성별 비교·분석 과정 애니메이션·리뷰 추가)와 읽기 전용 공개판(Cloudflare Pages) |
@@ -28,9 +28,14 @@
 
 ## 모델
 
-- **③ 분류:** 고정 KcELECTRA + 공통 LoRA(rank 8) + 두 Head, 학습되는 가중치는 LoRA와 Head뿐입니다. 정답 300리뷰를 Kiwi 단위 530개로 바꿔 60에폭 학습했습니다.
-- **리뷰 단위 5겹 교차검증:** 속성 검출 F1 0.718, 속성별 감성 정확도 0.952, (속성, 감성) 쌍 F1 0.691.
-- **약한 속성:** 정답이 적은 속성(조리 결과 4개, 설명 일치 10개, 재료 구성 16개)은 F1이 0.5 미만입니다. 자세한 내용은 [5_classifier](5_classifier/README.md).
+- **③ 기본 분류:** 고정 KcELECTRA + 공통 LoRA(rank 8) + 두 Head.3,498단위 학습 가중치에 좁은 날짜 사실 보정 규칙을 추가한 `5_classifier/models/expanded-3498-factual-expiry-v2-20261105/`를 기본으로 사용합니다. 신경망 재학습은 아니며 원시 확률·이전 모델을 보존합니다. [최신 보정 평가](5_classifier/evaluation/2026-11-05-factual-expiry-v2/).
+- **동일 시험 비교:** 사람 표본의 부정 F1은 66.7% → 78.3%(부정 정답 11개), 별도 AI 보조 기준의 속성·감성 쌍 F1은 69.6% → 80.6%입니다. [비교 결과와 한계](5_classifier/evaluation/2026-11-04-expanded/comparison/assessment.md).
+- **기존 530단위 모델의 리뷰 단위 5겹 교차검증:** 속성 검출 F1 0.718, 속성별 감성 정확도 0.952, (속성, 감성) 쌍 F1 0.691. 새 모델의 교차검증 점수는 아닙니다.
+- **남은 약점:** 새 모델의 AI 보조 시험에서 설명 일치 F1은 0, 조리 결과는 0.286이며 정답이 각각 2개뿐입니다. 추가 사람 검수가 필요합니다. 자세한 내용은 [5_classifier](5_classifier/README.md).
+- **전체 재분석 완료:** 539개 상품·정상 리뷰 642,172건을 1,373,045단위로 분석했습니다. [상품별 결과](6_analysis/results/7110934fbf36/README.md) · [전체 불만 집계](7_report/complaints/results/2026-11-04-expanded/README.md). 원문 연결과 모델·입력 해시를 검증했습니다.
+- **모델 교체 전후 비교:** 같은 539개 상품의 문장 구간을 기준으로 속성·감성·불만 집계 변화와 원문 사례를 [비교 보고서](7_report/complaints/results/2026-11-04-model-comparison/README.md)에 정리했습니다. 부정 예측 감소와 미배정 증가를 함께 해석합니다.
+- **기존 모델 전체 군집 재생성:** 기존 모델도 539개 상품의 긍정·부정 군집을 모두 만들었습니다. [불만 주제 비교](7_report/complaints/results/2026-11-05-topic-comparison/README.md)에서 유지된 주제, 실제 NEG 속성 재배정, 중복 속성 정리와 남은 오류를 원문으로 확인합니다.
+- **날짜 오탐 보정과 대면 보고:** [최신 전체 적용 변화](7_report/complaints/results/2026-11-05-factual-expiry-v2/) · [10분 HTML 슬라이드·인쇄용 PDF](7_report/briefings/2026-11-05-review-improvements/). 이전 전체 군집은 날짜 보정 전 결과입니다.
 - **④~⑥:** KURE-v1(고정) 문장 임베딩 → 상품 × 속성 × 긍정|부정 묶음마다 BERTopic. 결과는 `6_analysis/results/`.
 
 ## 시작하기
@@ -60,7 +65,7 @@ python -m pytest tests 3_kcelectra/test_rtd_core.py
 | 정리된 리뷰 parquet 4개 | `2_preprocessing/output/` | 192MB |
 | DB 백업 | `1_ingest/db/backups/` | 93MB |
 | 사후학습 KcELECTRA 인코더 | `3_kcelectra/frozen-encoder/` | 509MB |
-| 공통 LoRA + 두 Head | `5_classifier/model/` | 1.4MB |
+| 공통 LoRA + 두 Head (기본) | `5_classifier/models/expanded-3498-factual-expiry-v2-20261105/` | 1.4MB |
 
 외부 모델 `beomi/KcELECTRA-base-v2022`(사후학습 출발점)와 `nlpai-lab/KURE-v1`(임베딩)은 `setup_models.py`가 Hugging Face에서 받습니다.
 

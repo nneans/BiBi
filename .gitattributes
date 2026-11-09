@@ -5,3 +5,29 @@
 1_ingest/raw/*.csv filter=lfs diff=lfs merge=lfs -text
 6_analysis/results/**/units.jsonl filter=lfs diff=lfs merge=lfs -text
 *.sh text eol=lf
+
+# Model identities and frozen-data audit hashes use exact bytes, including line endings.
+configs/aspects.json -text
+3_kcelectra/frozen-encoder/*.json -text
+3_kcelectra/frozen-encoder/vocab.txt -text
+4_gold/**/*.json* -text
+5_classifier/data/*.json* -text
+5_classifier/model/*.json -text
+5_classifier/models/expanded-3498-e60-20261104/*.json -text
+5_classifier/evaluation/2026-11-04-expanded/**/*.json* -text
+6_analysis/results/7110934fbf36/** -text
+7_report/complaints/results/2026-11-04-expanded/* -text
+7_report/complaints/results/2026-11-04-model-comparison/* -text
+7_report/complaints/compare_full_predictions.py text eol=lf
+7_report/complaints/results/2026-11-05-topic-comparison/* -text
+7_report/complaints/compare_full_topics.py text eol=lf
+src/bibi_reviews/decision_policy.py text eol=lf
+src/bibi_reviews/decision_policy_v1.py text eol=lf
+5_classifier/collect_expiry_benchmark.py text eol=lf
+5_classifier/models/expanded-3498-factual-expiry-v2-20261105/*.json -text
+5_classifier/evaluation/2026-11-05-factual-expiry-v2/** -text
+7_report/complaints/results/2026-11-05-factual-expiry-v2/** -text
+5_classifier/models/expanded-3498-factual-expiry-v1-20261105/*.json -text
+5_classifier/evaluation/2026-11-05-factual-expiry/** -text
+7_report/briefings/2026-11-05-review-improvements/** -text
+7_report/complaints/results/2026-11-05-factual-expiry/** -text

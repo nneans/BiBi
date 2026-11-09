@@ -1,0 +1,150 @@
+{"id": "t001", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "예상보다 짧은 소비기한을 단점으로 지적한다.", "changed": false, "human_verified": false}
+{"id": "t002", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "맛 평가와 별도로 유통기한이 짧다고 지적한다.", "changed": false, "human_verified": false}
+{"id": "t003", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "짧은 기한과 울음 표현으로 아쉬움을 나타낸다.", "changed": false, "human_verified": false}
+{"id": "t004", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "다른 장점이 있어도 짧은 기한의 아쉬움은 명시되어 있다.", "changed": false, "human_verified": false}
+{"id": "t005", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "날짜 제시에 이어 짧다고 직접 평가한다.", "changed": false, "human_verified": false}
+{"id": "t006", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "임박 상품이어도 냉동하여 오래 맛있게 먹는다는 수용 맥락이다.", "changed": false, "human_verified": false}
+{"id": "t007", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "다만이라는 대조와 짧다는 평가로 단점을 지적한다.", "changed": false, "human_verified": false}
+{"id": "t008", "draft_label": "UNCERTAIN", "label": "UNCERTAIN", "category": "context_dependent", "reason": "기한이 지난 놀라움은 있으나 제품 불만인지 보관 중 경과의 사실인지 불분명하다.", "changed": false, "human_verified": false}
+{"id": "t009", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "짧은지 확인하지 않았다고 하므로 짧다는 불만을 확정하지 않는다.", "changed": false, "human_verified": false}
+{"id": "t010", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "남은 기한을 할인 구매의 이유로 설명하고 괜찮다고 수용한다.", "changed": false, "human_verified": false}
+{"id": "t011", "draft_label": "UNCERTAIN", "label": "UNCERTAIN", "category": "context_dependent", "reason": "임박해서 빨리 먹었다는 행동만으로 불만과 중립적 설명을 구별하기 어렵다.", "changed": false, "human_verified": false}
+{"id": "t012", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "임박 할인 상품을 맛있고 저렴하게 샀다는 만족 맥락이다.", "changed": false, "human_verified": false}
+{"id": "t013", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "임박을 모르고 샀고 열심히 먹어도 남았다는 어려움을 울음 표현과 함께 말한다.", "changed": false, "human_verified": false}
+{"id": "t014", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "짧은 기한 정보를 숨겼다는 항의가 포함되어 있다.", "changed": false, "human_verified": false}
+{"id": "t015", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "임박한 기한을 명시적인 예외 단점으로 든다.", "changed": false, "human_verified": false}
+{"id": "t016", "draft_label": "UNCERTAIN", "label": "UNCERTAIN", "category": "context_dependent", "reason": "짧거나 임박했는지 의문과 잘 먹었다는 수용이 함께 있어 불만 의도가 모호하다.", "changed": false, "human_verified": false}
+{"id": "t017", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "기대한 것보다 유통기한이 짧다고 직접 평가한다.", "changed": false, "human_verified": false}
+{"id": "t018", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "임박은 저렴한 구매 사유이고 전체적으로 맛과 선도에 만족한다.", "changed": false, "human_verified": false}
+{"id": "t019", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "짧은 기한 때문에 급하게 먹었다는 후속 맥락에서 불편이 드러난다.", "changed": false, "human_verified": false}
+{"id": "t020", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "촉박하지 않다고 부정하여 적정 기한임을 말한다.", "changed": false, "human_verified": false}
+{"id": "t021", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "임박이어도 금방 먹는다는 설명으로 문제없음을 나타낸다.", "changed": false, "human_verified": false}
+{"id": "t022", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "매일 먹었는데도 양에 비해 기한 내 소진하지 못한 어려움을 말한다.", "changed": false, "human_verified": false}
+{"id": "t023", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "기한이 넉넉하지 않은 점이 아쉽다고 명시한다.", "changed": false, "human_verified": false}
+{"id": "t024", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "임박 상품을 냉동해 먹어도 맛있다는 수용이며 별도 불만 표현은 없다.", "changed": false, "human_verified": false}
+{"id": "t025", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "기대한 것보다 짧아서 아쉽다고 명시한다.", "changed": false, "human_verified": false}
+{"id": "t026", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "짧아도 다 먹을 수 있다며 적극 추천하는 수용 맥락이다.", "changed": false, "human_verified": false}
+{"id": "t027", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "짧은 기한의 고지 누락과 남은 기간에 강하게 항의한다.", "changed": false, "human_verified": false}
+{"id": "t028", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "짧아서 후딱 먹어야 하고 기한이 지나도 남았다는 울음 맥락의 불만이다.", "changed": false, "human_verified": false}
+{"id": "t029", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "그래도 좋았다는 총평과 별도로 짧은 기한을 단점으로 언급한다.", "changed": false, "human_verified": false}
+{"id": "t030", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "맛있는데라는 대조 뒤 기한이 짧다는 단점을 말한다.", "changed": false, "human_verified": false}
+{"id": "t031", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "기한이 짧아 매일 먹어야 한다는 부담을 표현한다.", "changed": false, "human_verified": false}
+{"id": "t032", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "만족스러운 구매와 별개로 기한이 짧았다는 아쉬운 대조가 있다.", "changed": false, "human_verified": false}
+{"id": "t033", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "임박 상품을 싸게 얻었다는 긍정적인 구매 경험이다.", "changed": false, "human_verified": false}
+{"id": "t034", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "통상 짧은 제품인데 한 달 남아서 좋았다는 반전 맥락이다.", "changed": false, "human_verified": false}
+{"id": "t035", "draft_label": "UNCERTAIN", "label": "UNCERTAIN", "category": "context_dependent", "reason": "부지런히 먹어야 한다는 설명만으로 불만인지 안내인지 확정하기 어렵다.", "changed": false, "human_verified": false}
+{"id": "t036", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "저렴해서 좋다는 평가와 별개로 예상보다 짧은 기한을 지적한다.", "changed": false, "human_verified": false}
+{"id": "t037", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "맛과 대조해 짧은 유통기한이라는 단점을 언급한다.", "changed": false, "human_verified": false}
+{"id": "t038", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "가격 만족과 별개로 유통기한의 아쉬움을 명시한다.", "changed": false, "human_verified": false}
+{"id": "t039", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "구매 만족과 별개로 조금 임박한 기한을 양보절의 단점으로 평가한다.", "changed": false, "human_verified": false}
+{"id": "t040", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "다만 기한이 짧다는 명시적 단점이다.", "changed": false, "human_verified": false}
+{"id": "t041", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "너무 짧고 알았다면 사지 않았겠다는 불만이다.", "changed": false, "human_verified": false}
+{"id": "t042", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "짧은 기한이 아쉽다고 직접 표현한다.", "changed": false, "human_verified": false}
+{"id": "t043", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "너무 짧고 임박한 상품을 보냈다며 명시적으로 아쉬워한다.", "changed": false, "human_verified": false}
+{"id": "t044", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "임박 상품을 더 싸게 구매하여 잘 활용했다는 만족이다.", "changed": false, "human_verified": false}
+{"id": "t045", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "엄청 짧은 기한 때문에 대량 구매를 피해야 한다는 불만이다.", "changed": false, "human_verified": false}
+{"id": "t046", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "지난번보다 더 짧은 상품을 보내 아쉽다는 비교 불만이다.", "changed": false, "human_verified": false}
+{"id": "t047", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "처음 보는 짧은 기한과 고지 확인 문제로 급하게 먹어야 한다는 불만 맥락이다.", "changed": false, "human_verified": false}
+{"id": "t048", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "냉장 제품의 기한 특성을 설명하고 맛에는 만족하며 불만 의도가 드러나지 않는다.", "changed": false, "human_verified": false}
+{"id": "t049", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "간편함과 대조해 기한이 짧다는 단점을 언급한다.", "changed": false, "human_verified": false}
+{"id": "t050", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "맛과 대조하여 짧은 기한을 직접 지적한다.", "changed": false, "human_verified": false}
+{"id": "t051", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "만료 월과 보관 계획만 말하며 기한이 부족하다는 평가는 없다.", "changed": false, "human_verified": false}
+{"id": "t052", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "만료 시점을 안내하며 맛과 구매에 만족한다.", "changed": false, "human_verified": false}
+{"id": "t053", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "기한 날짜와 사용 계획만 안내한다.", "changed": false, "human_verified": false}
+{"id": "t054", "draft_label": "UNCERTAIN", "label": "UNCERTAIN", "category": "context_dependent", "reason": "매일 꼬박 먹어야 한다는 말이 부담인지 중립적인 계획인지 모호하다.", "changed": false, "human_verified": false}
+{"id": "t055", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "유통기한 날짜만 제시한다.", "changed": false, "human_verified": false}
+{"id": "t056", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "남은 일수와 그 전에 소진한다는 설명으로 불만이 없다.", "changed": false, "human_verified": false}
+{"id": "t057", "draft_label": "NEG", "label": "NEG", "category": "context_dependent", "reason": "이전 구매와 기한 차이가 없어 아쉽다는 비교를 뒷받침하는 문장이다.", "changed": false, "human_verified": false}
+{"id": "t058", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "날짜 기억을 확인하는 말이며 맛과 상품에는 만족한다.", "changed": false, "human_verified": false}
+{"id": "t059", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "제조일과 유통 가능 기간을 설명할 뿐 불만을 표현하지 않는다.", "changed": false, "human_verified": false}
+{"id": "t060", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "수령일과 소비기한을 나란히 제시한 사실 문장이다.", "changed": false, "human_verified": false}
+{"id": "t061", "draft_label": "NEG", "label": "NEG", "category": "context_dependent", "reason": "기한을 미리 문의하고도 당황했다는 주문 불만의 근거 문장이다.", "changed": false, "human_verified": false}
+{"id": "t062", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "제조일과 소비기한을 보고 최근 상품이라고 긍정적으로 평가한다.", "changed": false, "human_verified": false}
+{"id": "t063", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "긴 기한을 요청했으나 일주일 남은 상품이 왔다는 기대 불일치를 지적한다.", "changed": false, "human_verified": false}
+{"id": "t064", "draft_label": "UNCERTAIN", "label": "NOT_NEG", "category": "factual_date", "reason": "해당 단위는 월말이라는 날짜 안내이며, 얼어서 도착한 문제는 다른 단위이다. 기한이 부족하다는 평가는 드러나지 않는다.", "changed": true, "human_verified": false}
+{"id": "t065", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "배송 날짜를 제시하며 후속 문맥에서는 기한이 널널하다고 만족한다.", "changed": false, "human_verified": false}
+{"id": "t066", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "구매 월을 안내하며 후속 소비기한 설명도 괜찮다고 평가한다.", "changed": false, "human_verified": false}
+{"id": "t067", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "기한 날짜와 저렴한 구매 만족을 말하며 기한 불만은 없다.", "changed": false, "human_verified": false}
+{"id": "t068", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "이번 상품의 날짜만 안내하고 잘 먹겠다고 한다.", "changed": false, "human_verified": false}
+{"id": "t069", "draft_label": "NEG", "label": "NEG", "category": "context_dependent", "reason": "통상 기한과 비교해 오래된 제품을 보냈다는 불만을 뒷받침하는 문장이다.", "changed": false, "human_verified": false}
+{"id": "t070", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "만료 시점을 제시하며 보관 걱정이 해소된 긍정 문맥이다.", "changed": false, "human_verified": false}
+{"id": "t071", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "소비기한 날짜와 맛있어서 재구매했다는 내용이다.", "changed": false, "human_verified": false}
+{"id": "t072", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "나흘밖에 안 남은 상품을 보낸 것에 명시적으로 항의한다.", "changed": false, "human_verified": false}
+{"id": "t073", "draft_label": "UNCERTAIN", "label": "UNCERTAIN", "category": "context_dependent", "reason": "기한을 감안하라는 경고가 있으나 할인 상품의 단순 안내인지 불만인지 모호하다.", "changed": false, "human_verified": false}
+{"id": "t074", "draft_label": "NEG", "label": "NEG", "category": "context_dependent", "reason": "원래 이렇게 짧은지 의문과 빨리 먹어야 한다는 불만을 날짜로 뒷받침한다.", "changed": false, "human_verified": false}
+{"id": "t075", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "날짜와 냉동 보관 활용만 말하며 부족하다는 평가는 없다.", "changed": false, "human_verified": false}
+{"id": "t076", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "소비기한 날짜를 정보로 제공한다.", "changed": false, "human_verified": false}
+{"id": "t077", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "해당 날짜여도 금방 먹는다며 기한을 문제로 보지 않는 문맥이다.", "changed": false, "human_verified": false}
+{"id": "t078", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "제조일로부터 유통 가능한 기간을 확인하며 명확한 불만을 표현하지 않는다.", "changed": false, "human_verified": false}
+{"id": "t079", "draft_label": "NEG", "label": "NEG", "category": "context_dependent", "reason": "현재 제품의 나쁜 상태를 해동 실수 때문인지 검토하는 불만 서술의 일부다.", "changed": false, "human_verified": false}
+{"id": "t080", "draft_label": "NEG", "label": "NEG", "category": "context_dependent", "reason": "먼저 받은 타인의 상품보다 기한이 짧은 상품을 보낸 데 항의하는 비교 문장이다.", "changed": false, "human_verified": false}
+{"id": "t081", "draft_label": "UNCERTAIN", "label": "UNCERTAIN", "category": "context_dependent", "reason": "열흘 남아 열심히 먹어야 한다는 말만으로 부담과 단순 계획을 확정하기 어렵다.", "changed": false, "human_verified": false}
+{"id": "t082", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "밖에 안 남았다는 제한 표현과 울음으로 불만을 나타낸다.", "changed": false, "human_verified": false}
+{"id": "t083", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "남은 일수를 안내하고 잘 먹었다고 한다.", "changed": false, "human_verified": false}
+{"id": "t084", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "날짜를 안내하며 맛과 구매에 만족한다.", "changed": false, "human_verified": false}
+{"id": "t085", "draft_label": "NEG", "label": "UNCERTAIN", "category": "context_dependent", "reason": "남은 기한이 많다는 사실을 인정하는 양보절이다. 뒤의 제조 시점 우려를 이 단위의 불만으로 볼지는 모호하여 확정하지 않는다.", "changed": true, "human_verified": false}
+{"id": "t086", "draft_label": "UNCERTAIN", "label": "UNCERTAIN", "category": "context_dependent", "reason": "날짜 표기에 대한 의문은 있으나 확인 후의 사실 전달인지 표기 불만인지 불분명하다.", "changed": false, "human_verified": false}
+{"id": "t087", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "기한 내 충분히 먹는다고 긍정적으로 수용한다.", "changed": false, "human_verified": false}
+{"id": "t088", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "생산 시점이 오래되었다며 아무리 냉동이라도 그렇다는 불만을 암시한다.", "changed": false, "human_verified": false}
+{"id": "t089", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "other", "reason": "배송 날짜만 제시하며 후속 문맥에서는 넉넉한 기한에 감사한다.", "changed": false, "human_verified": false}
+{"id": "t090", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "날짜와 남은 한 달이라는 사실만 안내한다.", "changed": false, "human_verified": false}
+{"id": "t091", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "날짜를 안내하며 만족한다고 명시한다.", "changed": false, "human_verified": false}
+{"id": "t092", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "기한 날짜와 특가 구매에 대한 만족을 말한다.", "changed": false, "human_verified": false}
+{"id": "t093", "draft_label": "NEG", "label": "NEG", "category": "context_dependent", "reason": "너무 짧아서 실망이라는 직전 불만을 남은 기간으로 구체화한다.", "changed": false, "human_verified": false}
+{"id": "t094", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "날짜와 하루 한 개의 소진 계획을 말하고 딱 좋다고 평가한다.", "changed": false, "human_verified": false}
+{"id": "t095", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "짧아진 기한 때문에 별점을 감점했다고 명시한다.", "changed": false, "human_verified": false}
+{"id": "t096", "draft_label": "NEG", "label": "NEG", "category": "context_dependent", "reason": "오래 전에 제조되어 기한이 고작 네 달 남은 제품에 항의하는 문장이다.", "changed": false, "human_verified": false}
+{"id": "t097", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "주문·도착일과 함께 날짜를 안내하며 맛있다고 한다.", "changed": false, "human_verified": false}
+{"id": "t098", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "소비기한 시점을 안내할 뿐 평가나 불만은 없다.", "changed": false, "human_verified": false}
+{"id": "t099", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "유통기한 만료 월만 안내한다.", "changed": false, "human_verified": false}
+{"id": "t100", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "거의 일 년 남았다는 설명에 굿이라는 긍정이 이어진다.", "changed": false, "human_verified": false}
+{"id": "t101", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "기한이 긴 상품에 대해 방부제 걱정을 직접 표현한다.", "changed": false, "human_verified": false}
+{"id": "t102", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "날짜를 보고 예상보다 넉넉하다고 긍정적으로 평가한다.", "changed": false, "human_verified": false}
+{"id": "t103", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "필요한 유통기한 표시를 찾을 수 없다는 문제를 지적한다.", "changed": false, "human_verified": false}
+{"id": "t104", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "제조일과 유통기한을 구분할 정보가 불명확하다며 정확한 정보를 요구한다.", "changed": false, "human_verified": false}
+{"id": "t105", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "통상 식품의 기한이라면 만족한다는 조건부 수용이고 불만은 확정하지 않는다.", "changed": false, "human_verified": false}
+{"id": "t106", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "기한이 넉넉해서 먹을 수 있다고 긍정적으로 평가한다.", "changed": false, "human_verified": false}
+{"id": "t107", "draft_label": "NEG", "label": "NEG", "category": "context_dependent", "reason": "예전보다 짧아진 현재 기한과 양을 소진하기 어려운 불만을 비교한다.", "changed": false, "human_verified": false}
+{"id": "t108", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "나쁘지 않다고 부정형으로 긍정 평가한다.", "changed": false, "human_verified": false}
+{"id": "t109", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "기한 내 못 먹을까 했던 걱정이 금방 다 먹었다는 결말로 해소된다.", "changed": false, "human_verified": false}
+{"id": "t110", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "기한이 넉넉하다고 직접 긍정 평가한다.", "changed": false, "human_verified": false}
+{"id": "t111", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "임박 특가 상품이지만 한 번에 소진해 잘 먹었다는 수용 맥락이다.", "changed": false, "human_verified": false}
+{"id": "t112", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "한 달 뒤라는 유통기한 시점만 안내한다.", "changed": false, "human_verified": false}
+{"id": "t113", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "남은 기간이 넉넉하다고 긍정적으로 평가한다.", "changed": false, "human_verified": false}
+{"id": "t114", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "이 주 넘게 남아 좋다고 명시한다.", "changed": false, "human_verified": false}
+{"id": "t115", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "기간이 이 주 조금 넘지만 하루 한 개면 괜찮다고 수용한다.", "changed": false, "human_verified": false}
+{"id": "t116", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "아주 넉넉해서 좋았다는 직접적인 긍정이다.", "changed": false, "human_verified": false}
+{"id": "t117", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "넉넉한 기한을 긍정적으로 평가한다.", "changed": false, "human_verified": false}
+{"id": "t118", "draft_label": "UNCERTAIN", "label": "UNCERTAIN", "category": "context_dependent", "reason": "엄청 넉넉하지 않다는 완곡한 말이 불만인지 단순 적정 수준 설명인지 모호하다.", "changed": false, "human_verified": false}
+{"id": "t119", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "남은 한 달과 기간 내 사용했다는 사실만 말한다.", "changed": false, "human_verified": false}
+{"id": "t120", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "기한과 냉동 보관 방법을 설명하며 불만 평가는 없다.", "changed": false, "human_verified": false}
+{"id": "t121", "draft_label": "UNCERTAIN", "label": "UNCERTAIN", "category": "context_dependent", "reason": "얼마 남지 않았다는 양보 표현과 문제없이 먹는다는 수용이 함께 있어 불만 의도가 모호하다.", "changed": false, "human_verified": false}
+{"id": "t122", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "기한이 길어 좋았다고 직접 긍정 평가한다.", "changed": false, "human_verified": false}
+{"id": "t123", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "이번 유통기한이 아쉽다고 직접 불만을 표현한다.", "changed": false, "human_verified": false}
+{"id": "t124", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "한 달의 기한이 넉넉하여 좋다고 평가한다.", "changed": false, "human_verified": false}
+{"id": "t125", "draft_label": "UNCERTAIN", "label": "UNCERTAIN", "category": "context_dependent", "reason": "아주 길지는 않지만 다 먹을 양이라는 말이 경미한 불만인지 수용인지 모호하다.", "changed": false, "human_verified": false}
+{"id": "t126", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "맛과 별개로 소비기한이 여유롭지 않다는 단점을 양보절로 말한다.", "changed": false, "human_verified": false}
+{"id": "t127", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "이번 기한이 넉넉하고 좋다고 긍정 평가한다.", "changed": false, "human_verified": false}
+{"id": "t128", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "기한이 길지 않아 원하는 양을 구매해 보관하기 어렵다는 울음 섞인 불만이다.", "changed": false, "human_verified": false}
+{"id": "t129", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "넉넉한 기한과 잘 먹었다는 만족을 표현한다.", "changed": false, "human_verified": false}
+{"id": "t130", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "넉넉한 기한 덕분에 여행 후에도 먹었다는 긍정적인 활용이다.", "changed": false, "human_verified": false}
+{"id": "t131", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "기한이 넉넉해 잘 먹을 것 같다는 만족이다.", "changed": false, "human_verified": false}
+{"id": "t132", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "넉넉한 기한을 아주 좋다고 평가한다.", "changed": false, "human_verified": false}
+{"id": "t133", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "보름 넘게 남았고 간식으로 좋다는 만족 맥락이다.", "changed": false, "human_verified": false}
+{"id": "t134", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "기한이 넉넉한 점이 마음에 든다고 명시한다.", "changed": false, "human_verified": false}
+{"id": "t135", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "잘 받았지만이라는 대조 뒤 기한이 얼마 안 남은 점을 지적한다.", "changed": false, "human_verified": false}
+{"id": "t136", "draft_label": "UNCERTAIN", "label": "UNCERTAIN", "category": "context_dependent", "reason": "기한 때문에 열심히 먹는다는 말이 부담인지 가벼운 설명인지 확정하기 어렵다.", "changed": false, "human_verified": false}
+{"id": "t137", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "context_dependent", "reason": "버거웠던 것은 종전 스무 개 구성이며 현재 열 개 구성은 좋았다는 반전이다.", "changed": false, "human_verified": false}
+{"id": "t138", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "넉넉한 기한의 제품이라 좋다고 직접 평가한다.", "changed": false, "human_verified": false}
+{"id": "t139", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "기한이 엄청 넉넉하다는 긍정 평가다.", "changed": false, "human_verified": false}
+{"id": "t140", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "기한이 길어서 좋다고 직접 평가한다.", "changed": false, "human_verified": false}
+{"id": "t141", "draft_label": "UNCERTAIN", "label": "UNCERTAIN", "category": "context_dependent", "reason": "한 달 기한이라 빨리 먹어야 한다는 말만으로 불만과 중립 안내를 구별하기 어렵다.", "changed": false, "human_verified": false}
+{"id": "t142", "draft_label": "NEG", "label": "NEG", "category": "other", "reason": "짧은 기한 설명뿐 아니라 수분이 많아 귀찮다는 현재 상품의 불편을 명시한다.", "changed": false, "human_verified": false}
+{"id": "t143", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "해당 단위는 기한이 일 년이라는 정보이며 해동 상태 불만은 다른 단위에 있다.", "changed": false, "human_verified": false}
+{"id": "t144", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "기한이 길다고 긍정적으로 평가한다.", "changed": false, "human_verified": false}
+{"id": "t145", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "factual_date", "reason": "남은 기간만 안내하며 짧거나 아쉽다는 평가는 없다.", "changed": false, "human_verified": false}
+{"id": "t146", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "기한이 이 정도면 괜찮다고 수용한다.", "changed": false, "human_verified": false}
+{"id": "t147", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "기한이 넉넉하여 잘 먹었다는 만족이다.", "changed": false, "human_verified": false}
+{"id": "t148", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "넉넉한 기한과 저렴한 구매에 만족한다.", "changed": false, "human_verified": false}
+{"id": "t149", "draft_label": "NEG", "label": "NEG", "category": "expiry_complaint", "reason": "한 달은 있어야 먹는다며 남은 기한이 부족하다고 직접 지적한다.", "changed": false, "human_verified": false}
+{"id": "t150", "draft_label": "NOT_NEG", "label": "NOT_NEG", "category": "expiry_positive", "reason": "넉넉한 소비기한을 다른 장점과 함께 긍정 평가한다.", "changed": false, "human_verified": false}

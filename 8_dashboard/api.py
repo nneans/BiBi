@@ -37,14 +37,14 @@ from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from bibi_reviews.aspect_schema import aspect_profile
-from bibi_reviews.paths import ANALYSIS, CANONICAL_REVIEWS
-from bibi_reviews.products import catalogue
+from bibi_reviews.paths import CANONICAL_REVIEWS, PRODUCT_NAMES
+from bibi_reviews.products import catalogue as read_catalogue
+from bibi_reviews.results import current_results
 
 import review_trace
 
 DASHBOARD = Path(__file__).resolve().parent
 ROOT = DASHBOARD.parent
-RESULTS = ANALYSIS / 'results'
 # One JSON event per line; the last event per (product, said, text) wins, so a report can be undone.
 FEEDBACK = DASHBOARD / 'feedback' / 'misread.jsonl'
 WEB = DASHBOARD / 'web' / 'dist'
@@ -52,11 +52,13 @@ IMAGES = DASHBOARD / 'product-images'
 IMAGE_TYPES = ('.jpg', '.png', '.webp')
 PRODUCT_INFO = DASHBOARD / 'product-info.json'
 OVERALL = 'overall_satisfaction'  # a verdict on the whole product, not a fixable point
-TOP_PRODUCTS = 30
 TOP_COMPLAINTS = 8
 # Aspect rankings use the Wilson lower bound so few opinions count for less; the minimum stops 3 of 4 (bound 30%)
 # from beating 300 of 1000 (bound 27%).
 MIN_OPINIONS = 30
+# Complaint rates are ranked ("불만 비율이 높은 상품") and tested for a rise only with this many opinions: a product
+# with 5 reviews is not news.
+MIN_RANKED_OPINIONS = 100
 WILSON_Z = 1.96
 # Recent = the last 3 complete months; the month the data ends in is partial and left out, or its few days read as
 # a collapse.
@@ -92,18 +94,26 @@ app.add_middleware(GZipMiddleware, minimum_size=1000)
 _LATEST = {'at': 0.0, 'found': {}}
 
 
+@lru_cache(maxsize=2)
+def _catalogue(mtime):
+    return read_catalogue()
+
+
+def catalogue():
+    """bibi_reviews.products.catalogue(), read again only when preprocessing rewrites the product list."""
+    return _catalogue(PRODUCT_NAMES.stat().st_mtime)
+
+
 def latest_results():
-    """product_id -> folder of its newest report.json. Cached for 5 s: one request asks many times."""
+    """product_id -> its current result folder (bibi_reviews.results). Cached for 5 s: one request asks many times."""
     if time.monotonic() - _LATEST['at'] < 5:
         return _LATEST['found']
-    found = {}
-    for report in sorted(RESULTS.glob('*/*/report.json'), key=lambda p: p.stat().st_mtime):
-        found[report.parent.name] = report.parent
+    found = current_results()
     _LATEST.update(at=time.monotonic(), found=found)
     return found
 
 
-@lru_cache(maxsize=64)
+@lru_cache(maxsize=1024)  # every product's report.json: a few MB in all
 def read_json(path, mtime):  # mtime in the key: a rerun is picked up without a restart
     return json.loads(Path(path).read_text(encoding='utf-8'))
 
@@ -284,6 +294,11 @@ def map_complaints(product_id, names):
             if c['aspect'] != OVERALL and not c.get('all_names_reported')]
 
 
+def short_name(report):
+    """The catalogue's short name (reports carry the store's long one)."""
+    return catalogue().get(report['product_id'], {}).get('name') or report['product_name']
+
+
 def summary(report):
     names = aspect_names()
     months, pos, neg = opinions_by_month(report, names)
@@ -319,7 +334,7 @@ def summary(report):
     total_pos, total_neg = sum(pos.values()), sum(neg.values())
     trend = complaint_trend(pos, neg, recent, earlier)
     return {
-        'product_id': report['product_id'], 'name': report['product_name'], 'category': report['category'],
+        'product_id': report['product_id'], 'name': short_name(report), 'category': report['category'],
         'reviews': report['reviews'], 'purchases': report['voices'], 'period': report['period'],
         'data_until': until or data_until(), 'partial_month': partial if partial in months else None,
         'recent_months': recent, 'earlier_months': earlier, 'baseline': kind,
@@ -339,7 +354,7 @@ def summary(report):
 
 
 def rising_products():
-    """product_id -> complaints significantly up lately (BH over the analysed top-30 products)."""
+    """product_id -> complaints significantly up lately (BH over the analysed products with MIN_RANKED_OPINIONS)."""
     return _rising_products(results_stamp(), data_until())
 
 
@@ -349,6 +364,8 @@ def _rising_products(stamp, until):  # the arguments only key the cache
     names = aspect_names()
     for pid, _, report in top_analysed():
         months, pos, neg = opinions_by_month(report, names)
+        if sum(pos.values()) + sum(neg.values()) < MIN_RANKED_OPINIONS:
+            continue  # too few opinions to call a rise: a product with 5 reviews swings by tens of %p
         _, recent, _ = periods(months, built_until(pid, report['period'][1]))
         earlier, _ = baseline(months, recent, report['voices_by_month'])
         tests.append((pid, complaint_trend(pos, neg, recent, earlier)))
@@ -370,10 +387,10 @@ def aspect_names():
 
 
 def top_analysed():
-    """(product_id, catalogue info, report) of the analysed products among the top 30, largest first."""
+    """(product_id, catalogue info, report) of every analysed product, most reviews first."""
     done = latest_results()
     return [(pid, info, load(done[pid] / 'report.json'))
-            for pid, info in list(catalogue().items())[:TOP_PRODUCTS] if pid in done]
+            for pid, info in catalogue().items() if pid in done]
 
 
 def largest_group(report, aspect, label):
@@ -402,7 +419,7 @@ def aspect_row(pid, info, report, code):
     entry = next((a for a in report['aspects'] if a['aspect'] == code), {})
     labels = entry.get('labels', {})
     pos, neg = labels.get('POS', 0), labels.get('NEG', 0)
-    return {'product_id': pid, 'name': report.get('product_name') or info['name'], 'category': info['category'],
+    return {'product_id': pid, 'name': info['name'] or report.get('product_name'), 'category': info['category'],
             'purchases': report['voices'], 'mentions': entry.get('voices', 0), 'pos': pos, 'neg': neg,
             'opinions': pos + neg, 'mention_share': rate(entry.get('voices', 0), report['voices']),
             'pos_share': rate(pos, pos + neg), 'neg_share': rate(neg, pos + neg),
@@ -411,12 +428,22 @@ def aspect_row(pid, info, report, code):
             'top_praise': largest_group(report, code, 'POS'), 'top_complaint': largest_group(report, code, 'NEG')}
 
 
+def opinions_on(report, code):
+    labels = next((a for a in report['aspects'] if a['aspect'] == code), {}).get('labels', {})
+    return labels.get('POS', 0) + labels.get('NEG', 0)
+
+
 @app.get('/api/aspects')
 def aspects():
+    return _aspects(results_stamp())
+
+
+@lru_cache(maxsize=2)
+def _aspects(stamp):
     products_ = top_analysed()
     rows = []
     for a in aspect_profile()['aspects']:
-        enough = sum(aspect_row(pid, info, r, a['code'])['enough_data'] for pid, info, r in products_)
+        enough = sum(opinions_on(r, a['code']) >= MIN_OPINIONS for _, _, r in products_)
         rows.append({'code': a['code'], 'name': a['name'], 'definition': STAFF_DEFINITIONS.get(a['code'], a.get('definition', '')),
                      'verdict': a['code'] == OVERALL, 'products_with_data': enough})
     return {'analysed_products': len(products_), 'min_opinions': MIN_OPINIONS, 'aspects': rows}
@@ -472,14 +499,16 @@ def product_image(product_id: str):
 def _products(stamp):
     done = latest_results()
     rows = []
-    for pid, info in list(catalogue().items())[:TOP_PRODUCTS]:
-        row = {'product_id': pid, **info, 'analyzed': pid in done, 'satisfaction': None, 'complaint_rate': None,
+    for pid, info in catalogue().items():
+        row = {'product_id': pid, **info, 'analyzed': pid in done, 'opinions': 0, 'satisfaction': None,
+               'complaint_rate': None,
                'complaint_recent': None, 'complaint_earlier': None, 'complaints_rising': False, 'top_complaint': None,
                'baseline': None, 'baseline_months': []}
         if pid in done:
             s = summary(load(done[pid] / 'report.json'))
             top = s['top_complaints'][0] if s['top_complaints'] else None
-            row.update(name=s['name'], satisfaction=s['satisfaction'], complaint_rate=s['complaint_rate'],
+            row.update(name=s['name'], opinions=s['praise'] + s['complaints_total'],
+                       satisfaction=s['satisfaction'], complaint_rate=s['complaint_rate'],
                        complaint_recent=s['complaint_recent'], complaint_earlier=s['complaint_earlier'],
                        complaints_rising=s['complaints_rising'], baseline=s['baseline'],
                        baseline_months=s['earlier_months'],
@@ -490,7 +519,8 @@ def _products(stamp):
 
 def results_stamp():
     """Changes whenever any result file or the staff feedback changes: the key of the list caches."""
-    files = [*RESULTS.glob('*/*/report.json'), *RESULTS.glob('*/*/graph.json'), FEEDBACK]
+    folders = latest_results().values()
+    files = [*(f / 'report.json' for f in folders), *(f / 'graph.json' for f in folders), FEEDBACK]
     return tuple((str(f), f.stat().st_mtime) for f in files if f.exists()), data_until()
 
 
@@ -501,8 +531,8 @@ def insights():
 
 @lru_cache(maxsize=2)
 def _insights(stamp):
-    """What got worse lately across the analysed top-30 products: rising products, map groups and aspects, and the
-    3 products with the highest complaint rate."""
+    """What got worse lately across all analysed products: rising products, map groups and aspects, and the 3
+    products with the highest complaint rate (among those with MIN_RANKED_OPINIONS opinions)."""
     names = aspect_names()
     rising = rising_products()
     products_, groups, aspects_ = [], [], {}
@@ -536,7 +566,8 @@ def _insights(stamp):
                                    'earlier_per_month': c.get('earlier_per_month')})
     groups.sort(key=lambda g: -((g['per_100_recent'] or 0) - (g['per_100_earlier'] or 0)))
     products_.sort(key=lambda p: -(p['complaint_recent'] or 0))  # the worst now first, not the biggest seller
-    highest = sorted((r for r in _products(results_stamp()) if r['complaint_rate'] is not None),
+    highest = sorted((r for r in _products(results_stamp())
+                      if r['complaint_rate'] is not None and r['opinions'] >= MIN_RANKED_OPINIONS),
                      key=lambda r: -r['complaint_rate'])[:3]
     return {'data_until': data_until(), 'recent_months': recent or [],
             'rising_products': products_, 'rising_groups': groups,
@@ -559,7 +590,7 @@ def graph(product_id: str):
     return adjust_groups(product_id, load(path))
 
 
-@lru_cache(maxsize=64)
+@lru_cache(maxsize=1024)
 def graph_head(path, mtime):
     """A graph.json without its 1-4 MB of points: what the summaries need."""
     data = json.loads(Path(path).read_text(encoding='utf-8'))
@@ -815,6 +846,7 @@ def _warm():
     try:  # the first screen's two lists take 1-3 s cold: compute them once at start-up
         products()
         insights()
+        aspects()
     except Exception as e:  # noqa: BLE001 - a cold cache is not worth failing the server for
         print('cache warm-up failed:', e)
 

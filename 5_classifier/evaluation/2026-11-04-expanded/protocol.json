@@ -1,0 +1,21 @@
+{
+  "purpose": "Retrain3498 labels and compare with existing530 model on identical held-out examples",
+  "training_data": "5_classifier/data/gold-units-expanded-20261104.jsonl",
+  "training_sha256": "678d4a99a3bb0a883d8bd7155619117bfeb47d89e8cc8f18133446a142488483",
+  "old_model": "5_classifier/model",
+  "new_model": "5_classifier/models/expanded-3498-e60-20261104",
+  "epochs": 60,
+  "batch_size": 16,
+  "lr": 0.0003,
+  "seed": 20261029,
+  "balance_aspects": true,
+  "aspect_threshold": 0.5,
+  "sentiment_threshold": 0.5,
+  "initialize": "same frozen post-trained encoder; fresh rank8 LoRA and heads",
+  "primary_evaluation": "134 latest human POS/NEG/NONE answers, paired unit-level negative detection",
+  "auxiliary_evaluation": "400 fixed held-out units,13-aspect independent AI draft+otherAI review; report separately from human",
+  "text_overlap": "Report full test and subset whose unit text is absent from both training data sets",
+  "no_test_tuning": true,
+  "old_cv_scores": "Historical context only; do not compare oldCV against new full-model test scores",
+  "original_models_and_labels_preserved": true
+}

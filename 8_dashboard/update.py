@@ -2,7 +2,7 @@
 
   python 8_dashboard/update.py preview <new.csv>   what the CSV would add, by the DB import's own rules (read-only)
   python 8_dashboard/update.py run <new.csv>       1 DB backup + import, 2 preprocessing, 3 6_analysis of changed
-                                                   top-30 products, 4 complaint maps, 5 keywords
+                                                   products, 4 their complaint maps, 5 keywords
   python 8_dashboard/update.py refresh             steps 2-5 only: finish an update that stopped half-way
 
 Progress goes to uploads/job.json, which the page polls. uploads/unfinished.json lists the products whose reviews
@@ -31,7 +31,6 @@ HERE = Path(__file__).resolve().parent
 UPLOADS = HERE / 'uploads'
 STATUS = UPLOADS / 'job.json'
 UNFINISHED = UPLOADS / 'unfinished.json'
-TOP_PRODUCTS = 30
 STEPS = [('ingest', 'DB에 반영 (중복 걸러내기)'), ('preprocess', '전처리 다시 만들기'),
          ('analyse', '바뀐 상품 다시 분석'), ('maps', '불만 리뷰 지도'), ('keywords', '리뷰 키워드')]
 MINUTES_PER_PRODUCT = 3  # 6_analysis on this PC's GPU: 85 min for the 30 products
@@ -46,9 +45,9 @@ def ingest_module():
     return module
 
 
-def top_products():
+def all_products():
     from bibi_reviews.products import catalogue
-    return dict(list(catalogue().items())[:TOP_PRODUCTS])
+    return catalogue()
 
 
 def store():
@@ -126,7 +125,7 @@ def compare(path):
                 counts['updated' if old else 'new'] += 1
                 changed_products[r['product_id']] = changed_products.get(r['product_id'], 0) + 1
     s.engine.dispose()
-    top = top_products()
+    top = all_products()
     created = sorted(r['created_at'] for r in records)
     touched = [pid for pid in top if pid in changed_products]
     return {'ok': True, 'file': path.name, **counts,
@@ -259,10 +258,10 @@ def refresh(status, log):
             raise RuntimeError(f'전처리가 멈췄습니다: {e}') from None
         status.step('preprocess', 'done')
 
-        # top-30 products whose reviews changed and are not re-analysed yet, and those without any result
+        # products whose reviews changed and are not re-analysed yet, and those without any result
         current = 'analyse'
         pending = set((unfinished() or {'products': []})['products'])
-        top = top_products()
+        top = all_products()
         times = report_times()
         todo = [pid for pid in top if pid in pending or pid not in times]
         started = time.time()
@@ -282,8 +281,10 @@ def refresh(status, log):
 
         current = 'maps'
         status.step('maps', 'running')
-        ready = [p for p in top if p in after]
+        # maps of the re-analysed products, and of any product that has none yet (all 539 take hours: not each time)
+        ready = [p for p in todo if p not in failed]
         stream([sys.executable, '8_dashboard/build_graph.py', *ready], log)
+        stream([sys.executable, '8_dashboard/build_graph.py', '--all-analysed', '--missing'], log)
         status.step('maps', 'done', f'{len(ready)}개 상품')
         current = 'keywords'
         status.step('keywords', 'running')
@@ -291,7 +292,7 @@ def refresh(status, log):
         status.step('keywords', 'done')
 
         photos = HERE / 'product-images'
-        status.data['missing_photos'] = [top[p]['name'] for p in top
+        status.data['missing_photos'] = [top[p]['name'] for p in todo  # the ones just analysed
                                          if not any((photos / f'{p}{e}').exists() for e in ('.jpg', '.png', '.webp'))]
         if failed:
             status.data.update(state='failed', finished=now(),
@@ -305,11 +306,9 @@ def refresh(status, log):
 
 
 def report_times():
-    """product id -> modification time of its newest report.json."""
-    times = {}
-    for f in (ROOT / '6_analysis' / 'results').glob('*/*/report.json'):
-        times[f.parent.name] = max(times.get(f.parent.name, 0), f.stat().st_mtime)
-    return times
+    """product id -> modification time of its current report.json (bibi_reviews.results)."""
+    from bibi_reviews.results import current_results
+    return {pid: (f / 'report.json').stat().st_mtime for pid, f in current_results().items()}
 
 
 def main():

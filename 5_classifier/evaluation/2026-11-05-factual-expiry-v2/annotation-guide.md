@@ -1,0 +1,7 @@
+# Blind expiry reference
+
+Read `test-annotation.jsonl` only. Do not inspect predictions, inference code, or the proposed correction. Judge each analysis unit in its full review context, about the current product. A unit can mention an expiry date without expressing dissatisfaction. Do not assume a date is too soon without an explicit complaint or contextual evidence. Preserve complaints about short/expired life and wishes for longer life. If an apparently negative expectation is explicitly reversed by the review, consider that reversal. Full-review negativity about an unrelated unit does not make this unit negative.
+
+For each id, write one JSONL object with `id`, `label` (`NEG`, `NOT_NEG`, or `UNCERTAIN`), `category` (`factual_date`, `expiry_complaint`, `expiry_positive`, `context_dependent`, or `other`), and a short Korean `reason`. `NEG` means this unit expresses a complaint, including an implicit but clear complaint. Use `UNCERTAIN` when intent cannot be resolved rather than forcing a binary answer. This reference concerns any complaint in the unit, not whether the taxonomy's quality attribute is correct.
+
+The second AI reviewer reads the same blind inputs and the draft, checks every id, and records `draft_label`, final `label`, `category`, `reason`, and `changed`. Neither stage is human verification. Keep all uncertain cases in the files; exclude them transparently from binary metrics. This is a targeted stratified benchmark, not a random estimate of corpus prevalence.

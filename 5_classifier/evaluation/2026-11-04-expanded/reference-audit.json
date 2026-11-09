@@ -1,0 +1,11 @@
+{
+  "draft_model": "gpt-6.1-sol",
+  "review_model": "gpt-6-astra",
+  "units": 400,
+  "human_verified": false,
+  "purpose": "Held-out auxiliary evaluation reference, never training",
+  "changed": 11,
+  "unknown_units": 8,
+  "source": "fixed400-unit human test sheet; human answers hidden from both AI annotators",
+  "annotation_policy": "4_gold/expansion/ANNOTATION.md"
+}

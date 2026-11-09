@@ -1,0 +1,20 @@
+{
+  "checkpoint_id": "304df302ebf35b904e3e8a787d46f2ec42beafffc7507773976b6db5310d268f",
+  "weights_identical_to_parent": true,
+  "file_sha256": {
+    "adapter_config.json": "83593be0446acd5a808cf21d3cdef1ac374c29395183390ef4b7b1beb2abdbac",
+    "adapter_model.safetensors": "92d2517c52ba1631c4b386a4d1644f767a372547d09c213c0367a35ac6a42b56",
+    "heads.pt": "6cf950f598c7f5b2aec796f3b62f8e563663997de2823009531ec2fa6e39c02d"
+  },
+  "cpu_inference_verified": true,
+  "raw_probabilities_identical": true,
+  "fact_before": {
+    "quality": "NEG"
+  },
+  "fact_after": {
+    "quality": "NONE"
+  },
+  "complaint_retained": {
+    "quality": "NEG"
+  }
+}

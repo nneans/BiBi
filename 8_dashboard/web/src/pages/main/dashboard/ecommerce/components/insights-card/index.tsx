@@ -14,6 +14,9 @@ import {
   shownDelta,
 } from "../tone";
 
+/** rising products shown before "+n개 더 보기" (every analysed product is tested) */
+const RISING_CHIPS = 8;
+
 // Two rows of product chips: complaints rising lately, and the highest complaint share.
 export default function InsightsCard() {
   const t = useTranslations("ecommerce.insights");
@@ -30,6 +33,7 @@ export default function InsightsCard() {
   const fresh = useInsights(version);
   const { products, select } = useSelectedProduct();
   const [last, setLast] = useState(fresh);
+  const [allRising, setAllRising] = useState(false);
   if (fresh && fresh !== last) setLast(fresh);
   const insights = fresh === undefined ? last : fresh;
   // hold the card's place so the blocks below do not jump
@@ -114,14 +118,27 @@ export default function InsightsCard() {
         {row(
           t("rising"),
           rising.length ? (
-            rising.map((p) =>
-              chip(
-                p.product_id,
-                p.name,
-                `▲ ${pointText(rise(p))}%p${p.baseline && p.baseline !== "last_year" ? "*" : ""}`,
-                true,
-              ),
-            )
+            <>
+              {(allRising ? rising : rising.slice(0, RISING_CHIPS)).map((p) =>
+                chip(
+                  p.product_id,
+                  p.name,
+                  `▲ ${pointText(rise(p))}%p${p.baseline && p.baseline !== "last_year" ? "*" : ""}`,
+                  true,
+                ),
+              )}
+              {rising.length > RISING_CHIPS && (
+                <button
+                  type="button"
+                  onClick={() => setAllRising(!allRising)}
+                  className="shrink-0 rounded-full px-3 py-1.5 text-sm font-medium text-brand-600 hover:bg-brand-50 dark:text-brand-400 dark:hover:bg-brand-500/10"
+                >
+                  {allRising
+                    ? t("fewerRising")
+                    : t("moreRising", { n: rising.length - RISING_CHIPS })}
+                </button>
+              )}
+            </>
           ) : (
             <span className={cn("text-sm", MUTED_TEXT)}>{t("noneRising")}</span>
           ),

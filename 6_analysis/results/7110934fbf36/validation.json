@@ -1,0 +1,46 @@
+{
+  "checked_at": "2026-11-04T22:13:21.385605+09:00",
+  "checkpoint_id": "7110934fbf36d081335781b26025ab0d1d8498ec51c677aa8568700aac3fbd85",
+  "products": 539,
+  "source_reviews": 642172,
+  "units": 1373045,
+  "unassigned_units": 364702,
+  "named_topic_groups": 6848,
+  "empty_unit_products": [],
+  "source_hashes_verified": true,
+  "model_reload_verified": true,
+  "schema_verified": true,
+  "report_coverage_verified": true,
+  "all_unit_source_spans_purchase_ids_and_checkpoint_ids_verified_by_exporter": true,
+  "human_verified": false,
+  "export_files": {
+    "aspects.csv": {
+      "bytes": 1889343,
+      "sha256": "627c5319a9846a593eea4d7c78e30a605ac881fa81e908c482f50cde4b553d94"
+    },
+    "coverage.csv": {
+      "bytes": 47222,
+      "sha256": "473796b75db73ea7daf4d2e812826c5e1730e36251e30dc713126db09c1d7aa5"
+    },
+    "evidence.csv": {
+      "bytes": 41209872,
+      "sha256": "b2f588c578843ae077b460aad2a708b7c8e5afbc763e6ea0e709d4046feb3b3d"
+    },
+    "followup_transitions.csv": {
+      "bytes": 33298203,
+      "sha256": "fb9ae864edd4bec08d8b2d952b85c46affb9026d87b55aae401b09d214d87c19"
+    },
+    "index.html": {
+      "bytes": 4150196,
+      "sha256": "8ce715cda7b756e6b2c0f523285e51f2d34e10a9c15c5569565458b90b8bdb23"
+    },
+    "monthly.csv": {
+      "bytes": 4192533,
+      "sha256": "696199e7e1d88d054a4e7afe71cda72d56d7348ab2547e323cb57efe2223a656"
+    },
+    "summary.json": {
+      "bytes": 243157,
+      "sha256": "82e96a7f72376def4993824d454bd9c42f3b65e28bd5e5750368e869ecf75cdc"
+    }
+  }
+}

@@ -8,6 +8,8 @@ export interface Product {
   category: string;
   reviews: number;
   analyzed: boolean;
+  /** praise + complaint opinions: how much the rates below rest on */
+  opinions?: number;
   satisfaction: number | null;
   /** share of complaint opinions (= 1 - satisfaction); recent = last 3 complete months, earlier = the baseline */
   complaint_rate?: number | null;

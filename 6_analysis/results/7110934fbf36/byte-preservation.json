@@ -1,0 +1,11 @@
+{
+  "frozen_files_verified": 603,
+  "validated_bytes_preserved_in_git": true,
+  "reason": "Exact model fingerprints and data audit hashes must survive checkout newline settings",
+  "checkpoint_ids_reconstructed_from_staged_git_objects": {
+    "baseline": "8b1321147cb923d74711ed614e87ba8d1b542832d24ff6441187611095b246e4",
+    "expanded": "7110934fbf36d081335781b26025ab0d1d8498ec51c677aa8568700aac3fbd85"
+  },
+  "expanded_backbone_fingerprint_verified_from_git": true,
+  "expanded_training_data_hash_verified_from_git": true
+}

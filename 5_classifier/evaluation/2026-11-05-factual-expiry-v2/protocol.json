@@ -1,0 +1,47 @@
+{
+  "seed": 20261106,
+  "round": 2,
+  "source_checkpoint": "7110934fbf36d081335781b26025ab0d1d8498ec51c677aa8568700aac3fbd85",
+  "development_units": 0,
+  "test_units": 150,
+  "strata": {
+    "complaint_cue": 50,
+    "date_candidate": 50,
+    "other_expiry": 50
+  },
+  "sampling": "One representative per exact normalized unit; dev/test purchase families disjoint; training purchase/text overlap excluded; prior inspected examples excluded from test",
+  "purpose": "Targeted stratified expiry-unit negative detection; not a prevalence sample of the full review corpus",
+  "label_method": "AI draft plus independent AI review, blind to predictions and decision rule; uncertain cases retained and excluded transparently from scored subset",
+  "human_verified": false,
+  "source_candidate_unique_texts": 3694,
+  "candidate_strata": {
+    "other_expiry": 2406,
+    "date_candidate": 615,
+    "complaint_cue": 673
+  },
+  "additional_exclusions": {
+    "prior_unique_unit_texts": 263,
+    "prior_purchase_families": 262
+  },
+  "frozen_files_sha256": {
+    "dev-annotation.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dev-predictions-before.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dev.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test-annotation.jsonl": "4fd56386e30aeef443722efaad5ba6ed0c162c8c65924d7c9d731f29d06fc5ba",
+    "test-predictions-before.jsonl": "e794349b3b61a23a9c8122b5840292e2cc99ef34bb01d1cedbd4cfecfd13917a",
+    "test.jsonl": "e42b9e1c9699bc86f8e7b1230e4738e6c8cd56dad3487837217708b04c00bae0"
+  },
+  "frozen_decision_policy": {
+    "id": "factual-expiry-v2",
+    "source_sha256": "83d51eb4346d7ad73e64d9bf3a4cc47821cb062739cc4811f3ac44279d721e7d",
+    "base_source_sha256": "074a29bfd2889c533cbbb1f19ed0231074ef10b19fa130a6a815f15512aa211a"
+  },
+  "policy_checkpoint_id": "484fc725cf460e91da44f1f27da23de699293da05a21f64d822d49e6c4830d96",
+  "policy_freeze": "v2 finalized from v1 independent code review before round2 held-out scoring; all round1/dev/inspected override texts and purchase families excluded",
+  "sampling_script_sha256": "7ac945e04dabc8b8b8b4763b96f7448e6a1b57f69f7f8d8246668f32c4b22b0b",
+  "exclusion_source_sha256": {
+    "5_classifier/evaluation/2026-11-05-factual-expiry/dev.jsonl": "362d0109357d07686f3cff5dc884d9bc690471e3a90d0bed6e58054e39fa4bfa",
+    "5_classifier/evaluation/2026-11-05-factual-expiry/test.jsonl": "8dd8b0ed4ea4188321a0cd91e29514bcfdf70ca4b21206b7a08b0a945275eda7",
+    "7_report/complaints/results/2026-11-05-factual-expiry/overrides.jsonl": "97e583646ecc514ca0cdbf50a627c797bfc6dc86d3af40eefa59ad82af39bd29"
+  }
+}

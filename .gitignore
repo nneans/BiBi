@@ -22,8 +22,5 @@ archive/
 /*.pdf
 /*.pptx
 
-# Per-product analysis units are ~100 MB each: only the example product's are kept (296889036)
-6_analysis/results/*/*/units.jsonl
-
 # Wrangler (Cloudflare) cache
 .wrangler/

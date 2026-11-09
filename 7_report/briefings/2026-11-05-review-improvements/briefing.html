@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>비비수산 · 4주차 이후 추가 보고</title><style>
+:root{--ink:#172c3a;--teal:#006b68;--light:#e8f3f1;--blue:#315e86;--red:#b04431;--sand:#f7eee8;--muted:#52636b;--line:#cdd8da}
+*{box-sizing:border-box}body{margin:0;background:#dfe5e6;color:var(--ink);font-family:"Malgun Gothic","맑은 고딕",sans-serif;font-size:24px;line-height:1.5;font-weight:400}
+.toolbar{max-width:1122px;margin:22px auto;display:flex;justify-content:space-between;align-items:center;font-size:15px}.toolbar button{font:inherit;padding:10px 22px;background:var(--ink);color:white;border:0;border-radius:4px;cursor:pointer}
+.slide{width:1122px;height:793px;background:white;margin:24px auto;padding:44px 56px 54px;position:relative;overflow:hidden;break-after:page;page-break-after:always}
+.slide:last-of-type{break-after:auto;page-break-after:auto}.eyebrow{font-size:17px;font-weight:700;color:var(--teal);letter-spacing:.04em;margin:0 0 12px}.slide h1,.slide h2{font-size:43px;line-height:1.3;letter-spacing:-1.5px;margin:0 0 14px;font-weight:800}.slide h1{font-size:62px;line-height:1.2;letter-spacing:-2px}.lead{font-size:23px;color:var(--muted);margin:0 0 24px}.foot{position:absolute;left:56px;right:56px;bottom:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;font-size:13px;line-height:1.5;color:var(--muted)}.foot p{margin:0;max-width:925px}.page{font-size:16px;font-weight:700;color:var(--teal);white-space:nowrap}
+.cover{border-top:12px solid var(--teal)}.cover .eyebrow{margin:6px 0 25px}.cover .lead{margin-top:22px}.cover .hero-line{width:80px;height:6px;background:var(--teal);margin:32px 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.two{display:grid;grid-template-columns:1fr 1fr;gap:44px}.metric{border-top:2px solid var(--line);padding-top:16px}.metric .num{font-size:47px;line-height:1.3;font-weight:800;letter-spacing:-1.5px}.metric p{font-size:19px;margin:6px 0}.metric small{font-size:14px;color:var(--muted);display:block}.teal{color:var(--teal)}.red{color:var(--red)}.muted{color:var(--muted)}.small{font-size:18px}.big{font-size:64px;font-weight:800;letter-spacing:-2px}.rule{height:1px;background:var(--line);margin:22px 0}.band{background:var(--light);padding:16px 22px;font-size:23px;margin-top:22px;border-left:5px solid var(--teal)}
+blockquote{margin:20px 0 28px;border-left:6px solid var(--teal);padding:15px 24px;background:#f4f7f7;font-size:31px;font-weight:700;line-height:1.65;letter-spacing:-.5px}blockquote small{display:block;font-size:15px;color:var(--muted);margin-top:9px;font-weight:400}.quote-neg{color:var(--red);text-decoration:underline;text-decoration-color:#d9b0a5;text-underline-offset:6px}
+.lane{border-top:3px solid var(--teal);padding-top:18px}.lane .symbol{font-size:35px;font-weight:800;color:var(--teal)}.lane h3{font-size:27px;margin:8px 0}.lane p{font-size:21px;margin:0;color:var(--muted)}.lane.neg{border-color:var(--red)}.lane.neg .symbol{color:var(--red)}.label{font-size:17px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.bars{margin-top:22px}.bar-row{display:grid;grid-template-columns:155px 1fr 175px;align-items:center;gap:18px;margin:18px 0}.bar-label{font-size:21px;font-weight:700}.bar-track{height:54px;background:#f0f3f4;position:relative}.bar-fill{height:100%;background:var(--blue)}.bar-fill.new{background:var(--teal)}.bar-fill.bad{background:var(--red)}.bar-value{font-size:32px;line-height:1.25;font-weight:800;white-space:nowrap}.bar-value small{font-size:16px;font-weight:400;display:block;color:var(--muted)}.axis{margin-left:173px;margin-right:193px;display:flex;justify-content:space-between;font-size:15px;color:var(--muted)}
+.process{display:flex;gap:12px;align-items:center;margin-top:28px}.step{flex:1;text-align:center;padding:15px 0;border-bottom:3px solid var(--line);font-size:22px;font-weight:700}.arrow{font-size:28px;color:var(--muted)}.tiny{font-size:15px;color:var(--muted)}.pill{display:inline-block;background:var(--light);padding:4px 12px;font-size:18px;font-weight:700;color:var(--teal)}
+.comparison-head{font-size:25px;font-weight:800;margin:4px 0 18px}.tally{display:flex;gap:9px;align-items:center;margin-top:22px}.dot{width:21px;height:21px;background:var(--teal);border-radius:50%;display:inline-block}.dot.miss{background:white;border:2px solid var(--red)}.stat-note{font-size:22px;margin:16px 0}.stat-note strong{font-size:30px}.split-stats{display:flex;align-items:center;gap:36px;padding-top:14px}.split-stats .change{font-size:59px;font-weight:800;line-height:1.1}.split-stats p{margin:8px 0;font-size:20px}
+.topic-flow{display:grid;grid-template-columns:1fr 38px 1fr;gap:14px;align-items:center;font-size:23px}.topic-box{border-top:3px solid var(--line);padding:12px 0}.topic-box.new{border-color:var(--teal)}.topic-quote{font-size:22px;font-weight:700;margin:12px 0}.topic-note{font-size:16px;color:var(--muted);margin-top:8px}.topic-stack{margin-top:24px}.topic-stack article+article{margin-top:28px}
+.decision{border-collapse:collapse;width:100%;font-size:21px;margin-top:18px}.decision th{text-align:left;font-size:17px;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--ink)}.decision td{padding:20px 12px;border-bottom:1px solid var(--line);vertical-align:middle}.decision td:first-child{width:53%;font-weight:700}.decision td small{display:block;font-size:15px;font-weight:400;color:var(--muted);margin-top:6px}.decision .factual{background:var(--light)}.decision strong{font-size:23px}
+.result-grid{display:grid;grid-template-columns:1.08fr 1fr;gap:44px;margin-top:25px}.result-grid .bar-row{grid-template-columns:70px 1fr 75px;gap:13px;margin:22px 0}.result-grid .bar-value{font-size:38px}.result-grid .bar-track{height:54px}.result-grid .bar-label{font-size:21px}.result-grid .label{font-size:22px;color:var(--ink)}.retained{border-left:1px solid var(--line);padding-left:36px}.retained .big{font-size:57px}.retained p{margin:3px 0 12px;font-size:20px}.submetrics{display:flex;gap:32px;justify-content:space-between;border-top:1px solid var(--line);margin-top:22px;padding-top:18px;font-size:19px}.submetrics strong{font-size:24px;display:block}
+.count-trio{display:grid;grid-template-columns:repeat(3,1fr);margin:35px 0 27px}.count-trio div+div{border-left:1px solid var(--line);padding-left:34px}.count-trio .big{font-size:66px}.count-trio p{font-size:22px;margin:0}.count-trio small{font-size:15px;color:var(--muted)}.control-row{display:grid;grid-template-columns:1fr 1fr;gap:35px;border-top:2px solid var(--line);padding-top:20px}.control-row p{font-size:21px;margin:4px 0}.control-row strong{font-size:31px}
+.action{border-top:4px solid var(--teal);padding-top:16px}.action .n{font-size:44px;line-height:1;font-weight:800;color:var(--teal)}.action h3{font-size:27px;line-height:1.45;margin:16px 0 14px}.action p{font-size:21px;color:var(--muted);margin:0}.action-example{font-size:18px!important;color:var(--ink)!important;margin-top:17px!important}
+.speaker{max-width:1122px;margin:30px auto 50px;padding:25px 35px;background:white;font-size:18px}.speaker summary{font-size:21px;font-weight:700;cursor:pointer}.speaker li{margin:12px 0}.speaker a{color:var(--teal)}
+@page{size:A4 landscape;margin:0}@media print{html,body{background:white;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar,.speaker{display:none!important}.slide{width:297mm;height:210mm;margin:0;box-shadow:none}.slide:last-of-type{break-after:auto;page-break-after:auto}}
+@media screen and (max-width:1160px){.toolbar{margin:16px 20px}.slide{margin:24px 16px}.speaker{margin-left:16px;margin-right:16px}}
+
+.compact h2{font-size:40px;margin-bottom:10px}.compact .eyebrow{margin-bottom:8px}.compact .lead{font-size:21px;margin-bottom:20px}
+.mini h3{font-size:24px;line-height:1.4;margin:0 0 12px}.mini .bar-row{grid-template-columns:64px 1fr 92px;gap:13px;margin:14px 0}.mini .bar-track{height:42px}.mini .bar-label{font-size:21px}.mini .bar-value{font-size:30px}.mini .bar-value small{font-size:15px}.mini p{font-size:18px;margin:8px 0 0}.mini .axis{margin:0 105px 0 77px;font-size:14px}
+.separator{border-top:1px solid var(--line);margin:24px 0 20px}.compact .foot{font-size:13px}.mini .bar-row.three-bars{margin:12px 0}.mini .bar-row.three-bars .bar-track{height:36px}.mini .bar-row.three-bars .bar-value{font-size:27px}
+.move{border-top:3px solid var(--line);padding-top:11px}.move q{font-size:22px;font-weight:700;quotes:'“' '”'}.move .move-line{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:22px;margin-top:10px}.move p{font-size:16px;color:var(--muted);margin:7px 0}
+.compact .decision{font-size:20px;margin-top:6px}.compact .decision td{padding:15px 12px}.compact .decision th{padding:7px 12px}.compact .decision td:first-child{width:57%}.compact .decision strong{font-size:22px}
+.impact{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid var(--line);padding-top:12px;margin-top:20px}.impact strong{font-size:47px;color:var(--teal);margin-right:12px}.impact span{font-size:20px}.impact p{font-size:15px;color:var(--muted);margin:0}.compact .band{font-size:21px;padding:13px 20px;margin-top:18px}.compact .comparison-head{font-size:24px}.compact .small{font-size:19px}.retain-stat{font-size:60px;font-weight:800;color:var(--teal);line-height:1.3;margin-top:22px}.control-caption{font-size:17px;margin-top:12px;color:var(--muted)}
+</style></head><body>
+<div class="toolbar"><span>4주차 이후 추가 보고 · 10분 · A4 가로 4장</span><button onclick="window.print()">인쇄 / PDF로 저장</button></div>
+
+<section class="slide compact" aria-labelledby="s1">
+<p class="eyebrow">비비수산 · 4주차 이후 추가 보고 · 2026.11.05</p>
+<h2 id="s1">전체 분석과 학습 보강을 완료했습니다</h2>
+<p class="lead">분석 범위 확대와 모델 성능 변화를 함께 확인했습니다.</p>
+<div class="two">
+ <div class="mini"><h3>분석 상품 수 · 지난 발표 → 이번</h3>
+  <div class="bar-row"><span class="bar-label">지난</span><div class="bar-track"><div class="bar-fill" style="width:5.566%"></div></div><div class="bar-value">30<small>상품</small></div></div>
+  <div class="bar-row"><span class="bar-label">이번</span><div class="bar-track"><div class="bar-fill new" style="width:100%"></div></div><div class="bar-value teal">539<small>상품</small></div></div>
+  <p>분석 리뷰 <strong>412,729 → 642,172건</strong></p>
+ </div>
+ <div class="mini"><h3>학습에 쓴 문장 · 비교 모델 기준</h3>
+  <div class="bar-row"><span class="bar-label">기존</span><div class="bar-track"><div class="bar-fill" style="width:15.152%"></div></div><div class="bar-value">530<small>문장</small></div></div>
+  <div class="bar-row"><span class="bar-label">확장</span><div class="bar-track"><div class="bar-fill new" style="width:100%"></div></div><div class="bar-value teal">3,498<small>문장</small></div></div>
+  <p>추가 2,968개: AI 초안 + 독립 AI 검토</p>
+ </div>
+</div>
+<div class="separator"></div>
+<div class="two">
+ <div class="mini"><h3>불만이 아닌데 불만으로 분류</h3>
+  <div class="bar-row"><span class="bar-label">기존</span><div class="bar-track"><div class="bar-fill bad" style="width:100%"></div></div><strong class="bar-value red">7개</strong></div>
+  <div class="bar-row"><span class="bar-label">확장</span><div class="bar-track"><div class="bar-fill new" style="width:42.857%"></div></div><strong class="bar-value teal">3개</strong></div>
+ </div>
+ <div class="mini"><h3>실제 불만 11개 중 찾아낸 문장</h3><div class="retain-stat">9 → 9개</div><p>놓친 불만도 <strong>2 → 2개</strong>로 유지</p><p class="muted">동일한 사람 판정 134개로 전후 비교</p></div>
+</div>
+<div class="foot"><p>분석 범위는 4주차 자료 1쪽과 비교했습니다. 성능은 현재 고정 시험의 기존·확장 모델 비교이며, 4주차의 정밀도·재현율과 평가 기준이 다릅니다. 지난 발표의 ‘800개’는 추가 의견 단위 799개의 반올림으로, 위의 실제 학습 문장 수와 다릅니다. 추가 라벨은 사람 정답이 아닙니다.</p><span class="page">01 / 04</span></div>
+</section>
+
+<section class="slide compact" aria-labelledby="s2">
+<p class="eyebrow">같은 리뷰의 전후 비교 · 집계와 주제 배정</p>
+<h2 id="s2">불만 집계와 주제 배정이 함께 바뀌었습니다</h2>
+<p class="lead">같은 539개 상품 · 1,373,045개 분석 문장을 모델별로 대조했습니다.</p>
+<div class="two">
+ <div class="mini"><h3>불만을 포함한 구매 묶음 비율</h3>
+  <div class="bar-row three-bars"><span class="bar-label">기존</span><div class="bar-track"><div class="bar-fill" style="width:89.493%"></div></div><div class="bar-value">13.42%<small>61,615구매</small></div></div>
+  <div class="bar-row three-bars"><span class="bar-label">확장</span><div class="bar-track"><div class="bar-fill new" style="width:63.955%"></div></div><div class="bar-value teal">9.59%<small>44,033구매</small></div></div>
+  <div class="bar-row three-bars"><span class="bar-label">보정</span><div class="bar-track"><div class="bar-fill new" style="width:63.846%"></div></div><div class="bar-value teal">9.58%<small>43,957구매</small></div></div>
+  <div class="axis"><span>0%</span><span>5%</span><span>10%</span><span>15%</span></div>
+  <p>전체 구매 묶음 458,990개 기준</p>
+ </div>
+ <div class="mini"><h3>이름이 붙은 불만 주제 묶음 수</h3>
+  <div class="bar-row"><span class="bar-label">기존</span><div class="bar-track"><div class="bar-fill" style="width:99.545%"></div></div><div class="bar-value">1,095</div></div>
+  <div class="bar-row"><span class="bar-label">확장</span><div class="bar-track"><div class="bar-fill new" style="width:54.364%"></div></div><div class="bar-value teal">598</div></div>
+  <p>분류 정리와 표본 부족이 함께 작용했습니다.</p><p class="muted">주제 수 감소만으로 품질 향상을 뜻하지 않습니다.</p>
+ </div>
+</div>
+<div class="two" style="margin-top:12px">
+ <div class="move"><q>다만 치즈가 쭉 늘어나진 않았어요.</q><div class="move-line"><span>원재료 구성 불만</span><span>→</span><strong class="teal">식감 불만</strong></div><p>대표 연결에서 실제 재배정 115문장 · 108구매</p></div>
+ <div class="move"><q>다만 소분 살짝 번거로운건 있음</q><div class="move-line"><span>포장·원재료 불만</span><span>→</span><strong class="teal">조리 편의 불만</strong></div><p>대표 연결에서 실제 재배정 66문장 · 64구매</p></div>
+</div>
+<div class="band">동일 리뷰의 분석 판정 변화이며, 실제 고객 불만 감소를 뜻하지 않습니다.</div>
+<div class="foot"><p>구매 묶음은 원 리뷰와 한달사용 후기를 연결한 단위입니다. 주제 수는 상품×속성별 군집 합계이며 날짜 보정 전 결과입니다. 속성 미배정 문장은 21.50→26.56%, 표본 부족으로 주제를 만들지 못한 부정 속성 판정은 23.20→33.48%로 늘었습니다. 아래 두 사례는 선별 사례입니다.</p><span class="page">02 / 04</span></div>
+</section>
+
+<section class="slide compact" aria-labelledby="s3">
+<p class="eyebrow">남아 있던 사실 문장 오탐 · 좁은 규칙으로 보정</p>
+<h2 id="s3">날짜 안내는 보정하고, 기한 부담 표현은 유지했습니다</h2>
+<p class="lead">학습 가중치는 그대로 두고, 날짜만 안내하는 상태·신선도 불만 판정을 보정했습니다.</p>
+<table class="decision" aria-label="날짜 보정과 불만 보존 사례"><thead><tr><th>원문과 문맥</th><th>적용 전</th><th>적용 후</th></tr></thead><tbody>
+ <tr class="factual"><td>“유통기한 5월4일까지고요.”<small>뒤 문맥은 맛있고 저렴하게 잘 먹겠다는 내용</small></td><td><strong class="red">상태 불만</strong></td><td><strong class="teal">날짜 안내</strong></td></tr>
+ <tr><td>“유통기한이 임박해 다소 아쉽네요”</td><td>상태 불만</td><td><strong class="red">불만 유지</strong></td></tr>
+ <tr><td>“유통기한이 9월 30일까지네요.”<small>문맥: “하루에 한개씩은 의무적으로 먹어야할듯”</small></td><td>상태 불만</td><td><strong>기존 판정 유지</strong></td></tr>
+</tbody></table>
+<div class="impact"><div><strong>84</strong><span>문장 보정</span><p>전체 1,373,045개 중</p></div><div><strong>78</strong><span>리뷰 불만 제외</span><p>48,423 → 48,345개</p></div><div><strong>76</strong><span>구매 불만 제외</span><p>44,033 → 43,957개</p></div></div>
+<p class="control-caption">기존 사람 시험 134개와 AI 보조 기준 398개에서는 예측·점수가 유지됐습니다.</p>
+<div class="foot"><p>재학습이 아닌 판단 규칙 추가입니다. 원시 확률과 변경 사유를 보존했습니다. 짧음·임박·아쉬움 및 알려진 소비 부담·대조 단서가 있으면 보정을 피하지만 모든 간접 불만을 이해하는 규칙은 아닙니다. 변경 84개 전체가 사람 검수로 확인된 오류는 아니며, 보정 후 군집은 재생성하지 않았습니다.</p><span class="page">03 / 04</span></div>
+</section>
+
+<section class="slide compact" aria-labelledby="s4">
+<p class="eyebrow">날짜 보정의 성능 비교 · 기존 사례와 새 시험 구분</p>
+<h2 id="s4">기존 사례는 개선, 새 시험에서는 점수가 같았습니다</h2>
+<p class="lead">AI 초안과 다른 AI 검수 기준입니다. 두 시험 모두 사람 정답은 아닙니다.</p>
+<div class="two" style="margin-top:22px">
+ <div class="mini"><h3>기존 사례 재확인 · 136개</h3><p class="muted" style="margin-bottom:18px">이미 검토에 사용한 사례 · 새 검증 아님</p>
+  <div class="bar-row"><span class="bar-label">전</span><div class="bar-track"><div class="bar-fill bad" style="width:88.889%"></div></div><strong class="bar-value red">24개</strong></div>
+  <div class="bar-row"><span class="bar-label">후</span><div class="bar-track"><div class="bar-fill new" style="width:74.074%"></div></div><strong class="bar-value teal">20개</strong></div>
+  <p>불만 오탐 <strong>4개 감소</strong></p><p>실제 불만 탐지 <strong>40/56개</strong> · 놓침 16개 유지</p><p class="muted">오탐·놓침 균형 점수(F1) 66.7 → 69.0%</p>
+ </div>
+ <div class="mini"><h3>새로 분리한 시험 · 133개</h3><p class="muted" style="margin-bottom:18px">150개 중 불확실 17개 제외</p>
+  <div class="bar-row"><span class="bar-label">전</span><div class="bar-track"><div class="bar-fill bad" style="width:100%"></div></div><strong class="bar-value red">27개</strong></div>
+  <div class="bar-row"><span class="bar-label">후</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><strong class="bar-value">27개</strong></div>
+  <p>규칙 적용 <strong>0개 · 점수 동일</strong></p><p>실제 불만 탐지 <strong>32/43개</strong> · 놓침 11개 유지</p><p class="muted">오탐·놓침 균형 점수(F1) 62.7 → 62.7%</p>
+ </div>
+</div>
+<div class="band" style="margin-top:28px">새로운 표현까지 개선된다는 근거는 아직 부족합니다.<br><strong>다음 확인: 보정 84개 원문과 남은 오탐·놓침에 대한 사람 검수</strong></div>
+<div class="foot"><p>막대는 불만이 아닌데 불만으로 분류한 문장 수이며 두 그래프의 축은 0–27개로 같습니다. 기존 시험은 150개 중 불확실 14개를 제외했습니다. 새 시험은 학습·기존 개발/시험·이미 검토한 변경 문장과 같은 표현/구매를 제외한 유통기한 층화 표본으로, 전체 오류율을 추정할 수 없습니다.</p><span class="page">04 / 04</span></div>
+</section>
+
+<details class="speaker"><summary>발표자 메모 · 총 10분 (인쇄에서는 제외)</summary><ol>
+<li><strong>0:00–2:30 · 1쪽</strong> 이전 발표에서 설명한 분석 방법은 생략합니다. 지난 30개 상품에서 이번 전체 539개로 확대했고, 리뷰는 41만여 건에서 64만여 건으로 늘었습니다. 현재 비교 모델의 실제 학습 문장은 530개에서 3,498개로 늘었습니다. 지난 발표의 ‘800개’는 추가 의견 단위를 반올림한 수라 기준이 다릅니다. 아래는 같은 사람 판정 134개로 두 모델을 비교한 결과입니다. 오탐은 7개에서 3개로 줄었고, 실제 불만 탐지는 11개 중 9개로 같습니다. 불만 표본이 작아 넓은 정확도 보장으로 해석하기 어렵습니다.</li>
+<li><strong>2:30–5:30 · 2쪽</strong> 여기부터는 분석 범위가 같은 539개 상품의 비교입니다. 불만으로 분류한 구매 묶음 비율과 주제 수가 달라졌습니다. 고객 불만이 실제로 줄었다는 뜻은 아닙니다. 미배정과 표본 부족도 늘었기 때문에 주제 감소만을 성과로 보지 않습니다. 지난번과 같은 상품 불만 소개를 반복하는 대신, 아래 두 사례에서 분류가 어떻게 바뀌었는지를 보여드립니다. 늘어남 불만은 식감으로, 소분 불편은 조리 편의로 재배정된 문장들이 있습니다.</li>
+<li><strong>5:30–7:30 · 3쪽</strong> 이번에는 남은 오류 중 날짜 사실을 불만으로 잡는 문제를 보정했습니다. 날짜만 적힌 문장은 안내로 바꾸지만 임박해서 아쉽다거나 의무적으로 먹어야 한다는 문맥은 그대로 둡니다. 신경망을 다시 학습한 작업은 아닙니다. 전체 137만여 문장 중 84개 판정이 달라졌고, 리뷰 78개·구매 76개가 부정 집계에서 빠졌습니다. 모두 사람이 확인한 오류는 아니므로 변경 원문과 이유를 남겼습니다.</li>
+<li><strong>7:30–10:00 · 4쪽</strong> 왼쪽은 이미 확인한 사례를 다시 계산한 결과로, 오탐 24개가 20개가 됩니다. 새 검증이라는 뜻은 아닙니다. 오른쪽 새 시험에서는 규칙이 적용된 사례가 없어 오탐 27개와 점수가 그대로였습니다. 좁은 보정의 적용 범위와 새로운 표현에 대한 한계를 함께 보여드린 것입니다. 다음은 변경 84개와 남은 오탐·놓침에 대한 사람 검수입니다. 마지막 30초 정도는 질문을 받습니다.</li>
+</ol><p>인쇄: A4 · 가로 · 배율 100% · 여백 없음 · 머리글/바닥글 끄기 · 배경 그래픽 켜기. PDF에는 이 설정을 반영했습니다.</p></details>
+</body></html>

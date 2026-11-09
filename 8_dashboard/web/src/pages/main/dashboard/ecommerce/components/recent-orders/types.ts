@@ -6,6 +6,8 @@ export interface Product {
   reviews: number;
   /** share of complaint opinions; null = not analysed yet */
   rate: number | null;
+  /** enough opinions to rank by rate and change (tone.MIN_RANKED_OPINIONS) */
+  ranked: boolean;
   /** last 3 complete months minus the months before */
   delta: number | null;
   rising: boolean;

@@ -71,11 +71,17 @@ export const sumMonths = (
 ) => (months ?? []).reduce((a, m) => a + (by[s.months.indexOf(m)] ?? 0), 0);
 
 /** Plain mean of the analysed products' complaint share and this product's place (1 = most complaints). */
+/** a product's complaint rate is ranked and averaged only with this many opinions (api.MIN_RANKED_OPINIONS) */
+export const MIN_RANKED_OPINIONS = 100;
+
+export const ranked = (p: Product) =>
+  p.complaint_rate != null && (p.opinions ?? 0) >= MIN_RANKED_OPINIONS;
+
 export function complaintStanding(
   products: Product[] | null | undefined,
   id: string | null,
 ) {
-  const rated = (products ?? []).filter((p) => p.complaint_rate != null);
+  const rated = (products ?? []).filter(ranked);
   const avg = rated.length
     ? rated.reduce((a, p) => a + (p.complaint_rate ?? 0), 0) / rated.length
     : null;

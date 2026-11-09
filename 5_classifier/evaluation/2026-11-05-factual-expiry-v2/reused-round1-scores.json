@@ -1,0 +1,67 @@
+{
+  "status": "reused_reference_not_fresh_validation",
+  "reason": "v2 followed review of v1 outputs and corpus; do not present these as new held-out scores",
+  "policy": {
+    "id": "factual-expiry-v2",
+    "source_sha256": "83d51eb4346d7ad73e64d9bf3a4cc47821cb062739cc4811f3ac44279d721e7d",
+    "base_source_sha256": "074a29bfd2889c533cbbb1f19ed0231074ef10b19fa130a6a815f15512aa211a"
+  },
+  "before": {
+    "tp": 40,
+    "fp": 24,
+    "fn": 16,
+    "tn": 56,
+    "scored": 136,
+    "excluded_uncertain": [
+      "t008",
+      "t011",
+      "t016",
+      "t035",
+      "t054",
+      "t073",
+      "t081",
+      "t085",
+      "t086",
+      "t118",
+      "t121",
+      "t125",
+      "t136",
+      "t141"
+    ],
+    "precision": 0.625,
+    "recall": 0.7142857142857143,
+    "f1": 0.6666666666666666
+  },
+  "after": {
+    "tp": 40,
+    "fp": 20,
+    "fn": 16,
+    "tn": 60,
+    "scored": 136,
+    "excluded_uncertain": [
+      "t008",
+      "t011",
+      "t016",
+      "t035",
+      "t054",
+      "t073",
+      "t081",
+      "t085",
+      "t086",
+      "t118",
+      "t121",
+      "t125",
+      "t136",
+      "t141"
+    ],
+    "precision": 0.6666666666666666,
+    "recall": 0.7142857142857143,
+    "f1": 0.6896551724137931
+  },
+  "changed_ids": [
+    "t055",
+    "t076",
+    "t091",
+    "t097"
+  ]
+}

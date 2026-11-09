@@ -1,0 +1,35 @@
+{
+  "seed": 20261105,
+  "source_checkpoint": "7110934fbf36d081335781b26025ab0d1d8498ec51c677aa8568700aac3fbd85",
+  "development_units": 30,
+  "test_units": 150,
+  "strata": {
+    "complaint_cue": 50,
+    "date_candidate": 50,
+    "other_expiry": 50
+  },
+  "sampling": "One representative per exact normalized unit; dev/test purchase families disjoint; training purchase/text overlap excluded; prior inspected examples excluded from test",
+  "purpose": "Targeted stratified expiry-unit negative detection; not a prevalence sample of the full review corpus",
+  "label_method": "AI draft plus independent AI review, blind to predictions and decision rule; uncertain cases retained and excluded transparently from scored subset",
+  "human_verified": false,
+  "source_candidate_unique_texts": 4029,
+  "candidate_strata": {
+    "other_expiry": 2489,
+    "date_candidate": 790,
+    "complaint_cue": 750
+  },
+  "frozen_files_sha256": {
+    "dev-annotation.jsonl": "c2a224fa2ff87de498b40f20ce8cc5760cd400a6c09b1e2f662010e4f30b4512",
+    "dev-predictions-before.jsonl": "21c45324e9a4dedd0f06c8b86ae9aacf1b633e7f155e8498caea722f7d9ff1e6",
+    "dev.jsonl": "362d0109357d07686f3cff5dc884d9bc690471e3a90d0bed6e58054e39fa4bfa",
+    "test-annotation.jsonl": "11de97ea55072fef481f94afbae997f4704dee3d24af15c1ad89959a5a6e3332",
+    "test-predictions-before.jsonl": "bb5f7ec6c454d0ceb263138bb2f10630e1798c408cb842720dfa820a5ac7ea12",
+    "test.jsonl": "8dd8b0ed4ea4188321a0cd91e29514bcfdf70ca4b21206b7a08b0a945275eda7"
+  },
+  "frozen_decision_policy": {
+    "id": "factual-expiry-v1",
+    "source_sha256": "074a29bfd2889c533cbbb1f19ed0231074ef10b19fa130a6a815f15512aa211a"
+  },
+  "policy_checkpoint_id": "304df302ebf35b904e3e8a787d46f2ec42beafffc7507773976b6db5310d268f",
+  "policy_freeze": "Finalized on development30 before held-out test scoring; weights unchanged"
+}

@@ -1,0 +1,10 @@
+{
+  "input_units": 32,
+  "minimum_cosine_vs_cpu_fp32": 0.9999978542327881,
+  "mean_cosine": 0.9999986886978149,
+  "padded_token_budget": 8192,
+  "max_batch_size": 64,
+  "sample_product": "4483859229",
+  "sample_reviews": 475,
+  "same_pinned_kure": true
+}

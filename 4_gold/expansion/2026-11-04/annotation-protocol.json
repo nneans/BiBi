@@ -1,0 +1,11 @@
+{
+  "authorization": "user chose AI draft + other AI review on 2026-11-04",
+  "draft_model": "gpt-6.1-sol",
+  "review_model": "gpt-6-astra",
+  "prompt_file": "4_gold/expansion/ANNOTATION.md",
+  "stars_and_model_scores_hidden": true,
+  "humans_verified_new_labels": false,
+  "review_method": "independent semantic reading before comparing draft; retain source and both judgments",
+  "legacy_labels_are_not_current_schema": true,
+  "base_current_schema_units": 530
+}

@@ -44,7 +44,8 @@ GOLD = GOLD_DIR / 'gold-300' / 'gold-300-final.json'
 
 # step 5: shared LoRA + aspect / per-aspect sentiment heads on the frozen encoder (bibi_reviews.joint_lora)
 CLASSIFIER = ROOT / '5_classifier'
-JOINT_MODEL = CLASSIFIER / 'model'
+BASELINE_JOINT_MODEL = CLASSIFIER / 'model'
+JOINT_MODEL = CLASSIFIER / 'models' / 'expanded-3498-factual-expiry-v2-20261105'
 
 # step 6: per-product analysis
 ANALYSIS = ROOT / '6_analysis'

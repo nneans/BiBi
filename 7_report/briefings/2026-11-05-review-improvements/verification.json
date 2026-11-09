@@ -1,0 +1,68 @@
+{
+  "revision": "deduplicated against prior3/4week presentations,10pages to4",
+  "pages": 4,
+  "page_size": "A4 landscape",
+  "browser_page_errors": [],
+  "no_page_clipping_or_footer_overlap": true,
+  "rendered_pdf_all_pages": true,
+  "layout": [
+    {
+      "page": 1,
+      "width": 1122,
+      "height": 793,
+      "scroll": 793,
+      "footerGap": 77.3125,
+      "horizontalOverflow": 0
+    },
+    {
+      "page": 2,
+      "width": 1122,
+      "height": 793,
+      "scroll": 793,
+      "footerGap": 27.40625,
+      "horizontalOverflow": 0
+    },
+    {
+      "page": 3,
+      "width": 1122,
+      "height": 793,
+      "scroll": 793,
+      "footerGap": 93,
+      "horizontalOverflow": 0
+    },
+    {
+      "page": 4,
+      "width": 1122,
+      "height": 793,
+      "scroll": 793,
+      "footerGap": 122.40625,
+      "horizontalOverflow": 0
+    }
+  ],
+  "output_sha256": {
+    "briefing.html": "07002857f841eab1ddff3654369ec2ec1c2e1449ab7ffcd1512ed8e25ef88dab",
+    "briefing.pdf": "c1a0615cd9b24b177a91ea79ef3bd453a22c8ff448d85cdebe93df4f11211002",
+    "sources.json": "14fa62c4cec476908422f35adc6bbc0440557f34cef9a9e64c72f8272d431a13"
+  },
+  "source_hashes_verified": 10,
+  "prior_presentation_files_checked": 3,
+  "prior_pptx_modified": false,
+  "analytic_model_code_changed": false,
+  "model_tests": "Not rerun; presentation-only revision. Previous code release passed119tests.",
+  "visual_review": "All4full-resolutionPDFpages inspected by author and independent reviewer; noCritical/Important findings; no clipping/crowding",
+  "remote_publication": {
+    "status": "verified",
+    "payload_commit": "98a87e258f3d12502d5f186c6aae7bc0c80ca00e",
+    "remote_paths_verified": 6,
+    "html_pdf_download_bytes_match": true
+  },
+  "independent_review": {
+    "ready": true,
+    "prior_deck_slides_checked": 13,
+    "prior_week4_script_read": true,
+    "prior_week3_deck_checked": true,
+    "all4printed_pages_checked": true,
+    "data_source_hashes_checked": 10,
+    "original_reference_file_hashes_checked": 3
+  }
+}

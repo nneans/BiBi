@@ -31,6 +31,21 @@ def test_one_unit_can_be_positive_freshness_and_negative_price():
     assert all(r['units'] == 2 and r['reviews'] == 1 and r['purchases'] == 1 for r in totals)
 
 
+def test_repeated_text_is_inferred_once_without_merging_reviews():
+    class CountingModel(AspectModel):
+        def predict(self, texts):
+            assert texts == ['first', 'second']
+            scores = super().predict(texts)
+            scores['aspect'][0, 0] = .1
+            return scores
+    rows = [{'unit': text, 'review_id': str(i), 'product_id': 'p'}
+            for i, text in enumerate(['first', 'second', 'first'])]
+    result = annotate_units(rows, CountingModel())
+    assert [r['review_id'] for r in result] == ['0', '1', '2']
+    assert result[0]['aspect_sentiments'] == result[2]['aspect_sentiments'] == {'price': 'NEG'}
+    assert result[1]['aspect_sentiments'] == {'freshness': 'POS', 'price': 'NEG'}
+
+
 def test_low_scores_and_untrained_states_are_review_not_none():
     model = AspectModel()
     model.info = {**model.info, 'sentiment_threshold': .99}
@@ -78,3 +93,22 @@ def test_null_purchase_ids_fall_back_without_collapsing_distinct_reviews():
     for row in rows:
         row['voice'] = 'same-purchase'
     assert summarize_units(rows)[0]['purchases'] == 1
+
+
+def test_versioned_policy_is_applied_per_context_after_text_deduplication():
+    from bibi_reviews.decision_policy import policy_metadata
+
+    class DateModel(AspectModel):
+        info = {**AspectModel.info, 'aspect_labels': ['price', 'quality', 'texture'],
+                'decision_policy': policy_metadata()}
+
+        def predict(self, texts):
+            assert texts == ['유통기한 5월4일까지고요.']
+            return super().predict(texts)
+
+    rows = [{'unit': '유통기한 5월4일까지고요.', 'review': context}
+            for context in ['유통기한 5월4일까지고요. 맛있어요', '유통기한 5월4일까지고요. 너무 짧아요']]
+    after = annotate_units(rows, DateModel())
+    assert after[0]['aspect_sentiments']['quality'] == 'NONE'
+    assert after[1]['aspect_sentiments']['quality'] == 'NEG'
+    assert after[0]['aspect_sentiment_scores'] == after[1]['aspect_sentiment_scores']

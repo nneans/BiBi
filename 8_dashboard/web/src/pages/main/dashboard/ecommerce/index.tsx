@@ -136,7 +136,7 @@ export default function EcommercePage() {
       />
       <PageMeta
         title={summary ? `${summary.name} | 비비수산 대시보드` : "비비수산 대시보드"}
-        description="리뷰 많은 상품 30개와 상품별 리뷰 분석: 불만 비율, 불만 리뷰 지도, 리뷰 키워드"
+        description="상품별 리뷰 분석: 불만 비율, 불만 리뷰 지도, 리뷰 키워드"
       />
 
       <div className="print:hidden">

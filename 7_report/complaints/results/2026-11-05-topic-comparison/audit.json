@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-11-05T02:08:49.831768+09:00",
+  "complete_data_validation": true,
+  "comparison_code_commit": "091e548d05efa283db5e16fa6f631e5c7af3bb49",
+  "producer_code_commit": "85a81740849f4f1cf0e94a7d8d21ec189961f407",
+  "paired_products": 539,
+  "paired_units": 1373045,
+  "negative_nodes": 8257,
+  "overlap_edges": 21922,
+  "negative_aspect_reassigned_unique_units": 10188,
+  "group_origin_partition_verified": true,
+  "product_totals_and7007_replay_rows_verified": true,
+  "original_and_expanded_defaults_preserved": true,
+  "existing_result_directories_preserved": true,
+  "report_links_verified": 1106,
+  "lfs_objects_verified": 539,
+  "tests": {
+    "command": "python -m pytest tests 3_kcelectra/test_rtd_core.py -q",
+    "passed": 102,
+    "warnings": 1
+  },
+  "independent_code_review": "No Critical/Important findings; includes64 exhaustive NEG-set-pair checks",
+  "human_verified": false,
+  "qualitative_cases_are_selected_not_random": true,
+  "output_sha256": {
+    "baseline-replay-deltas.csv": "ee4713329d570509e4ff1a37624b31f3a3516f23ab047c612c7b5186d99019cd",
+    "candidate-contexts.jsonl": "95336377a321197badadac8369111c0ae423e81131d9e2e7a6bf1d2164725dee",
+    "edge-examples.jsonl": "f91acb236147f09aeb69223ab1999a7d5c418767ed1404db8defc89b200b8ffe",
+    "negative-topic-counts.png": "178a8bc290b99a8c0754a8bb52e60386881dbb615d298463b6b7e058990de085",
+    "new-topic-origins.png": "46f33fa7597d9c43b750696aa29ceaa7eaf4f8a4b9961e51e1836ca27a122e11",
+    "product-aspects.csv": "df2aa5cf7b1183a6b66f4ce6df64e445292d6455b83ad437d358fae2d67ba21a",
+    "products.csv": "ea2d9f52bf92571181f1db7e5ff854d89611cafd512dff0639277f36626f7035",
+    "README.md": "ae44399e58ff17fd300eea44d5f5a75a6f2af25d18ce99dc3ba1597bba0c673c",
+    "reassignment-examples.jsonl": "bd708e81500fad47685f7d32f753472e03f3d86384524b15f941036248faf670",
+    "summary.json": "ab5639f9f26030b0ff96fa0b329148796b7335d2e2fa2f638f7ea64cdb44ca36",
+    "topic-edges.csv": "eba3498bc7f47812bea0df9864639d859f231d4e6a21613fafe210837e34ec50",
+    "topic-views.json": "a6350bfb4472051801628e7f1119b518eca1916d2a6a76684481edf30d908c9b",
+    "topics.csv": "ad398a451380c66afcc68c42799562b39340daa4e272932781f8573d7efce225"
+  },
+  "independent_artifact_review": "No Critical/Important findings; totals, all8257 nodes,7007 replay rows and24 selected full contexts verified",
+  "plots_visually_checked": true,
+  "git_snapshot_byte_verification": {
+    "regular_frozen_files": 558,
+    "lfs_pointers": 539,
+    "exact_bytes_preserved": true
+  }
+}

@@ -29,6 +29,8 @@ import { Link, useSearchParams } from "react-router";
 
 const DEFAULT_ASPECT = "packaging";
 const SHORT_LIST = 5;
+/** low-data products are named under the cards up to this many, else only counted */
+const FEW_NAMED = 12;
 
 type Side = "praise" | "complaint";
 type Order = "share" | "count";
@@ -559,17 +561,22 @@ export default function AspectsPage() {
 
           {few.length > 0 && (
             <p className="col-span-12 text-xs text-gray-500 dark:text-gray-400">
-              {t("fewOpinions", {
-                min: detail!.min_opinions,
-                list: few
-                  .map((r) =>
-                    t("fewItem", {
-                      name: r.name,
-                      count: r.opinions.toLocaleString(),
-                    }),
-                  )
-                  .join(", "),
-              })}
+              {few.length > FEW_NAMED
+                ? t("fewOpinionsCount", {
+                    min: detail!.min_opinions,
+                    count: few.length,
+                  })
+                : t("fewOpinions", {
+                    min: detail!.min_opinions,
+                    list: few
+                      .map((r) =>
+                        t("fewItem", {
+                          name: r.name,
+                          count: r.opinions.toLocaleString(),
+                        }),
+                      )
+                      .join(", "),
+                  })}
             </p>
           )}
         </div>

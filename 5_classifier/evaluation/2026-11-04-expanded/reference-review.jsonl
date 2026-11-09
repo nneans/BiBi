@@ -1,0 +1,400 @@
+{"id": "t001", "s": {"overall_satisfaction": "POS"}}
+{"id": "t002", "s": {}}
+{"id": "t003", "s": {"texture": "NEG"}}
+{"id": "t004", "s": {"price": "POS"}}
+{"id": "t005", "s": {"taste": "POS"}}
+{"id": "t006", "s": {"packaging": "POS"}}
+{"id": "t007", "s": {"taste": "POS"}}
+{"id": "t008", "s": {"quantity": "POS"}}
+{"id": "t009", "s": {"delivery": "POS"}}
+{"id": "t010", "s": {"taste": "NEG"}}
+{"id": "t011", "s": {}, "n": "튀김 외 방법을 묻는 문장으로 앞 단위의 식감 평가를 가져오지 않음."}
+{"id": "t012", "s": {"quality": "NEG"}}
+{"id": "t013", "s": {}}
+{"id": "t014", "s": {}}
+{"id": "t015", "s": {}}
+{"id": "t016", "s": {"freshness": "POS"}}
+{"id": "t017", "s": {"taste": "POS"}}
+{"id": "t018", "s": {"overall_satisfaction": "POS"}}
+{"id": "t019", "s": {"delivery": "POS"}}
+{"id": "t020", "s": {}}
+{"id": "t021", "s": {"overall_satisfaction": "POS"}}
+{"id": "t022", "s": {}, "n": "초안 대조 재검토: 추가 냉매가 불필요하다는 가정으로 기본 포장 충분 여부는 확정하기 어려움. 독립초판 packaging POS를 불확실로 수정.", "u": ["packaging"]}
+{"id": "t023", "s": {"packaging": "NEG"}}
+{"id": "t024", "s": {"freshness": "POS"}}
+{"id": "t025", "s": {}}
+{"id": "t026", "s": {"overall_satisfaction": "POS"}}
+{"id": "t027", "s": {"taste": "POS"}}
+{"id": "t028", "s": {}}
+{"id": "t029", "s": {}, "n": "상품명을 본 행위만 있는 절이며 불일치 판단은 뒤 절에 있음."}
+{"id": "t030", "s": {}}
+{"id": "t031", "s": {}}
+{"id": "t032", "s": {"taste": "NEG"}, "n": "앞 절의 과도한 매운맛 때문에 밥 없이는 먹기 어렵다는 평가."}
+{"id": "t033", "s": {"taste": "POS"}}
+{"id": "t034", "s": {"overall_satisfaction": "POS"}}
+{"id": "t035", "s": {}}
+{"id": "t036", "s": {}, "n": "시장 구매의 번거로움으로 현재 제품 조리 평가 아님."}
+{"id": "t037", "s": {"quantity": "POS"}}
+{"id": "t038", "s": {"taste": "POS"}}
+{"id": "t039", "s": {}, "n": "예전 제품의 맛을 회상하며 현재 맛 평가는 다음 단위."}
+{"id": "t040", "s": {"delivery": "POS"}}
+{"id": "t041", "s": {"delivery": "POS"}}
+{"id": "t042", "s": {"price": "POS"}}
+{"id": "t043", "s": {"overall_satisfaction": "POS"}}
+{"id": "t044", "s": {}}
+{"id": "t045", "s": {}}
+{"id": "t046", "s": {"taste": "POS"}}
+{"id": "t047", "s": {"taste": "NEG"}}
+{"id": "t048", "s": {}}
+{"id": "t049", "s": {"taste": "POS"}}
+{"id": "t050", "s": {"delivery": "POS"}}
+{"id": "t051", "s": {"ingredient_composition": "POS", "texture": "POS"}}
+{"id": "t052", "s": {"taste": "POS"}}
+{"id": "t053", "s": {"taste": "POS"}}
+{"id": "t054", "s": {"price": "POS", "taste": "POS"}}
+{"id": "t055", "s": {"taste": "NONE", "cooking_convenience": "POS"}, "n": "초안 대조 후 유지: 간이 어느 정도 된 사실(taste NONE)과 별도 간 없이 편한 점은 분리. 맛이 좋다는 앞 단위 평가는 옮기지 않음."}
+{"id": "t056", "s": {"overall_satisfaction": "POS"}}
+{"id": "t057", "s": {"overall_satisfaction": "POS"}}
+{"id": "t058", "s": {"overall_satisfaction": "POS"}}
+{"id": "t059", "s": {"delivery": "POS"}}
+{"id": "t060", "s": {}, "n": "섭취량을 바꾼 행위인 절이며 앞 절의 매운맛 평가를 옮기지 않음."}
+{"id": "t061", "s": {}}
+{"id": "t062", "s": {}, "n": "코스트코의 다른 김치전에 대한 편의 평가."}
+{"id": "t063", "s": {}}
+{"id": "t064", "s": {"overall_satisfaction": "POS"}}
+{"id": "t065", "s": {"quantity": "POS"}}
+{"id": "t066", "s": {"taste": "POS"}}
+{"id": "t067", "s": {"delivery": "POS"}}
+{"id": "t068", "s": {}}
+{"id": "t069", "s": {}}
+{"id": "t070", "s": {"texture": "NEG"}}
+{"id": "t071", "s": {}}
+{"id": "t072", "s": {"taste": "POS"}}
+{"id": "t073", "s": {"taste": "NEG"}}
+{"id": "t074", "s": {}}
+{"id": "t075", "s": {"taste": "POS"}}
+{"id": "t076", "s": {"overall_satisfaction": "POS"}}
+{"id": "t077", "s": {"texture": "POS"}}
+{"id": "t078", "s": {"taste": "POS"}}
+{"id": "t079", "s": {}, "n": "다음 구매 계획이며 양 부족 평가는 앞 단위."}
+{"id": "t080", "s": {"quality": "NEG"}, "n": "생연어가 얼어서 도착한 상태를 불만으로 표현."}
+{"id": "t081", "s": {}}
+{"id": "t082", "s": {"quantity": "NONE"}}
+{"id": "t083", "s": {"delivery": "POS", "packaging": "POS"}}
+{"id": "t084", "s": {}}
+{"id": "t085", "s": {"taste": "POS"}}
+{"id": "t086", "s": {"taste": "POS"}}
+{"id": "t087", "s": {"overall_satisfaction": "NEG"}}
+{"id": "t088", "s": {}, "u": ["freshness", "quality"], "n": "소비기한 넉넉함은 속성 경계 미정."}
+{"id": "t089", "s": {}}
+{"id": "t090", "s": {"quantity": "POS"}}
+{"id": "t091", "s": {"overall_satisfaction": "POS"}}
+{"id": "t092", "s": {"cooking_result": "NEG"}}
+{"id": "t093", "s": {}}
+{"id": "t094", "s": {}}
+{"id": "t095", "s": {}}
+{"id": "t096", "s": {"overall_satisfaction": "POS"}}
+{"id": "t097", "s": {"taste": "POS", "overall_satisfaction": "POS"}}
+{"id": "t098", "s": {"packaging": "POS"}}
+{"id": "t099", "s": {}}
+{"id": "t100", "s": {"quantity": "NONE"}}
+{"id": "t101", "s": {"taste": "NEG"}}
+{"id": "t102", "s": {"overall_satisfaction": "POS"}}
+{"id": "t103", "s": {"taste": "POS"}}
+{"id": "t104", "s": {"quantity": "POS"}}
+{"id": "t105", "s": {"taste": "NEG"}, "n": "너무 짜서 오래 짠기를 빼야 한다는 조언."}
+{"id": "t106", "s": {"price": "POS"}}
+{"id": "t107", "s": {"taste": "POS"}}
+{"id": "t108", "s": {"price": "POS"}}
+{"id": "t109", "s": {"taste": "POS"}}
+{"id": "t110", "s": {}}
+{"id": "t111", "s": {"overall_satisfaction": "POS"}}
+{"id": "t112", "s": {"delivery": "POS"}}
+{"id": "t113", "s": {"cooking_convenience": "POS"}}
+{"id": "t114", "s": {"price": "POS"}}
+{"id": "t115", "s": {"delivery": "NONE", "overall_satisfaction": "POS"}, "n": "배송 도착은 사실이고 잘 먹었다는 만족 표현. 해동 상태는 앞 단위."}
+{"id": "t116", "s": {"overall_satisfaction": "POS", "price": "POS", "delivery": "POS"}}
+{"id": "t117", "s": {"taste": "POS"}}
+{"id": "t118", "s": {}}
+{"id": "t119", "s": {"quality": "NEG"}}
+{"id": "t120", "s": {"delivery": "POS"}}
+{"id": "t121", "s": {"taste": "NEG"}}
+{"id": "t122", "s": {"cooking_convenience": "POS"}, "n": "깔끔한 사전 손질에 대한 평가."}
+{"id": "t123", "s": {}}
+{"id": "t124", "s": {"overall_satisfaction": "POS"}}
+{"id": "t125", "s": {"overall_satisfaction": "POS"}}
+{"id": "t126", "s": {"price": "NONE"}}
+{"id": "t127", "s": {"taste": "POS"}}
+{"id": "t128", "s": {"taste": "POS"}}
+{"id": "t129", "s": {"price": "POS"}}
+{"id": "t130", "s": {}}
+{"id": "t131", "s": {}, "n": "초안 대조 재검토: 덜 단 맛·국산 밀에 대한 믿음이 구매 동기인지 실제 속성 호평인지 경계 불명확. 독립초판 s:{}에서 두 속성 불확실로 수정.", "u": ["taste", "ingredient_composition"]}
+{"id": "t132", "s": {"taste": "POS"}}
+{"id": "t133", "s": {"overall_satisfaction": "POS"}}
+{"id": "t134", "s": {"taste": "POS"}}
+{"id": "t135", "s": {}}
+{"id": "t136", "s": {"price": "POS"}}
+{"id": "t137", "s": {"freshness": "POS"}}
+{"id": "t138", "s": {"taste": "POS"}}
+{"id": "t139", "s": {"overall_satisfaction": "POS"}, "n": "초안 대조 재검토: 다른 상품·이전 버전과 대비하지 않은 동일 상품 구매 만족을 직접 표현함. 독립초판 s:{}를 종합 긍정으로 수정."}
+{"id": "t140", "s": {"quantity": "NEG", "cooking_result": "NEG"}, "n": "너무 두꺼워 전 용도로 부적합하여 탕으로 전환."}
+{"id": "t141", "s": {"price": "POS"}}
+{"id": "t142", "s": {"taste": "NONE"}, "n": "짭짤함 자체의 호불호 없이 이어서 무난하다고 표현."}
+{"id": "t143", "s": {}, "n": "먹기 전 기대를 구매 동기로 말함."}
+{"id": "t144", "s": {"quantity": "NONE"}, "n": "한 사이즈 큰 옵션도 주문한 사실이며 아직 평가하지 않음."}
+{"id": "t145", "s": {"overall_satisfaction": "POS"}}
+{"id": "t146", "s": {"cooking_convenience": "POS"}}
+{"id": "t147", "s": {}, "n": "초안 대조 재검토: 믿음의 대상은 구매처이며 식품 자체의 평가가 아님. 독립초판 overall_satisfaction POS를 제거."}
+{"id": "t148", "s": {}}
+{"id": "t149", "s": {}}
+{"id": "t150", "s": {}}
+{"id": "t151", "s": {"taste": "POS"}}
+{"id": "t152", "s": {"overall_satisfaction": "POS"}}
+{"id": "t153", "s": {"price": "POS", "overall_satisfaction": "POS"}}
+{"id": "t154", "s": {}}
+{"id": "t155", "s": {"cooking_convenience": "POS"}}
+{"id": "t156", "s": {"overall_satisfaction": "NEG"}, "n": "부족 배송 보상 상담에 대한 불만; 이 단위 자체에는 부족량 평가 없음."}
+{"id": "t157", "s": {"overall_satisfaction": "POS"}}
+{"id": "t158", "s": {}}
+{"id": "t159", "s": {"overall_satisfaction": "POS"}}
+{"id": "t160", "s": {"ingredient_composition": "NEG"}, "n": "닭다리살 이외 부위가 섞인 듯하다는 구성 불만."}
+{"id": "t161", "s": {"quantity": "NONE"}, "n": "다른 무게 옵션을 여러 번 구매한 사실이며 이 단위에 중량 부족 평가는 없음."}
+{"id": "t162", "s": {"quantity": "POS"}}
+{"id": "t163", "s": {}}
+{"id": "t164", "s": {"taste": "POS"}}
+{"id": "t165", "s": {}}
+{"id": "t166", "s": {"overall_satisfaction": "POS"}}
+{"id": "t167", "s": {"quantity": "POS"}}
+{"id": "t168", "s": {}}
+{"id": "t169", "s": {}, "n": "의미가 없는 문장 끝 조각."}
+{"id": "t170", "s": {"quantity": "POS"}}
+{"id": "t171", "s": {}}
+{"id": "t172", "s": {"overall_satisfaction": "NEG"}, "n": "원산지를 알고 구매를 후회한다는 불만; 안내 누락 주장 없음."}
+{"id": "t173", "s": {"quantity": "POS"}}
+{"id": "t174", "s": {}}
+{"id": "t175", "s": {"taste": "POS"}, "n": "초안 대조 재검토: 같은 문장의 맛 평가가 생략된 대상으로 이어져 먹을 만하다는 완화된 긍정은 맛을 가리킴. 독립초판 overall_satisfaction POS를 taste POS로 수정."}
+{"id": "t176", "s": {"quantity": "POS"}}
+{"id": "t177", "s": {"overall_satisfaction": "POS"}}
+{"id": "t178", "s": {}}
+{"id": "t179", "s": {"quantity": "POS"}}
+{"id": "t180", "s": {"taste": "POS"}}
+{"id": "t181", "s": {"taste": "NEG"}}
+{"id": "t182", "s": {"overall_satisfaction": "POS"}}
+{"id": "t183", "s": {}, "n": "다른 후기에서 들은 기대이며 현재 신선도 평가는 뒤 단위."}
+{"id": "t184", "s": {}}
+{"id": "t185", "s": {}}
+{"id": "t186", "s": {}}
+{"id": "t187", "s": {}}
+{"id": "t188", "s": {"taste": "POS"}}
+{"id": "t189", "s": {"overall_satisfaction": "POS"}, "n": "초안 대조 후 유지: 하나씩 꺼내 먹는 용도 만족이며 조리·손질·소분 수고가 편하다는 명시는 없음."}
+{"id": "t190", "s": {"overall_satisfaction": "POS"}}
+{"id": "t191", "s": {}, "n": "초안 대조 재검토: 아직 먹기 전 맛 기대를 속성 평가로 포함할지 정의 불명확. 독립초판 s:{}에서 taste 불확실 추가.", "u": ["taste"]}
+{"id": "t192", "s": {"quality": "NEG"}, "n": "검은 점과 피가 나오는 제품 상태에 대한 불만; 부패 단정 없음."}
+{"id": "t193", "s": {"price": "NEG", "quantity": "NEG"}}
+{"id": "t194", "s": {"overall_satisfaction": "POS"}}
+{"id": "t195", "s": {"price": "POS"}}
+{"id": "t196", "s": {"taste": "POS"}}
+{"id": "t197", "s": {}, "u": ["taste", "freshness", "quality", "delivery", "packaging", "price", "quantity", "texture", "ingredient_composition", "cooking_convenience", "cooking_result", "description_match", "overall_satisfaction"], "n": "상품명 치즈스틱과 단일 리뷰의 치즈볼 대상이 달라 전체 맥락으로도 대상을 확정할 수 없음."}
+{"id": "t198", "s": {"taste": "POS"}}
+{"id": "t199", "s": {}}
+{"id": "t200", "s": {"texture": "POS"}}
+{"id": "t201", "s": {"cooking_convenience": "POS", "price": "POS"}, "n": "시식 전이지만 간편성과 저렴함을 직접 평가함."}
+{"id": "t202", "s": {"ingredient_composition": "NEG"}}
+{"id": "t203", "s": {}}
+{"id": "t204", "s": {}}
+{"id": "t205", "s": {"overall_satisfaction": "POS"}}
+{"id": "t206", "s": {"taste": "NEG"}}
+{"id": "t207", "s": {"taste": "POS"}}
+{"id": "t208", "s": {"taste": "POS"}}
+{"id": "t209", "s": {"quantity": "NEG"}, "n": "한입에 한 마리라는 표현으로 너무 작다는 불만을 구체화."}
+{"id": "t210", "s": {"price": "NEG", "taste": "POS"}}
+{"id": "t211", "s": {}}
+{"id": "t212", "s": {}}
+{"id": "t213", "s": {}}
+{"id": "t214", "s": {"cooking_convenience": "NONE"}, "n": "초안 대조 후 유지: 사전 손질된 사실은 cooking_convenience NONE이며 편하다는 평가는 다음 절에 있음."}
+{"id": "t215", "s": {"cooking_convenience": "POS", "overall_satisfaction": "POS"}}
+{"id": "t216", "s": {"quantity": "POS"}, "n": "재료 비율이 아니라 생선 살의 풍성한 양 평가."}
+{"id": "t217", "s": {"price": "POS"}}
+{"id": "t218", "s": {"overall_satisfaction": "POS"}}
+{"id": "t219", "s": {"overall_satisfaction": "POS"}}
+{"id": "t220", "s": {"delivery": "POS"}}
+{"id": "t221", "s": {}}
+{"id": "t222", "s": {"taste": "POS"}}
+{"id": "t223", "s": {"quantity": "POS"}}
+{"id": "t224", "s": {"overall_satisfaction": "POS"}}
+{"id": "t225", "s": {"taste": "POS"}}
+{"id": "t226", "s": {"quality": "POS"}}
+{"id": "t227", "s": {}}
+{"id": "t228", "s": {"freshness": "POS"}}
+{"id": "t229", "s": {"price": "POS"}}
+{"id": "t230", "s": {"taste": "POS"}}
+{"id": "t231", "s": {"taste": "NEG"}}
+{"id": "t232", "s": {}}
+{"id": "t233", "s": {"quantity": "POS", "price": "POS"}}
+{"id": "t234", "s": {}, "n": "비싼 외식 구매를 하지 않아도 된다는 문장의 앞 절; 현재 상품의 비싼 가격 아님."}
+{"id": "t235", "s": {"taste": "POS"}}
+{"id": "t236", "s": {}, "n": "진라면에 대한 비유로 현재 만두의 평가를 추가하지 않음."}
+{"id": "t237", "s": {"packaging": "NEG"}, "n": "맞지 않는 뚜껑 때문에 보관이 어렵다는 불만."}
+{"id": "t238", "s": {"overall_satisfaction": "NEG", "quantity": "NONE", "ingredient_composition": "NEG", "quality": "NEG"}, "n": "초안 대조 후 유지: 내장 2kg의 전체 중량은 명시적 사실(quantity NONE), 소창자 비율과 풀어진 순대 상태는 별도 불만."}
+{"id": "t239", "s": {"texture": "NEG"}}
+{"id": "t240", "s": {}, "n": "잘 먹고 있다는 평가에서 분리된 어미 조각만 있음."}
+{"id": "t241", "s": {"overall_satisfaction": "POS"}}
+{"id": "t242", "s": {"freshness": "POS"}}
+{"id": "t243", "s": {}}
+{"id": "t244", "s": {"quality": "NEG"}}
+{"id": "t245", "s": {"taste": "POS"}}
+{"id": "t246", "s": {"taste": "POS"}}
+{"id": "t247", "s": {"quality": "NEG"}}
+{"id": "t248", "s": {"delivery": "POS"}}
+{"id": "t249", "s": {}}
+{"id": "t250", "s": {"taste": "NEG"}}
+{"id": "t251", "s": {"quality": "POS"}}
+{"id": "t252", "s": {"taste": "NEG"}, "n": "생선의 기름진 풍미가 아쉽다는 평가."}
+{"id": "t253", "s": {}}
+{"id": "t254", "s": {"delivery": "POS"}}
+{"id": "t255", "s": {}}
+{"id": "t256", "s": {}}
+{"id": "t257", "s": {}, "n": "할인 희망 요청으로 현재 가격 평가나 구체적 구매 사실 없음."}
+{"id": "t258", "s": {}}
+{"id": "t259", "s": {"taste": "POS"}}
+{"id": "t260", "s": {"taste": "POS"}}
+{"id": "t261", "s": {"delivery": "POS"}}
+{"id": "t262", "s": {"packaging": "POS"}}
+{"id": "t263", "s": {"overall_satisfaction": "POS"}}
+{"id": "t264", "s": {"price": "POS"}}
+{"id": "t265", "s": {"overall_satisfaction": "POS"}}
+{"id": "t266", "s": {"overall_satisfaction": "POS"}}
+{"id": "t267", "s": {}}
+{"id": "t268", "s": {"taste": "POS"}}
+{"id": "t269", "s": {"delivery": "POS"}}
+{"id": "t270", "s": {"packaging": "POS"}}
+{"id": "t271", "s": {}}
+{"id": "t272", "s": {"taste": "POS"}}
+{"id": "t273", "s": {}}
+{"id": "t274", "s": {"price": "POS"}}
+{"id": "t275", "s": {"taste": "POS"}}
+{"id": "t276", "s": {"packaging": "NONE"}, "n": "보냉 얼음이 그대로라는 사실; 제품이 녹은 평가는 다른 절."}
+{"id": "t277", "s": {"overall_satisfaction": "POS"}}
+{"id": "t278", "s": {}}
+{"id": "t279", "s": {"freshness": "POS"}}
+{"id": "t280", "s": {"taste": "POS"}, "n": "초안 대조 재검토: 귯굿은 바로 앞 맛 칭찬을 강화하며 별도 종합 만족을 추가할 근거가 약함. 독립초판 overall_satisfaction POS를 제거."}
+{"id": "t281", "s": {"price": "NONE"}}
+{"id": "t282", "s": {"taste": "NEG"}, "n": "너무 매워 한 개 이상 못 먹는다는 불만."}
+{"id": "t283", "s": {}}
+{"id": "t284", "s": {"taste": "POS"}}
+{"id": "t285", "s": {"packaging": "NONE"}, "n": "드라이아이스 추가 선택 사실; 누락과 해동 불만은 다음 단위."}
+{"id": "t286", "s": {}}
+{"id": "t287", "s": {"overall_satisfaction": "NEG"}, "n": "기대와 다르다는 불만이며 상세페이지 약속 근거 없음."}
+{"id": "t288", "s": {}, "u": ["taste", "freshness", "quality", "delivery", "packaging", "price", "quantity", "texture", "ingredient_composition", "cooking_convenience", "cooking_result", "description_match", "overall_satisfaction"], "n": "기능·내구성·잔고장에 관한 리뷰로 식품 크래미를 가리키는지 확정 불가."}
+{"id": "t289", "s": {}}
+{"id": "t290", "s": {}, "u": ["freshness", "quality"], "n": "짧은 유통기한 평가의 속성 경계 미정."}
+{"id": "t291", "s": {"taste": "POS"}}
+{"id": "t292", "s": {"quality": "NEG"}, "n": "얇은 새우가 잘 부서지는 손상 불만."}
+{"id": "t293", "s": {"taste": "POS"}, "n": "초안 대조 재검토: 다른 상품·버전 대비 없이 동일 사세 상품의 맛있는 경험을 직접 언급함. 독립초판 s:{}를 taste POS로 수정."}
+{"id": "t294", "s": {"overall_satisfaction": "POS"}}
+{"id": "t295", "s": {}}
+{"id": "t296", "s": {"price": "POS", "taste": "POS"}}
+{"id": "t297", "s": {}, "n": "초안 대조 재검토: 항상 믿는 대상은 비비수산 구매처이며 현재 식품 자체 평가는 없음. 독립초판 overall_satisfaction POS를 제거."}
+{"id": "t298", "s": {}}
+{"id": "t299", "s": {}, "n": "일반적인 무사 수령 인사로 배송 속성 자동 부여하지 않음."}
+{"id": "t300", "s": {}}
+{"id": "t301", "s": {}}
+{"id": "t302", "s": {"taste": "POS"}}
+{"id": "t303", "s": {}, "n": "초안 대조 후 유지: 다음 구매 여부 고민만 있는 절이며 앞의 실망·포장·크기 평가를 옮기지 않음."}
+{"id": "t304", "s": {"delivery": "POS"}}
+{"id": "t305", "s": {}, "u": ["freshness", "quality"], "n": "유통기한을 확인하지 못한 아쉬움; 기한 적정성 속성 경계 미정."}
+{"id": "t306", "s": {"quantity": "NEG"}}
+{"id": "t307", "s": {"quantity": "POS"}}
+{"id": "t308", "s": {"texture": "POS"}}
+{"id": "t309", "s": {"freshness": "NEG"}}
+{"id": "t310", "s": {"delivery": "POS"}}
+{"id": "t311", "s": {"delivery": "POS"}}
+{"id": "t312", "s": {"quantity": "NONE"}, "n": "크다는 관찰이며 크기에 대한 명확한 호불호 없음."}
+{"id": "t313", "s": {}}
+{"id": "t314", "s": {"quantity": "POS"}}
+{"id": "t315", "s": {}}
+{"id": "t316", "s": {"overall_satisfaction": "POS"}}
+{"id": "t317", "s": {}, "n": "초안 대조 후 유지: 임박 상품을 선택한 구매 사실만 있고 기한이 짧아 좋거나 나쁘다는 적정성 평가는 없음."}
+{"id": "t318", "s": {"overall_satisfaction": "NEG"}, "n": "먹지 못하고 전부 폐기한 강한 불만; 식감과 조리 결과는 앞 절."}
+{"id": "t319", "s": {"taste": "NONE"}, "n": "게 풍미가 난다는 사실; 맛있다는 평가는 다음 절."}
+{"id": "t320", "s": {"cooking_convenience": "POS"}}
+{"id": "t321", "s": {"taste": "NEUTRAL"}}
+{"id": "t322", "s": {"price": "POS"}}
+{"id": "t323", "s": {}}
+{"id": "t324", "s": {"taste": "POS"}}
+{"id": "t325", "s": {}}
+{"id": "t326", "s": {"delivery": "POS"}}
+{"id": "t327", "s": {"cooking_convenience": "POS", "overall_satisfaction": "POS"}}
+{"id": "t328", "s": {"taste": "NEUTRAL"}}
+{"id": "t329", "s": {"quality": "POS"}}
+{"id": "t330", "s": {"taste": "NEG"}}
+{"id": "t331", "s": {}}
+{"id": "t332", "s": {}}
+{"id": "t333", "s": {"overall_satisfaction": "POS"}}
+{"id": "t334", "s": {"taste": "NEUTRAL"}}
+{"id": "t335", "s": {"taste": "NEG"}}
+{"id": "t336", "s": {}}
+{"id": "t337", "s": {}}
+{"id": "t338", "s": {"taste": "POS"}}
+{"id": "t339", "s": {"taste": "POS"}}
+{"id": "t340", "s": {"cooking_convenience": "POS"}}
+{"id": "t341", "s": {"overall_satisfaction": "NEUTRAL"}}
+{"id": "t342", "s": {"taste": "NEG"}}
+{"id": "t343", "s": {"quality": "NEG"}, "n": "흐물거리는 전복을 하품이라 부르는 제품 상태 불만."}
+{"id": "t344", "s": {"quantity": "POS"}}
+{"id": "t345", "s": {"overall_satisfaction": "NEG"}}
+{"id": "t346", "s": {}}
+{"id": "t347", "s": {"quantity": "NONE", "description_match": "NEG"}, "n": "초안 대조 재검토: 350g 표기는 중량 사실이고 이래놓고는 실제 278g과 다른 표기를 비판하는 절임. 독립초판 quantity NONE에 description_match NEG 추가."}
+{"id": "t348", "s": {"packaging": "POS", "quality": "POS"}}
+{"id": "t349", "s": {"taste": "NEG"}}
+{"id": "t350", "s": {"quantity": "NONE"}}
+{"id": "t351", "s": {"taste": "POS"}}
+{"id": "t352", "s": {"overall_satisfaction": "POS"}}
+{"id": "t353", "s": {"quantity": "NEG", "description_match": "NEG"}, "n": "초안 대조 후 유지: 특대로 판매·주문한 상품이 중사이즈라는 실제 비교로 quantity NEG와 description_match NEG를 함께 판정."}
+{"id": "t354", "s": {"taste": "POS"}}
+{"id": "t355", "s": {"texture": "NONE"}, "n": "반건조와 생물 중간의 건조 물성 관찰이며 호불호 없음."}
+{"id": "t356", "s": {"quantity": "NONE"}, "n": "큰 고등어 세 마리라는 구성 규격 사실."}
+{"id": "t357", "s": {"quantity": "NONE"}}
+{"id": "t358", "s": {}}
+{"id": "t359", "s": {"overall_satisfaction": "POS"}}
+{"id": "t360", "s": {"taste": "NEUTRAL"}, "n": "특별한 장단점 없는 무난한 맛 평가."}
+{"id": "t361", "s": {"overall_satisfaction": "POS"}}
+{"id": "t362", "s": {}}
+{"id": "t363", "s": {}}
+{"id": "t364", "s": {"quantity": "POS"}}
+{"id": "t365", "s": {"overall_satisfaction": "POS"}}
+{"id": "t366", "s": {}}
+{"id": "t367", "s": {"overall_satisfaction": "POS", "delivery": "POS"}}
+{"id": "t368", "s": {}, "n": "초안 대조 후 유지: 원인 확인을 요청하는 단위이며 앞의 맛·식감 불만과 별도인 종합 평가를 자동 추가하지 않음."}
+{"id": "t369", "s": {}}
+{"id": "t370", "s": {"taste": "POS"}}
+{"id": "t371", "s": {"overall_satisfaction": "POS"}}
+{"id": "t372", "s": {"texture": "NEG"}}
+{"id": "t373", "s": {"taste": "POS"}}
+{"id": "t374", "s": {}, "n": "배탈이 없었다는 사실만으로 신선도를 확정하지 않음."}
+{"id": "t375", "s": {"price": "POS"}}
+{"id": "t376", "s": {"delivery": "POS"}}
+{"id": "t377", "s": {"price": "POS", "taste": "POS"}}
+{"id": "t378", "s": {"price": "POS"}}
+{"id": "t379", "s": {"overall_satisfaction": "POS"}}
+{"id": "t380", "s": {"overall_satisfaction": "POS"}}
+{"id": "t381", "s": {"overall_satisfaction": "POS"}}
+{"id": "t382", "s": {"freshness": "POS"}}
+{"id": "t383", "s": {}}
+{"id": "t384", "s": {}, "n": "배송 전 우려이며 실제 배송 평가는 다음 절."}
+{"id": "t385", "s": {"quality": "NEG"}}
+{"id": "t386", "s": {"texture": "POS"}}
+{"id": "t387", "s": {"taste": "POS"}}
+{"id": "t388", "s": {"quantity": "POS"}, "n": "세트 내용물이 알차다는 풍성함 평가."}
+{"id": "t389", "s": {"overall_satisfaction": "POS"}, "n": "초안 대조 후 유지: 소량씩 먹는 용도의 만족으로 조리·손질·소분 과정의 편함은 명시되지 않음."}
+{"id": "t390", "s": {"overall_satisfaction": "POS"}}
+{"id": "t391", "s": {"overall_satisfaction": "POS"}}
+{"id": "t392", "s": {"quality": "POS"}}
+{"id": "t393", "s": {"overall_satisfaction": "POS", "price": "POS"}, "n": "그 점은 짬뽕에 활용하기 좋다는 용도 만족을 지칭."}
+{"id": "t394", "s": {}}
+{"id": "t395", "s": {}}
+{"id": "t396", "s": {"taste": "NEG"}, "n": "생선의 기름진 풍미 부족에 대한 불만."}
+{"id": "t397", "s": {"taste": "POS"}}
+{"id": "t398", "s": {"freshness": "POS"}}
+{"id": "t399", "s": {"overall_satisfaction": "POS"}}
+{"id": "t400", "s": {}}

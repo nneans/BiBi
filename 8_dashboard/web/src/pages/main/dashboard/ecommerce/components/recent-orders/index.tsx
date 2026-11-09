@@ -12,7 +12,8 @@ import { recentOrdersData, sortRows } from "./data";
 import ProductTile from "./product-tile";
 import type { SortKey } from "./types";
 
-/** tiles shown on a phone before "30개 모두 보기" */
+/** tiles shown before "n개 모두 보기"; fewer on a phone */
+const TILES = 30;
 const PHONE_TILES = 10;
 
 // The products as tiles; one tab stop, the arrow keys move between them (also up and down a column).
@@ -62,7 +63,7 @@ export default function RecentOrders() {
       <div className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <div>
           <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">
-            {t("title")}
+            {t("title", { n: rows.length })}
           </h3>
           {avg != null && (
             <p className={cn("mt-0.5 text-sm", COMPLAINT_TEXT)}>
@@ -105,7 +106,8 @@ export default function RecentOrders() {
             selected={p.id === id}
             tabStop={id ? p.id === id : i === 0}
             className={cn(
-              !showAll && i >= PHONE_TILES && p.id !== id && "max-sm:hidden",
+              !showAll && p.id !== id && i >= TILES && "hidden",
+              !showAll && p.id !== id && i >= PHONE_TILES && "max-sm:hidden",
             )}
             average={avg}
             labels={{
@@ -129,7 +131,10 @@ export default function RecentOrders() {
         <button
           type="button"
           onClick={() => setShowAll(!showAll)}
-          className="mt-3 w-full rounded-lg border border-gray-200 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-brand-500 sm:hidden dark:border-gray-700 dark:text-gray-300 dark:hover:bg-white/5"
+          className={cn(
+            "mt-3 w-full rounded-lg border border-gray-200 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-brand-500 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-white/5",
+            rows.length <= TILES && "sm:hidden",
+          )}
         >
           {showAll ? t("showFewer") : t("showAll", { n: rows.length })}
         </button>

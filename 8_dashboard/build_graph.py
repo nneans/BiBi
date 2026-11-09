@@ -8,6 +8,7 @@ Trend: the last 3 complete months against the same months a year earlier (as api
 Reads  6_analysis/results/<model id>/<product_id>/units.jsonl, report.json
 Writes 6_analysis/results/<model id>/<product_id>/graph.json
 Usage: python 8_dashboard/build_graph.py 296889036 [more ids] [--k 5] [--min-sim 0.5] [--max-nodes 3000]
+       python 8_dashboard/build_graph.py --all-analysed --missing   # every current product without a map
 """
 import sys
 sys.modules['tensorflow'] = None  # umap imports TensorFlow if it is installed; it is never used here
@@ -31,18 +32,18 @@ from scipy.stats import binomtest  # noqa: E402
 from sklearn.cluster import HDBSCAN  # noqa: E402
 from umap import UMAP  # noqa: E402
 
-from bibi_reviews.paths import ANALYSIS, CANONICAL_REVIEWS, KURE_V1  # noqa: E402
+from bibi_reviews.paths import CANONICAL_REVIEWS, KURE_V1  # noqa: E402
+from bibi_reviews.results import current_results  # noqa: E402
 
-RESULTS = ANALYSIS / 'results'
 MIN_BASELINE_PURCHASES = 100  # same rule and number as api.py
 MIN_DUPLICATE_CHARS = 20      # a repeated review text this long is one customer posting again, not a new voice
 
 
 def product_dir(product_id):
-    found = sorted(RESULTS.glob(f'*/{product_id}/units.jsonl'), key=lambda p: p.stat().st_mtime)
-    if not found:
+    folder = current_results().get(product_id)
+    if folder is None or not (folder / 'units.jsonl').exists():
         raise SystemExit(f'No analysis for {product_id}: run 6_analysis/analyze_product.py {product_id} first')
-    return found[-1].parent
+    return folder
 
 
 def complaints(units_path):
@@ -286,14 +287,21 @@ def build(product_id, embedder, k, min_sim, max_nodes):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('product_ids', nargs='+')
+    parser.add_argument('product_ids', nargs='*')
+    parser.add_argument('--all-analysed', action='store_true', help='every product with a current analysis')
+    parser.add_argument('--missing', action='store_true', help='skip products that already have graph.json')
     parser.add_argument('--k', type=int, default=5)
     parser.add_argument('--min-sim', type=float, default=.5)
     parser.add_argument('--max-nodes', type=int, default=3000)
     args = parser.parse_args()
+    wanted = list(current_results()) if args.all_analysed else args.product_ids
+    if not wanted:
+        parser.error('give product ids or --all-analysed')
+    if args.missing:
+        wanted = [p for p in wanted if not (current_results().get(p) and (current_results()[p] / 'graph.json').exists())]
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     embedder = SentenceTransformer(str(KURE_V1), device=device, local_files_only=True)
-    for product_id in args.product_ids:
+    for product_id in wanted:
         try:
             build(product_id, embedder, args.k, args.min_sim, args.max_nodes)
         except SystemExit as missing:  # not analysed yet: skip it, keep going

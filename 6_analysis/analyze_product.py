@@ -10,9 +10,9 @@ analysis text (2_preprocessing/preprocess.py) -> Kiwi units (bibi_reviews.units)
 
 What is counted is a customer's purchase ('voice' = purchase_id from preprocessing), not a review: an original
 review and its 한달사용 follow-up share it. Mention shares, positive/negative shares, group sizes and the rising test
-count voices; review totals still count every review. A complaint group counts as rising when a one-sided binomial
-test says its recent share beats the recent share of voices, with false discoveries held to 5% per product
-(Benjamini-Hochberg). Every product_id is analysed on its own (never merged).
+count voices; review totals still count every review. Period prevalence counts purchases with a review in that
+period. Independent tests are withheld when a purchase appears in both periods; otherwise Fisher exact tests
+and per-product Benjamini-Hochberg flag exploratory increases. Every product_id is analysed on its own.
 
 Scores are uncalibrated (thresholds 0.5).
 Usage: python analyze_product.py <product_id> [<product_id> ...] | --all  [--model 5_classifier/model]
@@ -40,9 +40,9 @@ import pyarrow.compute as pc  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
 import torch  # noqa: E402
 from bertopic import BERTopic  # noqa: E402
+from bertopic.backend._sentencetransformers import SentenceTransformerBackend  # noqa: E402
 from hdbscan import HDBSCAN  # noqa: E402
 from kiwipiepy import Kiwi  # noqa: E402
-from scipy.stats import binomtest  # noqa: E402
 from sentence_transformers import SentenceTransformer  # noqa: E402
 from sklearn.feature_extraction.text import CountVectorizer  # noqa: E402
 from umap import UMAP  # noqa: E402
@@ -53,14 +53,14 @@ from bibi_reviews.paths import ANALYSIS_TEXT, CANONICAL_DIR, CANONICAL_REVIEWS, 
 from bibi_reviews.products import catalogue  # noqa: E402
 
 from bibi_reviews.units import units as kiwi_units  # noqa: E402
+from bibi_reviews.complaint_stats import period_context, complaint_counts  # noqa: E402
 
 OUT = Path(__file__).resolve().parent
 RESULTS_ROOT = OUT / 'results'
-REPORT_VERSION = 3
+REPORT_VERSION = 4
 NO_ASPECT = '(속성 없음)'
 SEED = 20261022  # UMAP seed
-RECENT_MONTHS = 3
-RISING_FDR = 0.05          # share of 'rising' calls allowed to be false, per product
+RISING_FDR = 0.05          # exploratory BH threshold, per product, only for disjoint purchase sets
 MIN_DOCS_FOR_TOPICS = 50   # below this many unique texts UMAP/HDBSCAN are not meaningful: the bucket stays one list
 KEEP_TAGS = {'NNG', 'NNP', 'VV', 'VA', 'XR', 'MAG'}
 HAS_LETTER = re.compile(r'[가-힣A-Za-z]')
@@ -127,15 +127,6 @@ def voices_of(reviews):
     return {r['review_id']: r['purchase_id'] for r in reviews}
 
 
-def voice_first_month(reviews):
-    """voice -> month of its first review."""
-    voice, first = voices_of(reviews), {}
-    for r in reviews:
-        v, m = voice[r['review_id']], r['created_at'][:7]
-        first[v] = min(first.get(v, m), m)
-    return first
-
-
 def units_of(reviews, names):
     """② Kiwi units of the analysis text; a unit repeated inside one review is kept once."""
     rows, voice = [], voices_of(reviews)
@@ -163,7 +154,7 @@ def topics_for(texts_with_counts, embedder):
     emb = embedder.encode(docs, batch_size=128, normalize_embeddings=True, show_progress_bar=False)
     size = max(15, round(0.01 * len(docs)))
     model = BERTopic(
-        embedding_model=embedder,
+        embedding_model=SentenceTransformerBackend(embedder),
         umap_model=UMAP(n_neighbors=15, n_components=5, min_dist=0.0, metric='cosine', random_state=SEED),
         hdbscan_model=HDBSCAN(min_cluster_size=size, metric='euclidean', cluster_selection_method='eom', prediction_data=True),
         vectorizer_model=CountVectorizer(tokenizer=kiwi_tokens, lowercase=False, min_df=1, token_pattern=None),
@@ -238,12 +229,7 @@ def main(product, model, embedder):
         write_jsonl(results / 'units.jsonl', rows)
         return write_report(results, product, meta, reviews, rows, {}, {}, model, start)
 
-    months = sorted({r['created_at'][:7] for r in reviews})
-    recent = set(months[-RECENT_MONTHS:])
-    first_month = voice_first_month(reviews)  # a voice belongs to the month of its first review
-    recent_voices = sum(m in recent for m in first_month.values())
-    earlier_voices = len(first_month) - recent_voices
-    recent_share = recent_voices / len(first_month)
+    context = period_context(reviews)
 
     buckets = {}
     by_aspect = rows_by_aspect(rows)
@@ -253,20 +239,15 @@ def main(product, model, embedder):
             if not sel:
                 continue
             groups, text_group, size = cluster(sel, embedder)
-            # counts per group: units, and voices = customers, each in the month they first said it
-            units_in, said = Counter(), defaultdict(dict)
+            group_rows = defaultdict(list)
             for r in sel:
                 g = text_group.get(key(r), -1)
-                units_in[g] += 1
-                said[g][r['voice']] = min(said[g].get(r['voice'], r['month']), r['month'])
+                group_rows[g].append(r)
             bucket_voices = len({r['voice'] for r in sel})
             for g in groups:
-                vs = said[g['topic']]
-                n, k = len(vs), sum(m in recent for m in vs.values())
-                g.update(units=units_in[g['topic']], voices=n, recent_voices=k, share=round(n / bucket_voices, 3),
-                         per_100_voices_recent=round(100 * k / max(recent_voices, 1), 2),
-                         per_100_voices_earlier=round(100 * (n - k) / max(earlier_voices, 1), 2),
-                         p_rising=float(binomtest(k, n, recent_share, alternative='greater').pvalue) if n else 1.0)
+                members = group_rows[g['topic']]
+                g.update(complaint_counts(members, context), units=len(members))
+                g['share'] = round(g['voices'] / bucket_voices, 3)
             unique = len({key(r) for r in sel})
             buckets[f'{aspect}|{label}'] = {
                 'aspect': aspect, 'label': label, 'units': len(sel), 'voices': bucket_voices, 'min_cluster_size': size,
@@ -275,10 +256,11 @@ def main(product, model, embedder):
             print(f"  {aspect}|{label}: {len(sel)} units -> {len([g for g in groups if g['topic'] != -1])} groups", flush=True)
 
     # rising complaints: every named NEG group of the product tested together
-    neg = [g for b in buckets.values() if b['label'] == 'NEG' for g in b['groups'] if g['topic'] != -1]
+    neg = [g for b in buckets.values() if b['label'] == 'NEG' for g in b['groups']
+           if g['topic'] != -1 and g['p_rising'] is not None]
     passed = benjamini_hochberg([g['p_rising'] for g in neg], RISING_FDR) if neg else []
     for g, ok in zip(neg, passed):
-        g['rising'] = bool(ok and g['per_100_voices_recent'] > g['per_100_voices_earlier'])
+        g['rising'] = bool(ok and g['change_pp'] > 0)
     for r in rows:
         selected = [(NO_ASPECT if a == '(미배정)' else a, label) for a, label in iter_opinions(r)]
         r['groups'] = {a: buckets[f'{a}|{label}']['text_group'].get(key(r), -1)
@@ -288,22 +270,19 @@ def main(product, model, embedder):
                 else 'noise' if r['groups'][a] == -1 else 'clustered')
             for a, label in selected if f'{a}|{label}' in buckets}
     write_jsonl(results / 'units.jsonl', rows)
-    write_report(results, product, meta, reviews, rows, by_aspect, buckets, model, start,
-                 recent=recent, recent_voices=recent_voices)
+    write_report(results, product, meta, reviews, rows, by_aspect, buckets, model, start)
 
 
-def write_report(results, product, meta, reviews, rows, by_aspect, buckets, model, start, recent=(), recent_voices=0):
+def write_report(results, product, meta, reviews, rows, by_aspect, buckets, model, start):
     voice = voices_of(reviews)
     n_voices = len(set(voice.values()))
+    context = period_context(reviews)
     aspects = []
     for aspect, sel_all in by_aspect.items():
         c = Counter(label for _, label in {(r['voice'], r['sentiment']) for r in sel_all})  # each customer once per label
         rated = c['POS'] + c['NEG']
-        first = {}  # (voice, label) -> month the customer first said it
-        for r in sel_all:
-            first[r['voice'], r['sentiment']] = min(first.get((r['voice'], r['sentiment']), r['month']), r['month'])
         months = defaultdict(Counter)
-        for (_, label), m in first.items():
+        for _, label, m in {(r['voice'], r['sentiment'], r['month']) for r in sel_all}:
             months[label][m] += 1
         aspects.append({'aspect': aspect, 'voices': len({r['voice'] for r in sel_all}),
                         'voices_share': round(len({r['voice'] for r in sel_all}) / max(n_voices, 1), 4),
@@ -314,13 +293,17 @@ def write_report(results, product, meta, reviews, rows, by_aspect, buckets, mode
     aspects.sort(key=lambda a: (a['aspect'] == NO_ASPECT, -a['voices_share']))
     months = sorted({r['created_at'][:7] for r in reviews})
     report = {'product_id': product, 'product_name': meta['name'], 'category': meta['category'], 'reviews': len(reviews),
-              'voices': n_voices, 'voices_by_month': dict(sorted(Counter(voice_first_month(reviews).values()).items())),
+              'voices': n_voices, 'voices_by_month': {m: len(v) for m, v in context['voices_by_month'].items()},
+              'period_count_basis': 'purchases_with_review_in_each_period',
+              'period_anchor': 'product_last_observed_review_month_may_be_partial',
               'units': len(rows),
               'sentiment_labels': dict(Counter(label for r in rows for _, label in iter_opinions(r))),
               'sentiment_count_basis': 'aspect_opinions',
               'schema': model.info.get('schema'),
-              'period': [months[0], months[-1]] if months else None, 'recent_months': sorted(recent),
-              'recent_voices': recent_voices,
+              'period': [months[0], months[-1]] if months else None, 'recent_months': context['recent_months'],
+              'recent_voices': len(context['recent_voices']),
+              'earlier_voices': len(context['earlier_voices']),
+              'overlapping_period_voices': len(context['recent_voices'] & context['earlier_voices']),
               'thresholds': {'aspect': model.info['aspect_threshold'], 'sentiment': model.info['sentiment_threshold'],
                              'status': 'uncalibrated', 'rising_fdr': RISING_FDR},
               'joint_model': {'checkpoint_id': model.checkpoint_id, 'status': model.info['status'],
@@ -330,8 +313,26 @@ def write_report(results, product, meta, reviews, rows, by_aspect, buckets, mode
               'aspects': aspects,
               'buckets': {k: {x: v[x] for x in v if x != 'text_group'} for k, v in buckets.items()},
               'report_version': REPORT_VERSION, 'seconds': time.perf_counter() - start}
-    (results / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    report_tmp = results / 'report.tmp'
+    report_tmp.write_text(json.dumps(report, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    report_tmp.replace(results / 'report.json')
     print(f"done {meta['name']} | {(time.perf_counter() - start) / 60:.1f} min", flush=True)
+
+
+def completed_result(folder, checkpoint_id, expected_reviews):
+    report_path, units_path = folder / 'report.json', folder / 'units.jsonl'
+    if not report_path.exists() or not units_path.exists():
+        return False
+    try:
+        report = json.loads(report_path.read_text(encoding='utf-8'))
+        identity = report['joint_model']['checkpoint_id'], report['report_version'], report['reviews']
+        expected_units = report['units']
+    except (json.JSONDecodeError, KeyError):
+        return False
+    if identity != (checkpoint_id, REPORT_VERSION, expected_reviews):
+        raise ValueError(f'Resume checkpoint, version or reviews mismatch: {folder}')
+    with units_path.open(encoding='utf-8') as stream:
+        return sum(bool(line.strip()) for line in stream) == expected_units
 
 
 if __name__ == '__main__':
@@ -340,14 +341,23 @@ if __name__ == '__main__':
     parser.add_argument('--all', action='store_true')
     parser.add_argument('--model', type=Path, default=JOINT_MODEL)
     parser.add_argument('--device', default=None, help='cpu or cuda; default follows torch availability')
+    parser.add_argument('--embedding-device', default=None, help='Embedding device; defaults to --device, use cpu when GPU memory is limited')
+    parser.add_argument('--resume', action='store_true', help='Skip complete matching product outputs; provenance is checked by the exporter')
     args = parser.parse_args()
     device = args.device or ('cuda' if torch.cuda.is_available() else 'cpu')
     model = JointModel.load(args.model, device=device)
     RESULTS_ROOT = OUT / 'results' / model.checkpoint_id[:12]
-    embedder = SentenceTransformer(str(KURE_V1), device=device, local_files_only=True)
-    for product in (list(catalogue()) if args.all else args.product):
+    embedder = SentenceTransformer(str(KURE_V1), device=args.embedding_device or device, local_files_only=True)
+    products, failures = catalogue(), []
+    for product in (list(products) if args.all else args.product):
         try:
+            if args.resume and completed_result(RESULTS_ROOT / product, model.checkpoint_id, products[product]['reviews']):
+                print(f'skip completed {product}', flush=True)
+                continue
             main(product, model, embedder)
         except Exception:
             traceback.print_exc()
             print(f'error {product}', flush=True)
+            failures.append(product)
+    if failures:
+        raise SystemExit(f'Incomplete products: {failures}')

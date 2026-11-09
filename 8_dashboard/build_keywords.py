@@ -28,10 +28,9 @@ from collections import defaultdict  # noqa: E402
 
 from kiwipiepy import Kiwi  # noqa: E402
 
-from bibi_reviews.paths import ANALYSIS  # noqa: E402
 from bibi_reviews.products import catalogue  # noqa: E402
+from bibi_reviews.results import current_results  # noqa: E402
 
-RESULTS = ANALYSIS / 'results'
 NOUN, ROOT_TAGS = ('NNG', 'NNP'), ('XR', 'MAG')
 # One-letter nouns are mostly noise (것, 거, 개, 맛 ...); these few name a part or a property of the food itself.
 KEEP_SHORT = {'살', '뼈', '알', '양', '물', '국', '회', '즙', '겉', '속', '간'}
@@ -212,12 +211,8 @@ def name_words(kiwi, *names):
 
 
 def analysed():
-    """product_id -> folder of its newest report.json that has units.jsonl."""
-    found = {}
-    for report in sorted(RESULTS.glob('*/*/report.json'), key=lambda p: p.stat().st_mtime):
-        if (report.parent / 'units.jsonl').exists():
-            found[report.parent.name] = report.parent
-    return found
+    """product_id -> its current result folder (bibi_reviews.results), where units.jsonl is there."""
+    return {pid: f for pid, f in current_results().items() if (f / 'units.jsonl').exists()}
 
 
 def unit_side(u):

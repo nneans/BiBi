@@ -15,7 +15,7 @@
     "openSearch": "상품 찾기",
     "hitReviews": "리뷰 {count}건",
     "hitNotAnalysed": "분석 전",
-    "noHits": "리뷰 많은 상품 30개 중에 맞는 이름이 없습니다",
+    "noHits": "맞는 상품 이름이 없습니다",
     "toggleSidebar": "사이드바 접기/펴기"
   },
   "userDropdown": {
@@ -88,7 +88,7 @@
       "none": "의견이 {min}건 이상 모인 항목이 아직 없습니다"
     },
     "recentOrders": {
-      "title": "리뷰 많은 상품 30",
+      "title": "상품 {n}개",
       "aboveAvg": "주황 = 평균({avg})보다 불만이 많음",
       "rate": "불만",
       "risingBadge": "불만 증가",
@@ -99,7 +99,7 @@
       "noLastYear": "작년 자료가 적어 {base}({range})과 비교했습니다",
       "unsure": "리뷰가 적어 우연일 수 있음",
       "showAll": "{n}개 모두 보기",
-      "showFewer": "10개만 보기"
+      "showFewer": "접기"
     },
     "insights": {
       "title": "확인이 필요한 상품",
@@ -108,7 +108,9 @@
       "rising": "불만이 늘어난 상품",
       "highest": "불만 비율이 높은 상품",
       "noneRising": "눈에 띄게 늘어난 상품이 없습니다",
-      "periodOther": " (* {base}과 비교)"
+      "periodOther": " (* {base}과 비교)",
+      "moreRising": "+{n}개 더 보기",
+      "fewerRising": "접기"
     },
     "demographic": {
       "title": "불만 리뷰 지도"
@@ -171,6 +173,7 @@
     "showLess": "줄여 보기",
     "emptyList": "이 속성에 의견이 {min}건 이상 모인 상품이 아직 없습니다.",
     "fewOpinions": "의견이 {min}건이 안 돼 순위에서 뺀 상품: {list}",
+    "fewOpinionsCount": "의견이 {min}건이 안 돼 순위에서 뺀 상품 {count}개",
     "fewItem": "{name}(의견 {count}건)",
     "noProducts": "아직 분석한 상품이 없습니다.",
     "fromLabel": "보던 상품",
@@ -178,7 +181,7 @@
     "fromAll": "표시 지우기",
     "fromRank": "{aspect} {side} {rank}위 / {total}개",
     "fromFew": "{aspect} 의견 {count}건 · {min}건이 안 돼 순위에서 빠짐",
-    "fromMissing": "이 상품은 비교 대상(분석한 상위 30개)에 없습니다",
+    "fromMissing": "이 상품은 아직 분석하지 않았습니다",
     "sidePraise": "칭찬",
     "sideComplaint": "불만"
   },
@@ -189,7 +192,7 @@
   },
   "bibi": {
     "loading": "불러오는 중…",
-    "noAnalysis": "이 상품은 아직 분석하지 않았습니다. 리뷰 많은 상위 30개만 분석합니다.",
+    "noAnalysis": "이 상품은 아직 분석하지 않았습니다.",
     "similar": "내용이 비슷한 불만 리뷰",
     "shown": "불만 리뷰 {total}건 · 불만 유형 {groups}개 · 회색 점은 작은 유형이거나 유형이 없는 리뷰",
     "analyzing": "분석 중",
@@ -252,8 +255,8 @@
     "stale": "더 옛 버전 (무시)",
     "rulesHint": "수정된 리뷰는 새 버전으로 바뀌고(이전 버전은 보관), 블라인드된 리뷰는 분석에서 빠집니다.",
     "nothingNew": "새로 반영할 리뷰가 없습니다. 이미 모두 들어 있는 파일입니다.",
-    "productsToAnalyse": "리뷰 많은 30개 중 {n}개 상품을 다시 분석합니다. 예상 시간 약 {minutes}분.",
-    "noTopProducts": "리뷰 많은 30개 상품의 리뷰는 바뀌지 않습니다. DB에만 반영하고 지도·키워드를 새 기간으로 다시 만듭니다.",
+    "productsToAnalyse": "{n}개 상품을 다시 분석합니다. 예상 시간 약 {minutes}분.",
+    "noTopProducts": "리뷰가 바뀐 상품이 없습니다. DB에만 반영하고 지도·키워드를 새 기간으로 다시 만듭니다.",
     "keepOn": "반영하는 동안에도 대시보드는 쓸 수 있습니다. 끝날 때까지 대시보드가 돌아가는 PC는 끄지 마세요.",
     "apply": "반영하고 다시 분석",
     "cancel": "취소",
