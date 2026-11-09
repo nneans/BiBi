@@ -30,7 +30,7 @@ def main():
               'format': model.info['format'], 'schema': model.info.get('schema'),
               'prediction_status': 'uncalibrated', 'aspect_threshold': model.info['aspect_threshold'],
               'sentiment_threshold': model.info.get('sentiment_threshold'),
-              'sentiment_count_basis': 'aspect_opinions' if model.per_aspect else 'unit_sentiment',
+              'sentiment_count_basis': 'aspect_opinions',
               'buckets': summarize_units(rows)}
     (args.output / 'summary.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'{len(reviews)} reviews -> {len(rows)} units: {args.output}')

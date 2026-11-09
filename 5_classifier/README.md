@@ -16,6 +16,8 @@
 | `eval_units.py` | Kiwi 단위가 정답 의견 구간과 얼마나 맞는지 |
 | `data/gold-units.jsonl` | 학습 데이터 530단위. `gold-units.audit.json`: 속성별 있음/없음 수, 제외 내역 |
 | `results/cv/` | 교차검증 결과 |
+| `results/cv/ablation/` | 사후학습·LoRA 효과 비교(아래 표). `run.sh`로 다시 돌림 |
+| `check_lora.py` | 저장된 모델이 LoRA·Head만 학습했는지 기계적으로 확인 → `results/lora-check.json` |
 | `results/segmentation/kiwi-units.json` | 분절 평가: 정답 의견의 84.2%를 단위 하나로 찾음 |
 | `model/` | 학습된 공통 LoRA(`adapter_*`) + 두 Head(`heads.pt`) + 설정·학습 수(`joint.json`) |
 
@@ -79,6 +81,17 @@ python 5_classifier/cv.py --data 5_classifier/data/gold-units.jsonl --output 5_c
 - 가중치가 없으면 "없음"이 "있음"보다 2~126배 많아 대부분을 "없음"으로 답합니다. `--balance-aspects`는 속성마다 "있음"에 (없음 수 / 있음 수, 최대 20)만큼 가중합니다.
 - 속성별 F1(60에폭): price 0.91, taste 0.88, delivery 0.81, quantity 0.76, freshness 0.67, cooking_convenience 0.62, packaging 0.62, overall_satisfaction 0.61, texture 0.54, quality 0.51, ingredient_composition 0.47, description_match 0.33, cooking_result 0(정답 4개 중 맞힌 것 없음).
 - 에폭은 같은 교차검증으로 골랐기 때문에 점수가 조금 낙관적입니다. 사람 시험지(`4_gold/test-sheet`)로 따로 확인해야 합니다.
+
+**사후학습·LoRA 효과** (`results/cv/ablation/`, 60에폭·희소 속성 가중, 시드 평균. Head만은 학습률 3e-4·1e-3·3e-3 중 가장 좋은 3e-3)
+
+| 본체 | 학습 | 속성 검출 F1 | 속성별 감성 정확도 | (속성, 감성) 쌍 F1 |
+| --- | --- | ---: | ---: | ---: |
+| 원본 KcELECTRA | Head만 | 0.456 | 0.835 | 0.407 |
+| 사후학습 KcELECTRA | Head만 | 0.511 | 0.914 | 0.486 |
+| 원본 KcELECTRA | LoRA + Head | 0.709 | 0.932 | 0.673 |
+| **사후학습 KcELECTRA** | **LoRA + Head** | **0.724** | **0.952** | **0.697** |
+
+LoRA가 점수를 가장 크게 올리고, 사후학습은 특히 감성 정확도를 올립니다. 사후학습+LoRA는 시드 3개, 나머지는 2개 평균입니다.
 
 ## 3. 학습
 

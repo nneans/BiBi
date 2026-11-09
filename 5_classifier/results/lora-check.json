@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-06",
+  "model": "5_classifier/model",
+  "fresh_trainable_tensors": 52,
+  "fresh_trainable_lora_tensors": 48,
+  "fresh_trainable_head_tensors": 4,
+  "fresh_other_trainable": [],
+  "fresh_trainable_params": 354894,
+  "fresh_total_params": 127541070,
+  "lora_r_alpha_targets": [8, 16, ["query", "value"]],
+  "fresh_frozen_no_lora_trainable": ["sentiment_head.weight", "sentiment_head.bias", "aspect_head.weight", "aspect_head.bias"],
+  "saved_base_tensors_compared": 197,
+  "saved_base_tensors_changed": 0,
+  "saved_base_unmatched": [],
+  "saved_lora_B_tensors": 24,
+  "saved_lora_B_mean_abs": 0.016196373850107193,
+  "train_set_adapter_on": {"aspect_f1": 0.9907881269191402, "sentiment_acc": 1.0},
+  "train_set_adapter_off": {"aspect_f1": 0.2540620384047267, "sentiment_acc": 0.8553719008264463},
+  "adapter_switch_restores_exactly": true,
+  "mean_abs_aspect_prob_change_on_vs_off": 0.1029396653175354
+}

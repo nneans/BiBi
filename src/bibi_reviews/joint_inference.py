@@ -60,7 +60,7 @@ def annotate_units(rows, model):
                             'review_reason': ('unsupported_state' if support[j][k] == 0 else 'low_score')
                                              if label == 'REVIEW' else None})
         result.append({**row, 'aspects': list(sentiments), 'aspect_sentiments': sentiments, 'opinions': details,
-                       'sentiment': None, 'pred': None, 'unit_status': 'assigned' if selected else 'unassigned',
+                       'sentiment': None, 'unit_status': 'assigned' if selected else 'unassigned',
                        'aspect_scores': dict(zip(labels, map(float, a))),
                        'aspect_sentiment_scores': {label: dict(zip(states, map(float, values))) for label, values in zip(labels, s)},
                        'unsupported_aspects': [label for label, ready in zip(labels, supported) if not ready],

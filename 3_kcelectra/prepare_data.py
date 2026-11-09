@@ -17,13 +17,12 @@ import pyarrow.parquet as pq
 from transformers import AutoTokenizer
 
 from rtd_core import review_families, canonical_text_rows, diverse_sample
-from bibi_reviews.paths import BASE_KCELECTRA, CANONICAL_REVIEWS, GOLD as GOLD_PATH
+from bibi_reviews.paths import BASE_KCELECTRA, CANONICAL_REVIEWS, GOLD
 
 OUT = Path(__file__).resolve().parent
 DATA = OUT / 'data'
 BASE = BASE_KCELECTRA
 SEED = 20261022
-GOLD = GOLD_PATH
 HELDOUT = {'validation': 2000, 'test': 2000}
 
 
@@ -118,4 +117,4 @@ def main(out=DATA):
 
 
 if __name__ == '__main__':
-    main(Path(sys.argv[1]) if len(sys.argv) > 1 else OUT)
+    main(Path(sys.argv[1]) if len(sys.argv) > 1 else DATA)

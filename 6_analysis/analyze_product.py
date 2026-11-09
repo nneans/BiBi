@@ -15,7 +15,7 @@ test says its recent share beats the recent share of voices, with false discover
 (Benjamini-Hochberg). Every product_id is analysed on its own (never merged).
 
 Scores are uncalibrated (thresholds 0.5).
-Usage: python analyze_product.py <product_id> | --all  [--model 5_classifier/model]
+Usage: python analyze_product.py <product_id> [<product_id> ...] | --all  [--model 5_classifier/model]
 Results: results/<checkpoint id>/<product_id>/ (units.jsonl, report.json)
 """
 import sys
@@ -336,7 +336,7 @@ def write_report(results, product, meta, reviews, rows, by_aspect, buckets, mode
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Per-product aspect·sentiment analysis with the shared LoRA model')
-    parser.add_argument('product', nargs='?', default='296889036')
+    parser.add_argument('product', nargs='*', default=['296889036'])
     parser.add_argument('--all', action='store_true')
     parser.add_argument('--model', type=Path, default=JOINT_MODEL)
     parser.add_argument('--device', default=None, help='cpu or cuda; default follows torch availability')
@@ -345,7 +345,7 @@ if __name__ == '__main__':
     model = JointModel.load(args.model, device=device)
     RESULTS_ROOT = OUT / 'results' / model.checkpoint_id[:12]
     embedder = SentenceTransformer(str(KURE_V1), device=device, local_files_only=True)
-    for product in (list(catalogue()) if args.all else [args.product]):
+    for product in (list(catalogue()) if args.all else args.product):
         try:
             main(product, model, embedder)
         except Exception:

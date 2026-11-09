@@ -1,6 +1,6 @@
-"""16:9 flowchart of raw-data preprocessing (01 원본 -> 02 상품정리 -> 03 증분 반영), for slides.
+"""16:9 flowchart of raw-data preprocessing, for slides.
 
-Numbers come from 2_preprocessing/output/preprocess-manifest.json (2_preprocessing/preprocess.py);
+Numbers are copied by hand from 2_preprocessing/output/preprocess-manifest.json (2026-10-28);
 column rules from src/bibi_reviews/backbone.py (ReviewStore.prepare, normalize_text).
 """
 from pathlib import Path
@@ -85,7 +85,7 @@ def main():
     ax.plot([xs[3] + w / 2, xs[3] + w / 2, xs[0] + w / 2], [y1 - 0.004, mid, mid], color=INK, lw=1.5)
     arrow(ax, (xs[0] + w / 2, mid), (xs[0] + w / 2, y2 + h))
 
-    ax.text(0.03, 0.105, '새 CSV가 들어오면 (3단계): 같은 ①~⑥을 적용한 뒤 기존 DB와 비교해 신규 · 수정된 리뷰만 반영하고, '
+    ax.text(0.03, 0.105, '새 CSV가 들어오면 (1_ingest): 같은 ①~⑥을 적용한 뒤 기존 DB와 비교해 신규 · 수정된 리뷰만 반영하고, '
             '바뀌지 않은 리뷰는 건너뛴다 (행마다 지문 row_hash로 비교)', fontsize=10.5, color=INK, va='top')
     lx, ly = 0.03, 0.035
     for i, (kind, label) in enumerate([('tool', '처리 단계 (규칙 · 학습 없음)'), ('data', '원본 데이터'), ('result', '결과')]):

@@ -4,6 +4,7 @@
 3_kcelectra      KcELECTRA post-training (frozen encoder)  4_gold           gold for training and scoring
 5_classifier     ②③ Kiwi units + shared LoRA aspect/sentiment model (training, CV, the model)
 6_analysis       ③-⑥ per product: classify -> KURE -> BERTopic     7_report  framework figure, statistics
+8_dashboard      staff dashboard: API, complaint maps, keywords, 분석 과정, the read-only published copy
 """
 from pathlib import Path
 
@@ -17,15 +18,11 @@ ASPECTS_CONFIG = ROOT / 'configs' / 'aspects.json'
 INGEST = ROOT / '1_ingest'
 RAW = INGEST / 'raw'
 DELIVERIES = RAW / 'deliveries.json'
-RAW_CSV = RAW / '리뷰데이터(2025.01.01~2026.10.13).csv'  # the first delivery
 RAW_AUDIT = RAW / 'audit'
-DB = INGEST
-DB_FILES = DB / 'db'  # PostgreSQL backups, web uploads
 
 # step 2: the DB's reviews -> analysis files (2_preprocessing/preprocess.py)
 PREPROCESS = ROOT / '2_preprocessing'
 PROCESSED = PREPROCESS / 'output'
-REVIEWS_NORMAL = PROCESSED / 'reviews_normal.parquet'
 CANONICAL_DIR = PROCESSED / 'canonical_products'
 CANONICAL_REVIEWS = CANONICAL_DIR / 'reviews_normal_canonical.parquet'
 PRODUCT_NAMES = CANONICAL_DIR / 'product_name_mapping.csv'  # every product_id, its display name and review count
@@ -44,7 +41,6 @@ BASE_KCELECTRA = (Path.home() / '.cache/huggingface/hub/models--beomi--KcELECTRA
 # step 4: gold
 GOLD_DIR = ROOT / '4_gold'
 GOLD = GOLD_DIR / 'gold-300' / 'gold-300-final.json'
-SAME_MEANING = GOLD_DIR / 'same-meaning' / 'judgments.json'
 
 # step 5: shared LoRA + aspect / per-aspect sentiment heads on the frozen encoder (bibi_reviews.joint_lora)
 CLASSIFIER = ROOT / '5_classifier'
@@ -58,4 +54,3 @@ KURE_V1 = (Path.home() / '.cache/huggingface/hub/models--nlpai-lab--KURE-v1/snap
 # step 7
 REPORT = ROOT / '7_report'
 STATISTICS = REPORT / 'statistics'
-FRAMEWORK = REPORT / 'framework'

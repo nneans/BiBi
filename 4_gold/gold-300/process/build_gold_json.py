@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 
 import pyarrow.parquet as pq
-import sys
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / 'gold-300.json'

@@ -64,7 +64,7 @@ EDITS = [
     set_(259, 2, '포장 불량 의심 + 물이 떨어짐 → 부정', sentiment='부정'),
 ]
 
-# Defaults applied now; the user can override by answer number.
+# The questions put to the user; their answers are USER_ANSWERS below.
 USER_CHECKS = [
     {'id': 1, 'no': 84, 'k': 5, 'evidence': '아이스팩도 세개 다 반절정도 얼음이 있었는데..',
      'question': '보냉 불만인가, 단순 사실인가', 'default': FACT, 'alternative': {'aspect': '포장', 'sentiment': '부정'}},

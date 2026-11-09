@@ -86,7 +86,9 @@ class JointModel(torch.nn.Module):
         self.aspect_head = torch.nn.Linear(hidden, len(info['aspect_labels']))
 
     @classmethod
-    def create(cls, base_dir=BACKBONE_ENCODER, aspect_labels=(), *, device=None, seed=20261029, max_length=128):
+    def create(cls, base_dir=BACKBONE_ENCODER, aspect_labels=(), *, device=None, seed=20261029, max_length=128,
+               lora=True):
+        """lora=False: frozen backbone without adapter, only the two heads train (ablation baseline)."""
         if not aspect_labels or len(set(aspect_labels)) != len(aspect_labels):
             raise ValueError('Unique, nonempty aspect_labels required')
         profile = aspect_profile()
@@ -96,13 +98,16 @@ class JointModel(torch.nn.Module):
         base = AutoModel.from_pretrained(str(base_dir), local_files_only=True)
         if max_length < 2 or max_length > base.config.max_position_embeddings:
             raise ValueError('max_length exceeds backbone capacity')
-        config = LoraConfig(r=8, lora_alpha=16, lora_dropout=.1, target_modules=['query', 'value'])
-        encoder = get_peft_model(base, config)
+        if lora:
+            config = LoraConfig(r=8, lora_alpha=16, lora_dropout=.1, target_modules=['query', 'value'])
+            encoder = get_peft_model(base, config)
+        else:
+            encoder = base.requires_grad_(False)
         info = {'format': MODEL_FORMAT, 'base_dir': str(Path(base_dir).resolve()),
                 'base_fingerprint': fingerprint(base_dir), 'sentiment_labels': list(ASPECT_SENTIMENTS),
                 'aspect_labels': list(aspect_labels), 'max_length': max_length,
-                'pooling': 'CLS', 'head': 'dropout-linear', 'status': 'unvalidated',
-                'aspect_threshold': .5, 'sentiment_threshold': .5, 'threshold_status': 'uncalibrated',
+                'pooling': 'CLS', 'head': 'dropout-linear', 'adapter': 'lora' if lora else None,
+                'status': 'unvalidated', 'aspect_threshold': .5, 'sentiment_threshold': .5, 'threshold_status': 'uncalibrated',
                 'sentiment_scope': 'per_aspect', 'schema': profile,
                 'training': {'aspect_positive_counts': [0] * len(aspect_labels),
                              'aspect_negative_counts': [0] * len(aspect_labels),

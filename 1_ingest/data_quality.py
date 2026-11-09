@@ -4,10 +4,8 @@ Cue counts are surface-expression candidates for sampling and exploration only;
 they are not sentiment labels, and rating is never converted into sentiment.
 """
 import argparse
-import re
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 from bibi_reviews.db_config import save_json,load_config,readonly_engine,display_url

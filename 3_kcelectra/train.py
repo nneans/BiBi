@@ -68,7 +68,7 @@ def read_rows(split):
 def batches(rows, seed=None):
     buckets = defaultdict(list)
     for index, row in enumerate(rows):
-        for cap, size in CAPS:
+        for cap, _ in CAPS:
             if len(row['input_ids']) <= cap:
                 buckets[cap].append(index)
                 break
@@ -416,9 +416,6 @@ def joint_training(train, validation, test, validation_bank, test_bank, bank_sha
             if step % CHECKPOINT_EVERY == 0 and step < len(order):
                 snapshot(epoch, step, (mlm_sum, rtd_sum, masked_total, content_total, actual_total, review_total,
                                        epoch_seconds_before + time.perf_counter() - epoch_start), rng)
-            if os.environ.get('STAGE1_TEST_STOP_AT') and step == int(os.environ['STAGE1_TEST_STOP_AT']):
-                print(json.dumps({'event': 'test_stop', 'epoch': epoch, 'step': step}), flush=True)
-                sys.exit(3)  # resume self-test only
         assert review_total == len(train)
         validation_metrics = evaluate(validation, validation_bank, discriminator, generator, tokenizer, f'validation-epoch-{epoch}')
         assert sha(DATA / 'validation-corruptions.jsonl') == bank_sha['validation']

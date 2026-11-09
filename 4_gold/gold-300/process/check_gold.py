@@ -33,8 +33,6 @@ def main():
                 errors.append(f"{where} 의견{k}: 대상 \"{o.get('target')}\"는 목록에 없음")
             if o.get('aspect') == '사실' and o.get('sentiment') != '해당없음':
                 errors.append(f'{where} 의견{k}: 사실은 감성을 "해당없음"으로')
-        if r['opinions'] and r['done'] is False:
-            pass
     print(f"완료 {done}/{len(doc['reviews'])}건, 의견 {opinions}개, 오류 {len(errors)}개")
     for e in errors:
         print(' -', e)

@@ -12,7 +12,6 @@ import difflib
 import json
 import random
 import re
-import sys
 from collections import Counter, defaultdict
 
 from bibi_reviews.cpu import pin_to_efficiency_cores
