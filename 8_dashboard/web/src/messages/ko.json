@@ -88,7 +88,13 @@
       "none": "의견이 {min}건 이상 모인 항목이 아직 없습니다"
     },
     "recentOrders": {
-      "title": "상품 {n}개",
+      "title": "리뷰 많은 상품 {n}",
+      "titleAll": "전체 상품 {n}개",
+      "periodLabel": "리뷰를 세는 기간",
+      "periodRecent": "최근 3개월",
+      "periodYear": "최근 1년",
+      "periodAll": "전체 기간",
+      "reviews": "리뷰 {n}",
       "aboveAvg": "주황 = 평균({avg})보다 불만이 많음",
       "rate": "불만",
       "risingBadge": "불만 증가",
@@ -98,8 +104,8 @@
       "sortChange": "최근 변화 순",
       "noLastYear": "작년 자료가 적어 {base}({range})과 비교했습니다",
       "unsure": "리뷰가 적어 우연일 수 있음",
-      "showAll": "{n}개 모두 보기",
-      "showFewer": "접기"
+      "showAll": "전체 {n}개 보기",
+      "showFewer": "상위 30개만 보기"
     },
     "insights": {
       "title": "확인이 필요한 상품",

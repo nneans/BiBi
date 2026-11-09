@@ -7,6 +7,9 @@ export interface Product {
   name: string;
   category: string;
   reviews: number;
+  /** reviews in the last 3 complete months / the last 12 (the home grid's top 30 by period) */
+  reviews_recent?: number;
+  reviews_year?: number;
   analyzed: boolean;
   /** praise + complaint opinions: how much the rates below rest on */
   opinions?: number;

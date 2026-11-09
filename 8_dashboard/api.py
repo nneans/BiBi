@@ -144,6 +144,36 @@ def data_until():
     return _data_until(str(CANONICAL_REVIEWS), CANONICAL_REVIEWS.stat().st_mtime)
 
 
+def last_complete_months(n, until=None):
+    """The n complete months up to the data's end ('2026-07', '2026-08', '2026-09' when it ends on 2026-10-13)."""
+    until = date.fromisoformat(until or data_until())
+    year, month = until.year, until.month
+    if until.day < calendar.monthrange(year, month)[1]:  # the last month is partial
+        year, month = (year, month - 1) if month > 1 else (year - 1, 12)
+    out = []
+    for _ in range(n):
+        out.append(f'{year}-{month:02d}')
+        year, month = (year, month - 1) if month > 1 else (year - 1, 12)
+    return out[::-1]
+
+
+@lru_cache(maxsize=2)
+def _review_counts(path, mtime):
+    frame = pq.read_table(path, columns=['product_id', 'created_at']).to_pandas()
+    frame['month'] = frame['created_at'].dt.strftime('%Y-%m')
+    counts = {}
+    for name, months in (('reviews_recent', last_complete_months(RECENT_MONTHS)), ('reviews_year', last_complete_months(12))):
+        for pid, n in frame[frame['month'].isin(months)].groupby('product_id').size().items():
+            counts.setdefault(pid, {})[name] = int(n)
+    return counts
+
+
+def review_counts():
+    """product_id -> {'reviews_recent': reviews in the last 3 complete months, 'reviews_year': in the last 12}: the
+    home grid's "top 30" by period."""
+    return _review_counts(str(CANONICAL_REVIEWS), CANONICAL_REVIEWS.stat().st_mtime)
+
+
 def periods(months, until):
     """(partial month or None, recent complete months, earlier complete months). `until` None: today's data."""
     until = date.fromisoformat(until or data_until())
@@ -498,9 +528,11 @@ def product_image(product_id: str):
 @lru_cache(maxsize=2)
 def _products(stamp):
     done = latest_results()
+    counts = review_counts()
     rows = []
     for pid, info in catalogue().items():
-        row = {'product_id': pid, **info, 'analyzed': pid in done, 'opinions': 0, 'satisfaction': None,
+        row = {'product_id': pid, **info, 'reviews_recent': 0, 'reviews_year': 0, **counts.get(pid, {}),
+               'analyzed': pid in done, 'opinions': 0, 'satisfaction': None,
                'complaint_rate': None,
                'complaint_recent': None, 'complaint_earlier': None, 'complaints_rising': False, 'top_complaint': None,
                'baseline': None, 'baseline_months': []}
@@ -517,11 +549,19 @@ def _products(stamp):
     return rows
 
 
+_STAMP = {'at': 0.0, 'stamp': None}
+
+
 def results_stamp():
-    """Changes whenever any result file or the staff feedback changes: the key of the list caches."""
+    """Changes whenever any result file or the staff feedback changes: the key of the list caches. Checked at most
+    every 5 s (over 1,000 files; summary() asks once per product)."""
+    if time.monotonic() - _STAMP['at'] < 5:
+        return _STAMP['stamp']
     folders = latest_results().values()
     files = [*(f / 'report.json' for f in folders), *(f / 'graph.json' for f in folders), FEEDBACK]
-    return tuple((str(f), f.stat().st_mtime) for f in files if f.exists()), data_until()
+    stamp = tuple((str(f), f.stat().st_mtime) for f in files if f.exists()), data_until()
+    _STAMP.update(at=time.monotonic(), stamp=stamp)
+    return stamp
 
 
 @app.get('/api/insights')
@@ -819,7 +859,10 @@ async def trace_review(body: TraceIn):
     if body.product_id and folder is None:
         raise HTTPException(404, f'No analysis for product {body.product_id}')
     report = load(folder / 'report.json') if folder else None
-    return await run_in_threadpool(review_trace.run, body.text, folder, report, aspect_names())
+    trace = await run_in_threadpool(review_trace.run, body.text, folder, report, aspect_names())
+    if trace['product']:
+        trace['product']['name'] = short_name(report)
+    return trace
 
 
 class WebPage(StaticFiles):

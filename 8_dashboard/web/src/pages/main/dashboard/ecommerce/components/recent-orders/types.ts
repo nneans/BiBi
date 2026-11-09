@@ -1,8 +1,9 @@
 export interface Product {
   id: string;
-  /** place by review count, the product's number everywhere on the page */
+  /** place by review count in the chosen period */
   rank: number;
   name: string;
+  /** reviews in the chosen period */
   reviews: number;
   /** share of complaint opinions; null = not analysed yet */
   rate: number | null;
@@ -19,3 +20,6 @@ export interface Product {
 }
 
 export type SortKey = "reviews" | "rate" | "change";
+
+/** which reviews count for "리뷰 많은 상품": the last 3 complete months, the last 12, or all */
+export type Period = "recent" | "year" | "all";

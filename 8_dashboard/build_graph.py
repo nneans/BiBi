@@ -16,6 +16,7 @@ from bibi_reviews.cpu import pin_to_efficiency_cores  # noqa: E402
 pin_to_efficiency_cores()
 
 import argparse  # noqa: E402
+import traceback  # noqa: E402
 import calendar  # noqa: E402
 import hashlib  # noqa: E402
 import json  # noqa: E402
@@ -36,6 +37,7 @@ from bibi_reviews.paths import CANONICAL_REVIEWS, KURE_V1  # noqa: E402
 from bibi_reviews.results import current_results  # noqa: E402
 
 MIN_BASELINE_PURCHASES = 100  # same rule and number as api.py
+MIN_LAYOUT = 6               # complaint reviews UMAP needs; fewer are drawn on a circle
 MIN_DUPLICATE_CHARS = 20      # a repeated review text this long is one customer posting again, not a new voice
 
 
@@ -100,7 +102,10 @@ def sample(ids, reviews, limit):
 
 
 def layout(emb):
-    xy = UMAP(n_neighbors=15, min_dist=0.05, metric='cosine', random_state=42).fit_transform(emb)
+    if len(emb) < MIN_LAYOUT:  # too few for UMAP: on a circle, in order
+        angle = np.linspace(0, 2 * np.pi, len(emb), endpoint=False)
+        return np.stack([np.cos(angle), np.sin(angle)], axis=1) * 250 if len(emb) > 1 else np.zeros((len(emb), 2))
+    xy = UMAP(n_neighbors=min(15, len(emb) - 1), min_dist=0.05, metric='cosine', random_state=42).fit_transform(emb)
     xy = xy - np.median(xy, axis=0)
     r = np.linalg.norm(xy, axis=1, keepdims=True)
     edge = np.percentile(r, 95)
@@ -110,6 +115,8 @@ def layout(emb):
 
 def pull_islands(xy, group, far=1.4, to=1.25):
     """Move a group lying far out in, unchanged in shape: one remote island would make the rest of the map small."""
+    if len(xy) < MIN_LAYOUT:
+        return xy
     centre = np.median(xy, axis=0)
     r = np.linalg.norm(xy - centre, axis=1)
     r90 = np.percentile(r, 90)
@@ -226,14 +233,17 @@ def build(product_id, embedder, k, min_sim, max_nodes):
     texts = sorted({t for i in ids for t in reviews[i]['units']})
     row = {t: i for i, t in enumerate(texts)}
     unit_emb = embedder.encode(texts, batch_size=128, normalize_embeddings=True, show_progress_bar=False)
-    emb = np.stack([unit_emb[[row[t] for t in reviews[i]['units']]].mean(0) for i in ids])
-    emb /= np.linalg.norm(emb, axis=1, keepdims=True)
+    emb = (np.stack([unit_emb[[row[t] for t in reviews[i]['units']]].mean(0) for i in ids]) if ids
+           else np.zeros((0, unit_emb.shape[1] if len(texts) else 1024), np.float32))
+    emb /= np.maximum(np.linalg.norm(emb, axis=1, keepdims=True), 1e-9)
     xy = layout(emb)
 
     dates, rating = review_facts(product_id)
     min_size = max(8, round(len(ids) * .015))
     # groups of 1.5%-15% of the reviews: without the cap one dense centre swallows most of the map
-    labels = HDBSCAN(min_cluster_size=min_size, min_samples=5, max_cluster_size=max(round(len(ids) * .15), 2 * min_size)).fit_predict(xy)
+    labels = (HDBSCAN(min_cluster_size=min_size, min_samples=5,
+                      max_cluster_size=max(round(len(ids) * .15), 2 * min_size)).fit_predict(xy)
+              if len(ids) >= 2 * min_size else np.full(len(ids), -1))  # too few complaints for any group
     sizes = Counter(int(c) for c in labels if c >= 0)
     renumber = {c: n for n, (c, _) in enumerate(sizes.most_common())}  # 0 = largest group
     group = np.array([renumber.get(int(c), -1) for c in labels])
@@ -254,7 +264,7 @@ def build(product_id, embedder, k, min_sim, max_nodes):
 
     shown = sample(ids, reviews, max_nodes)
     index = {rid: i for i, rid in enumerate(ids)}
-    pick = np.array([index[rid] for rid in shown])
+    pick = np.array([index[rid] for rid in shown], dtype=int)
     sim = emb[pick] @ emb[pick].T
     np.fill_diagonal(sim, -1)
     edges = {}
@@ -301,11 +311,17 @@ def main():
         wanted = [p for p in wanted if not (current_results().get(p) and (current_results()[p] / 'graph.json').exists())]
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     embedder = SentenceTransformer(str(KURE_V1), device=device, local_files_only=True)
+    failed = []
     for product_id in wanted:
         try:
             build(product_id, embedder, args.k, args.min_sim, args.max_nodes)
         except SystemExit as missing:  # not analysed yet: skip it, keep going
             print(missing)
+        except Exception:  # noqa: BLE001 - one product must not stop a run over all of them
+            traceback.print_exc()
+            failed.append(product_id)
+    if failed:
+        sys.exit(f'failed: {" ".join(failed)}')
 
 
 if __name__ == '__main__':

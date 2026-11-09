@@ -13,6 +13,8 @@ interface ProductTileProps {
   tabStop?: boolean;
   labels: {
     rate: string;
+    /** "리뷰 1,234" for the chosen period */
+    reviews: (n: number) => string;
     waiting: string;
     rising: string;
     unsure: string;
@@ -108,6 +110,9 @@ export default function ProductTile({
         )}
       >
         {p.name}
+      </span>
+      <span className="text-xs text-gray-500 tabular-nums dark:text-gray-400">
+        {labels.reviews(p.reviews)}
       </span>
 
       <span className="mt-1 flex flex-wrap items-baseline justify-between gap-x-1 text-xs whitespace-nowrap tabular-nums">
