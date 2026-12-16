@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const root=path.resolve(import.meta.dirname,'..'),destination=path.resolve(root,'../desktop-shared-update');
+fs.mkdirSync(path.join(destination,'소스코드'),{recursive:true});fs.mkdirSync(path.join(destination,'대시보드'),{recursive:true});
+for(const file of ['boot18.js','up18.js','up18.html','template.html'])fs.copyFileSync(path.join(root,'source/소스코드',file),path.join(destination,'소스코드',file));
+const source=path.join(root,'source/소스코드'),read=name=>fs.readFileSync(path.join(source,name),'utf8');
+const html=read('template.html').replace('/*DATA*/null',()=>read('data.json')).replace('/*RULES*/null',()=>read('rules18.json'));
+fs.writeFileSync(path.join(destination,'대시보드/index.html'),'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>'+html+'</body></html>');
+fs.writeFileSync(path.join(destination,'대시보드_열기(Windows).bat'),'@echo off\r\npowershell.exe -NoLogo -NoProfile -Command "Start-Process \'https://bibi.company-host-code-only.workers.dev\'"\r\nif errorlevel 1 pause\r\n');
+fs.copyFileSync(path.join(root,'README.md'),path.join(destination,'공용_대시보드_안내.md'));
+console.log('Prepared local backup export and shared Windows launcher.');

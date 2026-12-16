@@ -1,0 +1,51 @@
+begin;
+do $test$
+declare token text:='__TOKEN__'; first jsonb; second jsonb; run uuid; live uuid; rev bigint; manifest jsonb;
+begin
+  if (public.bibi_test_ai_status(token)->>'state')<>'disconnected' then raise exception 'Not disconnected'; end if;
+  if (public.bibi_test_ai_claim(token,'fixture')->>'reason')<>'disabled' then raise exception 'Implicit enrollment'; end if;
+  begin perform public.bibi_test_ai_status('invalid'); raise exception 'Token bypass'; exception when insufficient_privilege then null; end;
+  update public.bibi_test_ai_control set enabled=true where singleton;
+  first:=public.bibi_test_ai_claim(token,'fixture'); run:=(first->>'run_id')::uuid; rev:=(first->>'revision')::bigint;
+  if run is null then raise exception 'Claim failed'; end if;
+  second:=public.bibi_test_ai_claim(token,'other');
+  if second->>'reason'<>'busy' then raise exception 'Concurrent lease'; end if;
+  update public.bibi_test_ai_control set lease_until=now()-interval '1 minute' where singleton;
+  begin perform public.bibi_test_ai_heartbeat(token,run,'analyse',0,1,''); raise exception 'Expired lease renewed'; exception when serialization_failure then null; end;
+  begin perform public.bibi_test_ai_rows(token,run,''); raise exception 'Expired lease read'; exception when serialization_failure then null; end;
+  update public.bibi_test_ai_control set lease_until=now()+interval '10 minutes' where singleton;
+  perform public.bibi_test_ai_heartbeat(token,run,'analyse',1,2,'fixture');
+  perform public.bibi_test_ai_rows(token,run,'');
+  update public.bibi_test_control set revision=revision+1 where singleton;
+  begin perform public.bibi_test_ai_rows(token,run,''); raise exception 'Mixed input revisions'; exception when serialization_failure then null; end;
+  manifest:='[{"path":"/mdl.json","total":1,"sha256":"__SHA__"},{"path":"/asp.json","total":1,"sha256":"__SHA__"}]'::jsonb;
+  begin
+    perform public.bibi_test_ai_publish(token,run,manifest,jsonb_build_object('until','2026-11-17','checkpoint_id',repeat('a',64),'source_commit',repeat('b',40),'products',1,'review_count',first->'review_count'));
+    raise exception 'Published incomplete files';
+  exception when raise_exception then if sqlerrm='Published incomplete files' then raise; end if; end;
+  if (public.bibi_test_ai_status(token)->>'live_run') is not null then raise exception 'Partial snapshot visible'; end if;
+  perform public.bibi_test_ai_asset_put(token,run,'/mdl.json',0,1,'__SHA__','__GZIP__');
+  perform public.bibi_test_ai_asset_put(token,run,'/mdl.json',0,1,'__SHA__','__GZIP__');
+  begin perform public.bibi_test_ai_asset_put(token,run,'/mdl.json',0,1,repeat('c',64),'__GZIP__'); raise exception 'Chunk overwrite'; exception when serialization_failure then null; end;
+  perform public.bibi_test_ai_asset_put(token,run,'/asp.json',0,1,'__SHA__','__GZIP__');
+  begin
+    perform public.bibi_test_ai_publish(token,run,manifest,jsonb_build_object('until','2026-11-17','checkpoint_id',repeat('a',64),'source_commit',repeat('b',40),'products',1,'review_count',first->'review_count'));
+    raise exception 'Unvalidated gzip became live';
+  exception when raise_exception then if sqlerrm='Unvalidated gzip became live' then raise; end if; end;
+  perform public.bibi_test_ai_validate_asset(token,run,'/mdl.json',1,'__SHA__');
+  perform public.bibi_test_ai_validate_asset(token,run,'/asp.json',1,'__SHA__');
+  perform public.bibi_test_ai_publish(token,run,manifest,jsonb_build_object('until','2026-11-17','checkpoint_id',repeat('a',64),'source_commit',repeat('b',40),'products',1,'review_count',first->'review_count'));
+  perform public.bibi_test_ai_publish(token,run,manifest,'{}');
+  if (public.bibi_test_ai_status(token)->>'live_run')::uuid<>run then raise exception 'Publish missing'; end if;
+  if public.bibi_test_ai_asset_get(token,'/mdl.json',run)->>'sha256'<>'__SHA__' then raise exception 'Asset mismatch'; end if;
+  if public.bibi_test_ai_asset_get(token,'/m/s99.json',run)->>'missing'<>'true' then raise exception 'Missing asset fell back'; end if;
+  second:=public.bibi_test_ai_claim(token,'next'); live:=run; run:=(second->>'run_id')::uuid;
+  if run is null then raise exception 'New revision not queued'; end if;
+  update public.bibi_test_ai_control set lease_until=now()-interval '1 minute' where singleton;
+  second:=public.bibi_test_ai_claim(token,'recover');
+  begin perform public.bibi_test_ai_heartbeat(token,run,'analyse',0,1,''); raise exception 'Expired owner returned'; exception when serialization_failure then null; end;
+  run:=(second->>'run_id')::uuid;
+  perform public.bibi_test_ai_fail(token,run,'fixture failure');
+  if (public.bibi_test_ai_status(token)->>'live_run')::uuid<>live then raise exception 'Failure lost last good snapshot'; end if;
+end $test$;
+rollback;

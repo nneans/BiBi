@@ -1,0 +1,913 @@
+{
+  "checkpoint": "484fc725cf460e91da44f1f27da23de699293da05a21f64d822d49e6c4830d96",
+  "counts": {
+    "E": {
+      "agreed": 71,
+      "checked": 72,
+      "clear_when_incorrectly_flagged": 5,
+      "corrected": 16,
+      "disagreement": 1,
+      "recover_when_no_original_flag": 4
+    },
+    "F": {
+      "agreed": 91,
+      "checked": 96,
+      "clear_when_incorrectly_flagged": 16,
+      "corrected": 39,
+      "disagreement": 5,
+      "recover_when_no_original_flag": 4
+    },
+    "O": {
+      "agreed": 131,
+      "checked": 144,
+      "clear_when_incorrectly_flagged": 5,
+      "corrected": 28,
+      "disagreement": 13,
+      "recover_when_no_original_flag": 4
+    },
+    "W": {
+      "agreed": 41,
+      "checked": 42,
+      "clear_when_incorrectly_flagged": 3,
+      "corrected": 5,
+      "disagreement": 1,
+      "recover_when_no_original_flag": 1
+    }
+  },
+  "products": {
+    "10164738467": {
+      "ff1e3d96233d7c9e1b51e6ae6e2a2309d7fcbc6e71f83ca6ae8d9c9dbda4a840": {
+        "analysis_hash": "c7842375896f3aaa598d852b3efc40b14edc0915cdc899e999399135b34bef34",
+        "evidence": []
+      }
+    },
+    "10577111537": {
+      "4ce22cf2535c0a64edb74eae0419811c14df067949cb63d18e9cf76026dcb5b4": {
+        "analysis_hash": "881d3cfbadc4656e8d365710e7111d9e04de1655e54ae2b02991ceda2aa43583",
+        "evidence": [
+          {
+            "aspect": "taste",
+            "end": 164,
+            "start": 147
+          }
+        ]
+      }
+    },
+    "11090069983": {
+      "9fd15344b725097f125cb99a14ffbbab37e125fd3b46bc7c2bdab1b04ae5e934": {
+        "analysis_hash": "9096a0a1d5ebdca1b90ec99775a6136875ba1bd78fc4eea84f7c21e61e04fafb",
+        "evidence": []
+      }
+    },
+    "11316244420": {
+      "18a1f5d445b85855042614119738d119209ec6b85b5fc5a2c384588a5509fdd7": {
+        "analysis_hash": "ebde9ab8ec646b4b579b773ea0b69711dd91a37c7c613e6b3d53958de2d812af",
+        "evidence": [
+          {
+            "aspect": "packaging",
+            "end": 32,
+            "start": 14
+          }
+        ]
+      }
+    },
+    "11483686502": {
+      "05767892eca2fbe6168513a8937766d45233a8a0bd8ea873f2546a1825d7b0f2": {
+        "analysis_hash": "4239a9da1cc7f536c4cde35039d145524d1b1d5c9f3bf8e740e0ea4f02bbaa78",
+        "evidence": [
+          {
+            "aspect": "packaging",
+            "end": 40,
+            "start": 24
+          }
+        ]
+      }
+    },
+    "11727024852": {
+      "58d397e386028cb5825d88febca0cd579f622ac6eea903f5d31ed1d934736c6d": {
+        "analysis_hash": "75452588ec516f1e121c2839bee41f9a7c73d7cfbcd43f7e003ef0fad5f82e97",
+        "evidence": [
+          {
+            "aspect": "quality",
+            "end": 15,
+            "start": 0
+          }
+        ]
+      }
+    },
+    "12677567501": {
+      "2ed65d520f3b1ffc3b957f6f3ec31dcb662833e39f03e7ad5a772ae3240f88ff": {
+        "analysis_hash": "33ed54782fbff884f1f26ae0f9fd4991ca239e38c1e937b4ad2cbdf7aa87fdac",
+        "evidence": []
+      },
+      "781ca50b02b9e162859db7aa9af575c43fe7752aeff1835e7c88325caed7c30f": {
+        "analysis_hash": "802955c780ce1cee0f533c861e75737651a305d4c2f98f8624077a9af8f9142d",
+        "evidence": []
+      },
+      "d0ff744c530636409e55977a5c9d999132e077e19716920c9a7e92e5ca636fba": {
+        "analysis_hash": "7b71bdaf751a69a880c323d39c650a71535ef4e2c848e8baac126fadffc6d824",
+        "evidence": []
+      }
+    },
+    "12731794669": {
+      "fb34bc272ea85749bdbf32469e388cecd644ea8598b0100a04212ef0522a1821": {
+        "analysis_hash": "6008a80aa65ee62dfaaeea1e9d626e5d7b00f473ce9c74a2b05e658ded89988b",
+        "evidence": [
+          {
+            "aspect": "delivery",
+            "end": 46,
+            "start": 16
+          }
+        ]
+      }
+    },
+    "12792105227": {
+      "6f78841afdd5676367dabdff21003c32d6d07b4ac6b0083ac7967c5cb6f9e26e": {
+        "analysis_hash": "7d30ec696d6987ed11206769ec0cfa2574aa392711d78d98fba7ab35ca9a5b11",
+        "evidence": [
+          {
+            "aspect": "cooking_convenience",
+            "end": 62,
+            "start": 30
+          }
+        ]
+      },
+      "f62af4e0615f690d7e4e540606f976bc0674fd7dad1f2ca8c4dc26b3c76cba13": {
+        "analysis_hash": "5d9ff5db45defab109574cedaf8cfa982b51ac40ddb529be1f91512f0dfda021",
+        "evidence": [
+          {
+            "aspect": "cooking_convenience",
+            "end": 30,
+            "start": 0
+          }
+        ]
+      }
+    },
+    "12925028204": {
+      "3bb613605f24850f3cfda17969fc327c96837b79fcc6a1c09f0ecf965cdd2600": {
+        "analysis_hash": "bbae5294f141280c9bd6be2a3157f3e92c0870412fab0562e1490f3cde4ac20f",
+        "evidence": [
+          {
+            "aspect": "taste",
+            "end": 48,
+            "start": 0
+          }
+        ]
+      }
+    },
+    "13407876751": {
+      "72f1e93a546103ec11311e03787861d93bbae54b03a6eae8ab9ac0f615120849": {
+        "analysis_hash": "9c95ce15dce5f49655123413cdc095d87f06649c1912ddef31c391d06313cf86",
+        "evidence": []
+      },
+      "f7c9055d39b91284175af5132db20c8575ef020f2b6734a98408cda421f05630": {
+        "analysis_hash": "0868cf16cf497635ca89073c922243aa346285e555d3381bb40d3958a8882b70",
+        "evidence": []
+      }
+    },
+    "13517536874": {
+      "2d8c3b8cbdb875c84f6a79de1163bc8f4919fcdbc5da225a9f15cbe11d13923f": {
+        "analysis_hash": "4dda3d323b3a1d43d29d42caaa018a2a811a3815b81c5c2cf24bee5c610d3aa8",
+        "evidence": []
+      }
+    },
+    "13637256165": {
+      "01f6c16f7f9c54bed6dd7759fc1da6e40527ab228b0c77b5147c2ac4252188ec": {
+        "analysis_hash": "338ce8b9f1ac54bafaa277f168fe063d2197dbb4457153c7049262cb69e88c9c",
+        "evidence": [
+          {
+            "aspect": "ingredient_composition",
+            "end": 34,
+            "start": 26
+          }
+        ]
+      }
+    },
+    "140444816": {
+      "2f9d2a80663da6197251e4c71aa2dee6c5e0bfbd2afb4d55c81f634e832915a3": {
+        "analysis_hash": "894e3c532a3d3198083fa6943b5001be5b07ffaa55aca1fa835a629084e6c8f1",
+        "evidence": [
+          {
+            "aspect": "quality",
+            "end": 42,
+            "start": 0
+          }
+        ]
+      },
+      "933009d903460cbdc5e4b8901662f65f594b0e396accedd1df469b2084aebf40": {
+        "analysis_hash": "8c24a4b5258c835f8b8d83deb9489424e78c8b2531b67d112f0514a22adf35cd",
+        "evidence": [
+          {
+            "aspect": "cooking_result",
+            "end": 80,
+            "start": 46
+          }
+        ]
+      }
+    },
+    "140465072": {
+      "ee6b3df929ff01e40c069f028d621b7c235955e415fff4d446b4c97a4f6c2b52": {
+        "analysis_hash": "6fefff4c7a560cd0d1aaac2b65502870b2916a6527da19a35bcaef9ccdabb6b7",
+        "evidence": [
+          {
+            "aspect": "description_match",
+            "end": 6,
+            "start": 0
+          },
+          {
+            "aspect": "taste",
+            "end": 24,
+            "start": 7
+          }
+        ]
+      }
+    },
+    "141257666": {
+      "d466a9a9b78f33d2f5ce3d2a4529022da7ae5c1882a635b31a4c61729fc049a0": {
+        "analysis_hash": "7d82182618a1e7b8d86f2e9a52a1a405e7e86961b70385ba25f5c96321e00a1a",
+        "evidence": [
+          {
+            "aspect": "quantity",
+            "end": 58,
+            "start": 34
+          }
+        ]
+      }
+    },
+    "141260081": {
+      "5f396a8754929061bfb1b5547a41e6f304c77e96eb9637f525758b426d2a662b": {
+        "analysis_hash": "459315e69d53616a95524c453421774338e6f10aefdf6b43c88598a389b5a8e9",
+        "evidence": [
+          {
+            "aspect": "cooking_result",
+            "end": 39,
+            "start": 16
+          },
+          {
+            "aspect": "quantity",
+            "end": 15,
+            "start": 0
+          }
+        ]
+      },
+      "87b348696d70f48f484a00505766f0d24d630c2b717663f7602383aab63f6d20": {
+        "analysis_hash": "cae6c7b9cba5a3d3c97a68a0479ef2057fb10e1510611e9f7b7e025c97f28e46",
+        "evidence": [
+          {
+            "aspect": "cooking_convenience",
+            "end": 29,
+            "start": 14
+          }
+        ]
+      }
+    },
+    "2072294582": {
+      "b318fac133cc3277402214f3fcc73e78c993a0fff25f0b6e40622376c004fc34": {
+        "analysis_hash": "298a83af6025f6e24644d9c4a169ffbe64b38cc510ad78b069c9b8d612ad983f",
+        "evidence": [
+          {
+            "aspect": "quantity",
+            "end": 26,
+            "start": 15
+          }
+        ]
+      }
+    },
+    "273989633": {
+      "aace7632aee1c9168ae500aa3301b5606972303963a0099354c09d52f66ccc51": {
+        "analysis_hash": "543a7469b43a232edc2132284938cc3f451473065a495cf38a51f0071b6eab83",
+        "evidence": []
+      }
+    },
+    "296889036": {
+      "362241e14017f4ad9a24c27aa7ce965baa6edaa905b6ddd7efa16c2e46c54a39": {
+        "analysis_hash": "9627cde465320eb22a51365912785bae42befcf577453a78f35ea61eb2aab425",
+        "evidence": [
+          {
+            "aspect": "cooking_convenience",
+            "end": 25,
+            "start": 5
+          }
+        ]
+      }
+    },
+    "296890834": {
+      "2c3ec347a9205db02f1840f046e6e1e84d1c42b9e3e91d22b58450862d2952c3": {
+        "analysis_hash": "99bd985375ab1b9a668d7433813fd58e2270c1108225e1c4fc331389a7f047af",
+        "evidence": [
+          {
+            "aspect": "quality",
+            "end": 62,
+            "start": 48
+          }
+        ]
+      }
+    },
+    "300868056": {
+      "681c60645a26cffb00451f10c54a27e07254d9dfcb8f3d1b1299b4e74c7c2863": {
+        "analysis_hash": "b8ebc94d19b5b23a09299d740ac860a6d070690ed7c70a9ed08714d8dc5b9ef1",
+        "evidence": [
+          {
+            "aspect": "quantity",
+            "end": 74,
+            "start": 38
+          }
+        ]
+      },
+      "cacb6c439d575681e7e20c5e4b400d9d0584344199f6e322839bd4a5402dda29": {
+        "analysis_hash": "6339ae6cdebe831d2d5f12a9ec42d6a9ae61c1a716d189a8125bfda7bc2f5ceb",
+        "evidence": []
+      }
+    },
+    "318240095": {
+      "c04504278a4d881f6bd41470561949fba43890a487ce4187ba62be82b7d55d38": {
+        "analysis_hash": "7a0724b6295cfb236ea7e4447363f119f19f44269e1b229435d67e3888dc5432",
+        "evidence": []
+      },
+      "edf49fc4c01dc84599565badd1ff135fcbf870fbb073ae526da221cfe0b8386d": {
+        "analysis_hash": "13b8dd35a6931b91857e37b6a70f6012fb6eff25ba54e323d9a33ffb0da974ca",
+        "evidence": []
+      }
+    },
+    "3454164749": {
+      "d8c27d745a3dc4c6ac17a8fec68336d3b5d9ec7cf88788c6db8be2fe14ea8a04": {
+        "analysis_hash": "83d8e427570945e1c7097ae234be3aae60e1567d21966576f9fd896b88938bd4",
+        "evidence": []
+      }
+    },
+    "4260524144": {
+      "c10b64926270855a8a670946c29d602ac16ab42a23fb7e2ea4d46127f95d0c71": {
+        "analysis_hash": "3df77ef01587f512c1d1c6f8adc04fa30d39bd6c4174bdb0fe94470ffe36e36b",
+        "evidence": [
+          {
+            "aspect": "delivery",
+            "end": 22,
+            "start": 8
+          }
+        ]
+      },
+      "c806c7619d09e477ac21c7b86146287d2d3f00330b89fd35df674cd22386835e": {
+        "analysis_hash": "2fadd220eba88174074296bb369588022a2ea5bda2d52336594caa7806d35e62",
+        "evidence": [
+          {
+            "aspect": "description_match",
+            "end": 30,
+            "start": 19
+          }
+        ]
+      }
+    },
+    "4320235869": {
+      "7ea46aa4de814aecdf66cdc527e6a319e6df0df502a981e44a6ae2d1f9c3417f": {
+        "analysis_hash": "d44936a12389c08947a008c7487de29e06d329dfe3484be17fc7c60152d5909e",
+        "evidence": [
+          {
+            "aspect": "overall_satisfaction",
+            "end": 20,
+            "start": 12
+          }
+        ]
+      },
+      "ae0df31715c581348e44382405fad03ee46864f6ed08063b6bdb7cf91ab50ed6": {
+        "analysis_hash": "baad780e27944536cd69248a1f488e9ab803440e225511ffefacc8208528d32c",
+        "evidence": []
+      },
+      "c600ce09fe8e8fe88393053e4b1270f58b8e8fd9bb18c3fe1ae71a9062e1b826": {
+        "analysis_hash": "d322a7201c9434655ff2ce1c70f36685a0b3b2711163a82b2c497ae145801a51",
+        "evidence": []
+      },
+      "d1057b08f533fbfb26969ad80d6a0b4281793629fe64ca2da992244a3e5651fc": {
+        "analysis_hash": "2c54058d6929a7c64dc19476859f916e6ded95037918f21954650c861b06a0bb",
+        "evidence": []
+      },
+      "f768534ba35bfea9861d4cd541619c4030f15312b8f009bbcb0128bb9b605537": {
+        "analysis_hash": "f233fb532e2e259c3d6895be35d196622606c9457d35f4caf924d82f5289bd39",
+        "evidence": []
+      }
+    },
+    "4459731603": {
+      "a2e1ff643beeaedfcb65c7c7cf2f587b08b81a973beda6b50d1b1054554cedaf": {
+        "analysis_hash": "f5eec41b5cb65a58aee67595dbc9b9a7b494d93edcc23091d0ccb6afff2cd242",
+        "evidence": [
+          {
+            "aspect": "ingredient_composition",
+            "end": 59,
+            "start": 35
+          }
+        ]
+      }
+    },
+    "4483859229": {
+      "60327f2b299053fb9253220c6fe2c95df63452fbe9d1384e36836699d918e16e": {
+        "analysis_hash": "204512653363ab448baa91815d35384912f7fe386118a0d78f9e0f93f300e4f9",
+        "evidence": []
+      }
+    },
+    "4573593461": {
+      "140cb07d39070f186c04135dc46947e158bfed6411c3d39c8e97dd26bd747c65": {
+        "analysis_hash": "658c79a44892bd380284eb083458c344296d4069a15e699f05582552f59f9559",
+        "evidence": [
+          {
+            "aspect": "cooking_convenience",
+            "end": 149,
+            "start": 133
+          },
+          {
+            "aspect": "quantity",
+            "end": 98,
+            "start": 93
+          }
+        ]
+      }
+    },
+    "4848751862": {
+      "01ba8005ea3d5ff4e6a8bf038736e64b5e9b78c66b4c071b3190529ecd7cd1aa": {
+        "analysis_hash": "7163e96e6d31c7522fac28dc299e1e391f20aafbba897208640f7f5f151899e0",
+        "evidence": [
+          {
+            "aspect": "delivery",
+            "end": 38,
+            "start": 0
+          },
+          {
+            "aspect": "quality",
+            "end": 38,
+            "start": 0
+          }
+        ]
+      },
+      "1fec1de56e4c4823dfc0dce52c67c052c7a7257d27d8d662b344002a02e45a3f": {
+        "analysis_hash": "74c045d3c15506d62c00fa2283f9052b25de5de05bd409b3fae23dce10a312bb",
+        "evidence": [
+          {
+            "aspect": "description_match",
+            "end": 77,
+            "start": 67
+          },
+          {
+            "aspect": "price",
+            "end": 122,
+            "start": 100
+          }
+        ]
+      },
+      "7a022c4e31169dd352085ad32ee8c696f22259ee0dfd5135cd239b9fc4d653f5": {
+        "analysis_hash": "112da1e23055f81a052c356f15f2d0fa9fee01d1029bc7ce6dfaaa5f32bd5534",
+        "evidence": [
+          {
+            "aspect": "packaging",
+            "end": 34,
+            "start": 22
+          }
+        ]
+      },
+      "9330d0ab94eefcef9c51964ff29cc9121ac5906afd0714cb41b0a4cf95fd0738": {
+        "analysis_hash": "34d80e72aedc68c911fd665755e3aa1e15c329c7730f9e46457b7169363b8c02",
+        "evidence": [
+          {
+            "aspect": "packaging",
+            "end": 31,
+            "start": 12
+          }
+        ]
+      },
+      "b396fa87d0be46aa2177bfeb1cce6a5dc38e5956ccc9e83c83d5ead829540a79": {
+        "analysis_hash": "eebefe8476a9726e3142da000365786e9fde904b24ca6e6409738f1f11124381",
+        "evidence": [
+          {
+            "aspect": "description_match",
+            "end": 23,
+            "start": 8
+          }
+        ]
+      }
+    },
+    "4867283527": {
+      "ab3d1cb38e582439106bbfb4e03784a444eecbb6183277e8210da4722d578f9d": {
+        "analysis_hash": "6bd930fa305e9ee17655a9058934b58642a301eb41f2475159848fc0efea5695",
+        "evidence": [
+          {
+            "aspect": "packaging",
+            "end": 21,
+            "start": 17
+          }
+        ]
+      }
+    },
+    "4868935576": {
+      "c64d99ae0b043b699f2ed18474cc44c000f69130f425f88d9e7b4e351bde17bd": {
+        "analysis_hash": "744fd60b2b93d1df6d0c106ee59c1fd58ce964579e82a06f262cecdce961b45a",
+        "evidence": [
+          {
+            "aspect": "packaging",
+            "end": 76,
+            "start": 54
+          }
+        ]
+      }
+    },
+    "5069571420": {
+      "04367d75f3779d514f047c63f916de126b658531e5bdffaf6b2e360b8347aecf": {
+        "analysis_hash": "a32ffe6aca9a5911773497e1e9b2908976f89451858da42d618e0394b3c41dcb",
+        "evidence": []
+      }
+    },
+    "5170035903": {
+      "393cdab2b24ab67851cf84335abf1478a3a2b96d9238e3c37c89a594badafa87": {
+        "analysis_hash": "4ffd91bcb0ac322e1faa181041c88f50931a3894911c1788ab86d7f357d8f7c8",
+        "evidence": []
+      },
+      "e6ca7917705f4c742b9906024f4324ba3f772e94d64640993c2b1c332fe0ecba": {
+        "analysis_hash": "6d834d65a95894725a92ccd9ac916945cf99326a35b3d535527141c07e009433",
+        "evidence": []
+      }
+    },
+    "5233618565": {
+      "b85303584654f93faf46d41c6603df04d8cb9124ccc3a1c66faaec926cfcf085": {
+        "analysis_hash": "36cf13aba304900e05961fb9faee5a921427c460c0e58c78a320a66956662d6e",
+        "evidence": [
+          {
+            "aspect": "quality",
+            "end": 49,
+            "start": 44
+          },
+          {
+            "aspect": "quantity",
+            "end": 24,
+            "start": 18
+          },
+          {
+            "aspect": "taste",
+            "end": 58,
+            "start": 50
+          }
+        ]
+      }
+    },
+    "5277724964": {
+      "5aa625d8cc0e772ea71aefe41e4c197bcc05d5816c88beabf6e99cf8f1b55323": {
+        "analysis_hash": "7cf26fd3a67266aad8fa0bb6e241ad8e6291bc39524d1b5e974bfd006c0f14b8",
+        "evidence": []
+      }
+    },
+    "5456050012": {
+      "4de15bdff846fa642ff8f8c8d900dae7c60262c637c01c88059e7f8f80c0832a": {
+        "analysis_hash": "41a18453797f4fe852a1e0d3512434e13eacaef745bc158dc071d2476c95e63a",
+        "evidence": [
+          {
+            "aspect": "quantity",
+            "end": 19,
+            "start": 0
+          }
+        ]
+      }
+    },
+    "5533436701": {
+      "0e4faca6025515df55dac94355f761a387b7379992bb9c5e20ea120b2df8cc5c": {
+        "analysis_hash": "e65f6b8881aef1905ebb511125f564b85f031678fe2431939b38875e91175c95",
+        "evidence": [
+          {
+            "aspect": "packaging",
+            "end": 80,
+            "start": 56
+          }
+        ]
+      },
+      "2e413ab7d59b5bb9a6bcb3f802c844d7837f7e48863145c1f5e1dbbe8c2c596f": {
+        "analysis_hash": "07325c5161c354c47b827eeb4c0739f36cb4c3b3e7ecb799592d3ce1f0c44fcf",
+        "evidence": [
+          {
+            "aspect": "taste",
+            "end": 14,
+            "start": 0
+          }
+        ]
+      },
+      "8d089e4415dde40509640f3bc8a0de9da9fc65f54723b9ccc68c7a411a7a73a3": {
+        "analysis_hash": "9948dfa655bc8643dc45e1f319ae0f7bc76e6fcb03c02813d844906ee3e341c1",
+        "evidence": [
+          {
+            "aspect": "quantity",
+            "end": 34,
+            "start": 14
+          }
+        ]
+      }
+    },
+    "5656433373": {
+      "3a22699e095e509d6e50cf1bad49adf13d5e4a31c689cd52add0efcaf92cdb13": {
+        "analysis_hash": "1c7c1aab347e977d9411ed1a17a34df5c6c2bf1cd904d161294472a5f7e7ad1d",
+        "evidence": [
+          {
+            "aspect": "quality",
+            "end": 11,
+            "start": 0
+          }
+        ]
+      }
+    },
+    "6037284340": {
+      "3e26b51d230a9808e5bbf4ff6c37a620a54c94c5f58abc3e223869ed434348f4": {
+        "analysis_hash": "13a66b0fc4b3c8635416416c27a65cfffc47fef50c4f65bf02d4a856d5a6d83f",
+        "evidence": [
+          {
+            "aspect": "quality",
+            "end": 12,
+            "start": 0
+          }
+        ]
+      },
+      "43f999e3be61b43b1637fb801e32bda369e2d555637d28ce8cbbd8f2eaf0ecac": {
+        "analysis_hash": "588bc153adff73ed951b91c4ee2fe1b3418230f1705301913436c3c2e3fb7f5e",
+        "evidence": []
+      }
+    },
+    "6345688182": {
+      "471ff9d7458f1a17bed0d0867417f093fb392f4f5d30a8caa1abe6aa128c9a24": {
+        "analysis_hash": "c08332548f8515ba0083908be2ee9026742ef2da5258750365fe493d7e4469dd",
+        "evidence": [
+          {
+            "aspect": "packaging",
+            "end": 45,
+            "start": 0
+          }
+        ]
+      }
+    },
+    "6444522174": {
+      "52f5c2a007a3e34b205a17cece1489fbf5d801cd58d3aa5ce493feaacf4705d7": {
+        "analysis_hash": "dfa12e6dca4d0e3d9a328eb8634470ed5518408e3d661a96ce2e8004740595ce",
+        "evidence": []
+      },
+      "5b53eb5bcf1840db0e0f3f84eca857785ad0553440fa64a6b055fdbdabef0113": {
+        "analysis_hash": "9ebb762ec817c0dfba3c7111eed10e2e845c608240d17bd0ca585033075e50fa",
+        "evidence": []
+      }
+    },
+    "6483484053": {
+      "03090a62cad8ab9e30d209e054a03b0a6623885d05ec24d04ac5d7e8a924932d": {
+        "analysis_hash": "6143ff0c605e60c6587e1d645b8b6e98cb8307cb130d3288c350079e3bc9a195",
+        "evidence": [
+          {
+            "aspect": "description_match",
+            "end": 166,
+            "start": 111
+          },
+          {
+            "aspect": "price",
+            "end": 277,
+            "start": 252
+          }
+        ]
+      }
+    },
+    "6740299750": {
+      "4db03b252639939b71b1457270df9bd4eda399074dfd5b98fdb842647c6ba6ed": {
+        "analysis_hash": "3aa028de1fe4f4f5c53f50850c50e921a08a799e517e0e20264506207f895402",
+        "evidence": [
+          {
+            "aspect": "delivery",
+            "end": 79,
+            "start": 48
+          }
+        ]
+      }
+    },
+    "6999226700": {
+      "36e6515408d12794241d67ece90039510706aa5ee0915cbfc55d690c9fbb44c1": {
+        "analysis_hash": "f3462a661339f1d13bdda2962d64217e9562690adb99e6738488a4aa0d70e0f3",
+        "evidence": [
+          {
+            "aspect": "quantity",
+            "end": 38,
+            "start": 23
+          }
+        ]
+      },
+      "5c5b60cac53fe41fb7811e4da73a37229f447af8a3ab2de6634480ebb9e6006f": {
+        "analysis_hash": "01dd0a56859a2b8a2baea853bdf530bf87c1641359f833ef0e173779c819db7a",
+        "evidence": [
+          {
+            "aspect": "description_match",
+            "end": 33,
+            "start": 25
+          }
+        ]
+      },
+      "6c7c6b64385ee97eca052489089cf4de45be6b97338b0d4f9b2dfe643c300fd2": {
+        "analysis_hash": "ed68879c09440309a73f850fa0b8b92947ca21bbcf5492b5f20949082ac079f0",
+        "evidence": [
+          {
+            "aspect": "quantity",
+            "end": 20,
+            "start": 0
+          }
+        ]
+      },
+      "7b2c92d1f230b872b54758f48d5b3fbde11400c71c9a7b488a7ef9dc890c183c": {
+        "analysis_hash": "1403878b1e0a26a705fc04e4cdb5eca13cb25c96a0bad398fbada9ca294fbdf7",
+        "evidence": [
+          {
+            "aspect": "quantity",
+            "end": 20,
+            "start": 10
+          }
+        ]
+      },
+      "d27cf9a31d61ba55e8130ebd70cab4140aa3f36a636789e0f3c074157608a831": {
+        "analysis_hash": "772bc3660358a5798335eb7dd968c3cb5b363d1a6cb2be29103602c5c635c374",
+        "evidence": []
+      },
+      "d2ca55a6826c45b898d52f7578a78ff54372d8304be8a164e528e9a582b5caff": {
+        "analysis_hash": "72e346cda240cd711e6cf02782bc2700794ccc227a76a210b5ffe597b72c83d7",
+        "evidence": [
+          {
+            "aspect": "freshness",
+            "end": 88,
+            "start": 53
+          }
+        ]
+      },
+      "dc49d42543d8767edc869d0183706f0d32913f2386d215a9ed078ba783d486e2": {
+        "analysis_hash": "36cdd8f9d82a32ba762fc6d6e5973b5426eca8a156db3dffae5eba7c5b6adfa6",
+        "evidence": [
+          {
+            "aspect": "packaging",
+            "end": 17,
+            "start": 0
+          }
+        ]
+      },
+      "f7ad38a77a476dc469f96e0f71524672f8b19d5ca307770d244669c5de41e18e": {
+        "analysis_hash": "6410a95ed964192bbb821e20d5930b98f9efc00ec2524bce4959f34eb086911b",
+        "evidence": [
+          {
+            "aspect": "quality",
+            "end": 23,
+            "start": 0
+          }
+        ]
+      }
+    },
+    "7618994287": {
+      "074f5a11d736730b45ae01c8312510268a45e5c16e4dc945b6e4a28f1e3742e6": {
+        "analysis_hash": "72b95bd40c897dd34fcbbebaae1c636d62697a5607b91afc0473ef526bbfd18c",
+        "evidence": [
+          {
+            "aspect": "ingredient_composition",
+            "end": 16,
+            "start": 0
+          },
+          {
+            "aspect": "taste",
+            "end": 46,
+            "start": 31
+          }
+        ]
+      }
+    },
+    "7826600725": {
+      "d124cff549167fe16728694b7bcc4888562c6239d401466e822a8d5c2bc0c16d": {
+        "analysis_hash": "ccff407f76e2ceef31739cd33f8103113bc930c4d909df1fa8343fb95097e219",
+        "evidence": [
+          {
+            "aspect": "quality",
+            "end": 25,
+            "start": 7
+          }
+        ]
+      }
+    },
+    "7890778517": {
+      "e9996b15cbea8b27fabf8b16182a7b96aa8d374ff8fe22c56706005aa7f5cc57": {
+        "analysis_hash": "cd98f41656f037532ba6a90a90e50d5f9ce3dbffae8ba729f22d48ed05b5a0a6",
+        "evidence": []
+      }
+    },
+    "8157039353": {
+      "3851a97da9a13348c119bcee41e369a76ab7d9fd235a4f7d9a0baf2e4ac78d66": {
+        "analysis_hash": "e231f2928712dddc82403024e42aa4af62b2e58a7fbe71e87ae8b8189c2e0d99",
+        "evidence": [
+          {
+            "aspect": "cooking_result",
+            "end": 19,
+            "start": 5
+          }
+        ]
+      }
+    },
+    "8382075004": {
+      "92b00b95201c8c54a5bb3fe08c37c8bd84c0686b3ac253abe3d2fb80fd3a21e5": {
+        "analysis_hash": "b6b13363c4705059c9c249353712b26bfe0d5eff4be446ae533e327adbd2003c",
+        "evidence": []
+      },
+      "b9ea82cde50332991d34aef7ff162a58ccd268d5a0ce04ab4279722aed7bf351": {
+        "analysis_hash": "168eb2937c7c9f57caef89e39e7ae266608ae45bacf851b955858da9be18a22c",
+        "evidence": []
+      },
+      "d37147948f07018f6f34be9d38e302830d134ab9d312aabbd5aa9bf5afbbc68a": {
+        "analysis_hash": "eaf42de5f5037f1ce94af7678c8fd990065fc8a1d7f4acb6da9681f2ce9e7473",
+        "evidence": [
+          {
+            "aspect": "cooking_convenience",
+            "end": 25,
+            "start": 0
+          },
+          {
+            "aspect": "cooking_result",
+            "end": 58,
+            "start": 42
+          }
+        ]
+      }
+    },
+    "8382181179": {
+      "edcebfac7d90c8fc6f2c666bdfcf8a1296972272665f255a30fe7142d49a5bcb": {
+        "analysis_hash": "efc9c3de6e8c3111376969264771e2fe095a30b3eb35e0b3f02bee8b70a8fecc",
+        "evidence": [
+          {
+            "aspect": "description_match",
+            "end": 18,
+            "start": 0
+          }
+        ]
+      }
+    },
+    "8400998360": {
+      "809c7645b3a4e6662bccd7100c55e276b785da75abe6f440a2d9e884b79a3e06": {
+        "analysis_hash": "e74d5560c15f3a762178f29ac34b742290f68cb96cf7562d0e5d2c993cf274b3",
+        "evidence": [
+          {
+            "aspect": "cooking_convenience",
+            "end": 32,
+            "start": 0
+          },
+          {
+            "aspect": "taste",
+            "end": 42,
+            "start": 33
+          }
+        ]
+      }
+    },
+    "8435946014": {
+      "c54251e701cd6c9e6c5549756b7cbb94555285c3bef85fea297b108d6d485795": {
+        "analysis_hash": "e581effc879c66d5db1079247c02bb5cffe44888f210b2315e36717ddea8f2d3",
+        "evidence": [
+          {
+            "aspect": "taste",
+            "end": 16,
+            "start": 0
+          }
+        ]
+      },
+      "dcb59dfc82636a05b7b450cdafeaca615ac409d24a6b6f87a9580c172041239e": {
+        "analysis_hash": "5c16121b0cb1620e32ba326bcb24d7ae25abbc4b05a2cd8fa5fa697cf7a9d588",
+        "evidence": [
+          {
+            "aspect": "taste",
+            "end": 78,
+            "start": 38
+          }
+        ]
+      }
+    },
+    "8871853288": {
+      "e18ca70ca12773683b147ded1ce889a0a574d1486c5cba2133a70224741eaa38": {
+        "analysis_hash": "b64fb7292e2ad35a549b7b73ec57379cee58576417ea1e3a359f60f0f6e8fc01",
+        "evidence": [
+          {
+            "aspect": "taste",
+            "end": 59,
+            "start": 29
+          }
+        ]
+      }
+    },
+    "8872289380": {
+      "210e3c58867b96aeddd4f3cf9b1b5d01c84ef400e10572e1d894871d1b63da9f": {
+        "analysis_hash": "06c0cef6c510a580db59e60a8bcf009afdc3315044efc32b712d1dd681fc9d93",
+        "evidence": [
+          {
+            "aspect": "quality",
+            "end": 16,
+            "start": 0
+          }
+        ]
+      }
+    },
+    "9068975874": {
+      "3e5f4b811d32998f8af65ce04ebec9a29a82b8557b7e0a669b489088858d6334": {
+        "analysis_hash": "0810f7a5b8f5e484ce17586c1017d7a58847a71173a681de85b7ab1ad7fb8b2b",
+        "evidence": [
+          {
+            "aspect": "cooking_convenience",
+            "end": 73,
+            "start": 32
+          }
+        ]
+      }
+    }
+  },
+  "schema": 1
+}

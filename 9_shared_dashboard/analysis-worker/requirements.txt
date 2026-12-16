@@ -1,0 +1,34 @@
+# Source: BiBi commit ea4bcfa6a872213e9fefb3a16fd2d19244a22f02
+# Upstream requirements plus the export adapter's FastAPI import dependency.
+# No dependencies are installed by enrollment scripts.
+# Versions the pipeline runs with on the analysis PC (Windows 11, Python 3.11.9, RTX 4080 SUPER, 2026-10-26).
+# torch is the CUDA 12.1 build: install it first with
+#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+# then: pip install -r requirements.txt && pip install -e .
+transformers==5.13.0
+sentence-transformers==6.1.0
+peft==0.21.2
+safetensors==0.8.0
+huggingface_hub==1.22.0
+kiwipiepy==0.24.0
+bertopic==0.17.4
+umap-learn==0.5.12
+pynndescent==0.6.0
+hdbscan==0.8.44
+numba==0.65.1
+llvmlite==0.47.0
+numpy==2.4.3
+scipy
+pandas==2.3.3
+pyarrow==25.0.1
+scikit-learn==1.8.0
+matplotlib==3.10.8
+psutil==7.2.2
+# review DB
+SQLAlchemy==2.0.51
+psycopg[binary]==3.3.6
+# tests
+pytest
+# Upstream 8_dashboard/api.py is imported by the snapshot exporter.
+# Version verified at https://pypi.org/project/fastapi/0.121.3/
+fastapi==0.121.3
