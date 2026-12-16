@@ -1,0 +1,17 @@
+# Daily PC analysis preparation
+
+Goal: a later-selected Windows PC processes shared backlog once per Seoul calendar day after Windows sign-in, resumes safely, and publishes a complete model snapshot to every dashboard visitor. No worker is activated on this PC and no credentials are embedded in deliverables.
+
+Architecture: persistent Supabase revision is the backlog marker. One leased run snapshots the shared review revision; worker downloads pages, runs the pinned upstream BiBi pipeline only for products whose input fingerprint changed, exports all dashboard model/map/aspect/keyword assets, stages gzip chunks, then atomically swaps the live snapshot. Previous snapshot remains visible on interruption. Password-protected viewers can read status/assets only. Worker routes require a separate bearer secret, unconfigured until PC enrollment.
+
+Interfaces: POST /api/analysis/worker/{claim,heartbeat,rows,asset,publish,fail}; bearer authorization. claim {worker} -> {run_id,revision,base_end,review_count} or {idle:true,reason}. heartbeat {run_id,phase,done,total,detail}; rows {run_id,cursor} -> {revision,rows,files,next_cursor}. asset {run_id,path,index,total,sha256,body} where body is a base64-gzip chunk and sha256 covers the entire compressed asset; chunks split at multiples of4. publish {run_id,manifest:[{path,total,sha256}],meta:{until,checkpoint_id,source_commit,products,review_count}}. fail {run_id,error}. HTTP409 loses lease/stale page; retry later. HTTP503 means no enrolled worker. Viewer GET /api/analysis/status returns enabled/state/phase/done/total/pending/revision/processed_revision/live_run/last_success/error. Model asset URLs accept ?ai_run=<snapshot UUID> for consistent reads.
+
+Tasks:
+- [ ] DB/RPC + worker gateway: token, revision, lease, staging hashes, atomic publication, protected asset reads; exercise concurrency and failure paths in bibi_test_* only.
+- [ ] Python runner + upstream adapter: canonical baseline plus uploads by exact review ID; preserve raw text and related IDs; hash each product including purchase links, model/source versions. Run original classifier+KURE+BERTopic+maps+keywords, never substitute a rule classifier. Resume at product boundaries and stage retries idempotently. Pin upstream commit ea4bcfa6a872213e9fefb3a16fd2d19244a22f02.
+- [ ] Windows enrollment + sign-in task: DPAPI-protected worker secret, user sign-in trigger, Seoul day guard, retry after network failures, local singleton lock. Prepare scripts only; no task installed here.
+- [ ] Dashboard: show disconnected/backlog/progress/last publication; pin all model asset requests to a run; apply new snapshots without losing uploaded data. Keep current snapshot until complete publication. Remove misleading fixed-period/new-upload exclusion copy.
+- [ ] Backfill existing upload linkage from the identified original CSV without adding/deleting reviews; future uploads preserve raw text/related IDs. Verify row count and identity remain unchanged.
+- [ ] Build/test/review/package/deploy existing Site and deliver PC setup ZIP with no keys/data/model binaries. Explain actual GPU end-to-end execution awaits PC selection.
+
+Review focus: concurrent uploads during paged reads; lease expiry/crash; duplicate boot same day; unknown purchase links must not be guessed; malformed/missing gzip assets cannot replace live snapshot. Real-model speed/runtime validation is deferred to the selected PC; protocol, adapter and UI are tested independently here.
